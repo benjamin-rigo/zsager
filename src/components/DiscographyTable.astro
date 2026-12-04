@@ -1,0 +1,26 @@
+---
+import { buildDiscography, type DiscographyRow } from '../lib/discography'
+import { tableRow } from '../lib/table'
+import releases from '../content/releases.json'
+import extra from '../content/discography-extra.json'
+import type { Release } from '../lib/types'
+
+const rows = buildDiscography(releases as Release[], extra as DiscographyRow[], /Zs[aá]ger/i)
+---
+<ul data-reveal class="flex flex-col">
+  {rows.map((r) => (
+    <li class:list={[tableRow, 'md:grid-cols-12']}>
+      <span class="flex gap-tight md:contents">
+        <span class="md:col-span-1">{r.year}</span>
+        <span class="md:col-span-3">{r.artist}</span>
+      </span>
+      <span class="md:col-span-4">
+        {r.url ? <a href={r.url} class="hover:underline">{r.title}</a> : r.title}
+      </span>
+      <span class="flex gap-tight md:contents">
+        <span class="empty:hidden md:col-span-2 md:empty:block">{r.label}</span>
+        <span class="md:col-span-2">{r.format}</span>
+      </span>
+    </li>
+  ))}
+</ul>

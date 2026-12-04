@@ -78,6 +78,12 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
+## Diszkográfia-táblázat és About
+
+Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 3, cím 4 (Bandcamp-link, ha van), kiadó 2, formátum 2. Mobilon három sor: év és előadó; cím; kiadó és formátum (üres kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
+
+About oldal: sötét, a fejléc fehér, mint a főoldalon. „About” szakasz: bio bekezdései (`related` közzel) balra, portré 4:5 jobbra, ugyanazon a rácson, mint a nyitórész; mobilon a portré a szöveg alatt. Alatta a „Discography” szakasz.
+
 ## Lábléc
 
 Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).

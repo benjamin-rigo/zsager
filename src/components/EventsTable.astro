@@ -2,6 +2,7 @@
 import { groupEvents, type Event } from '../lib/events'
 import events from '../content/events.json'
 import site from '../content/site.json'
+import { tableRow } from '../lib/table'
 
 interface Props {
   today?: string
@@ -20,7 +21,7 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', t
       <h3 class="font-display text-heading lg:col-span-2">{g.label}</h3>
       <ul class="flex flex-col lg:col-span-10">
         {g.events.map((e) => (
-          <li class="grid gap-x-gutter border-t border-border py-row first:border-t-0 first:pt-0 md:grid-cols-10">
+          <li class:list={[tableRow, 'md:grid-cols-10']}>
             <span class="flex gap-tight md:contents">
               <time datetime={e.date} class="md:col-span-1">{day.format(new Date(e.date))}</time>
               <span class="md:col-span-2">{e.city}</span>
