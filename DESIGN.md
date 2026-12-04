@@ -116,7 +116,7 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 | `duration-slow` | 2400 ms | a nyitórész portréja |
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
 | `stagger` | 200 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
-| `stagger-hero` | 900 ms | a nyitórészben: előbb a portré, aztán a szöveg, végül a gomb (`data-reveal-order`), mind `duration-slow` |
+| `stagger-hero` | 900 ms | a nyitórészben: előbb a portré, aztán a szöveg, végül a gomb (`data-reveal-order`), mind `duration-slow`; a gomb csak elhalványulva jelenik meg, nem úszik be alulról (`data-reveal="fade"`) |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
 

@@ -134,8 +134,13 @@
     transition-delay: calc(var(--i, 0) * var(--stagger));
   }
 
-  .js [data-reveal="slow"] {
+  .js [data-reveal="slow"],
+  .js [data-reveal="fade"] {
     transition-duration: var(--duration-slow);
+  }
+
+  .js [data-reveal="fade"] {
+    translate: 0 0;
   }
 
   .js [data-reveal].is-visible {
