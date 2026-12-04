@@ -1,12 +1,12 @@
 ---
+import { buttonBase } from '../lib/button'
+
 interface Props {
   href: string
   disabled?: string
 }
 const { href, disabled } = Astro.props
-
-const base =
-  'inline-flex h-control items-center justify-center border-2 px-4 font-display text-label font-bold uppercase'
+const base = buttonBase
 ---
 {disabled ? (
   <span class="inline-flex items-center gap-tight">

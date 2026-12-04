@@ -4,9 +4,13 @@ import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import Section from '../components/Section.astro'
 import ReleaseCard from '../components/ReleaseCard.astro'
+import VideoCard from '../components/VideoCard.astro'
 import site from '../content/site.json'
 import releases from '../content/releases.json'
+import videos from '../content/videos.json'
 import type { Release } from '../lib/types'
+
+const youtube = site.links.find((l) => l.label === 'YouTube')!.href
 ---
 <Base>
   <Header />
@@ -15,6 +19,11 @@ import type { Release } from '../lib/types'
     <Section title={site.copy.latestReleases} action={{ href: '/releases', label: site.copy.seeAll }}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
         {(releases as Release[]).slice(0, 8).map((r) => <ReleaseCard release={r} />)}
+      </div>
+    </Section>
+    <Section title={site.copy.videos} action={{ href: youtube, label: site.copy.seeAll }}>
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+        {videos.slice(0, 6).map((v) => <VideoCard video={v} />)}
       </div>
     </Section>
   </main>

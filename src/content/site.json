@@ -16,13 +16,28 @@
   },
   "email": "zsager@freeseq.com",
   "links": [
-    { "label": "Instagram", "href": "" },
-    { "label": "YouTube", "href": "https://www.youtube.com/channel/UCTuZ2D8N-O8aft6RarjKb5g" },
-    { "label": "Bandcamp", "href": "https://freesequence.bandcamp.com/music" }
+    {
+      "label": "Instagram",
+      "href": ""
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCTuZ2D8N-O8aft6RarjKb5g"
+    },
+    {
+      "label": "Bandcamp",
+      "href": "https://freesequence.bandcamp.com/music"
+    }
   ],
   "nav": [
-    { "label": "About", "href": "/about" },
-    { "label": "Contact", "href": "#contact" }
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
   ],
   "copy": {
     "learnMore": "Learn more",
@@ -36,6 +51,7 @@
     "soldOut": "Sold out",
     "comingSoon": "coming soon",
     "skipToContent": "Skip to content",
-    "noEvents": "No upcoming events yet. Past shows are listed below."
+    "noEvents": "No upcoming events yet. Past shows are listed below.",
+    "play": "Play"
   }
 }
