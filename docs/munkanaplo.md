@@ -22,4 +22,4 @@ A Claude-dal közös munkamenetek idejét a munkamenet időbélyegei adják (els
 
 ## Leszállított anyagok
 
-- `docs/webshop-tajekoztato.md`: vinyl-értékesítés, három út, jogi és számlázási teendők.
+- `docs/balazsnak.md`: Balázs teendői (GitHub, domain, Bandcamp API, YouTube-lista, tartalom) és a vinyl-értékesítés.

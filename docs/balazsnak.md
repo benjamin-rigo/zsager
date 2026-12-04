@@ -1,3 +1,47 @@
+# Az új oldal: mit kell intézned
+
+Rövid lista arról, mi kell az oldal elindításához és átadásához. A technikai részt mi csináljuk, ezek azok a dolgok, amiket csak te tudsz megtenni.
+
+## 1. GitHub-fiók
+
+Az oldal kódja és tartalma GitHubon lesz, és a GitHub ingyen ki is szolgálja (GitHub Pages). Először Benjamin fiókján fut, átadáskor átkerül a tiédre.
+
+- Regisztrálj ingyenes fiókot: github.com/signup.
+- Kapcsold be a kétlépcsős azonosítást (Settings → Password and authentication). Telefonos hitelesítő alkalmazással a legegyszerűbb.
+- Küldd el a felhasználóneved Benjaminnak; az átadás egy kattintás (a repó átruházása), semmi nem vész el.
+
+## 2. Domain
+
+- **zsagerbalazs.com:** foglalt, 2023 óta, a Netim nevű regisztrátornál. Ha a tiéd, kell hozzá a belépés a Netimhez (vagy ahol kezeled), hogy beállíthassuk. Ha nem a tiéd, más név kell.
+- **zsagerbalazs.hu:** szabad. Magyar regisztrátornál (pl. Rackhost, Tárhely.eu, Websupport) évi néhány ezer forint.
+- **Ingyenes lehetőség:** a freeseq.com már a tiétek (az e-mail címetek is ezen van), így a `zsager.freeseq.com` aldomain új költség nélkül használható.
+- **Mit kell beállítani:** a domain DNS-beállításaiban néhány bejegyzés (A és CNAME) a GitHub felé. Ezt Benjamin megmondja pontosan, vagy hozzáférést adsz, és beállítja. A HTTPS (lakat) ingyenes és automatikus.
+- A domain mindig a te nevedre legyen regisztrálva, ne Benjaminéra.
+
+## 3. Bandcamp API (lásd lent)
+
+A kiadványok automatikus frissítéséhez. A részletek és egy mintalevél lent, a „Kérés a Bandcamp felé” részben.
+
+## 4. YouTube-lejátszási lista
+
+Az oldal „Videos” része egy YouTube-lejátszási listából frissül magától.
+
+- Hozz létre egy nyilvános (vagy nem listázott) lejátszási listát, pl. „Website” néven, és tedd bele a videókat, amiket az oldalon szeretnél. Bármelyik csatorna videója mehet bele.
+- Küldd el a lista linkjét. Onnantól amit beleraksz vagy kiveszel, az az oldalon is megjelenik vagy eltűnik (naponta frissül).
+- Addig a zagarmusic csatorna videói és a Free Sequence csatorna „Zságer” nevű videói jelennek meg.
+
+## 5. Tartalom, amit tőled kérünk
+
+- **Instagram-link:** a vázlatban még a Squarespace mintalinkje van.
+- **Portré:** a vázlatban lévő fotó eredeti, nagy felbontású fájlja, és a fotós neve (a képaláírásba vagy az impresszumba).
+- **Diszkográfia:** az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a vázlatban még hiányzik (a Bandcampről ki tudjuk tölteni, ha jó onnan).
+
+## 6. Események frissítése
+
+Az új oldalon kézzel csak az eseményeket kell frissíteni. Hogy ezt hogyan (pl. AI-nak megírod, és az felteszi), később közösen döntjük el.
+
+---
+
 # Vinyl-értékesítés a Free Sequence oldalon: mi kell hozzá?
 
 Rövid összefoglaló arról, hogyan lehetne a lemezeket a saját oldalon eladni, és mit kell ehhez intézni. A postázást ti csináljátok, ezzel itt nem foglalkozunk.
