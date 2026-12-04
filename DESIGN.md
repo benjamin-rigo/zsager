@@ -43,7 +43,7 @@ Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe b
 
 ## Zajos háttér
 
-A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most az Events szakaszon van (`Section noise`).
+A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most a főoldalon az Events, az About oldalon a Filmography szakaszon van (`Section noise`).
 
 - Nagy, puha foltokból álló, nagyon lassan hullámzó zaj (3 oktáv, döntés 2026-12-04: kevésbé részletes; időlépték 0,01/s) `noise-dark` (#000000) és `noise-light` (#161616; a vázlat darkAccent színénél, #1d1d1d, sötétebb, döntés 2026-12-04: épp hogy nem fekete, egy kis szürkével) között, WebGL-lel.
 - A vászon a szakasz méretében rajzol (a szemcse pixelenként éles); a foltok puhaságát a nagy léptékű, 3 oktávos zaj adja.
