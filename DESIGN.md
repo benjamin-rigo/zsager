@@ -45,9 +45,9 @@ Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe b
 
 A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most az Events szakaszon van (`Section noise`).
 
-- Nagy, puha foltokból álló, nagyon lassan hullámzó zaj (3 oktáv, döntés 2026-12-04: kevésbé részletes, lassabb) `noise-dark` (#000000) és `noise-light` (#141414; a vázlat darkAccent színénél, #1d1d1d, sötétebb, hogy épp csak sejtesse a különbséget a feketétől) között, WebGL-lel.
+- Nagy, puha foltokból álló, nagyon lassan hullámzó zaj (3 oktáv, döntés 2026-12-04: kevésbé részletes, lassabb) `noise-dark` (#000000) és `noise-light` (#0a0a0a; a vázlat darkAccent színénél, #1d1d1d, sötétebb, döntés 2026-12-04: épp hogy nem fekete, egy kis szürkével) között, WebGL-lel.
 - A vászon a szakasz méretében rajzol (a szemcse pixelenként éles); a foltok puhaságát a nagy léptékű, 3 oktávos zaj adja.
-- Filmszemcse a shaderben: pixelenként véletlen fényerő-eltérés (`grain-amount` 0,06), 24 képkocka/s-mal újrasorsolva, mint a film. A fekete részeken is csak kb. 4 árnyalatnyit világosít átlagosan (a negatív fele levágódik), és eltakarja a sávosodást.
+- Filmszemcse a shaderben: pixelenként véletlen fényerő-eltérés (`grain-amount` 0,015), 24 képkocka/s-mal újrasorsolva, mint a film. A szakasz átlaga így kb. 7/255 (mérve), épp hogy nem fekete (döntés 2026-12-04).
 - Legfeljebb 24 képkocka/s, és csak akkor fut, amikor a szakasz látszik. Csökkentett mozgásnál egy álló kép. WebGL nélkül fekete marad.
 - Rétegek egy rácscellában (nem abszolút pozícióval): vászon, tartalom.
 
@@ -98,7 +98,7 @@ Filmográfia: ugyanaz a sorstílus; md-től év 1, cím 4, típus 2, szerep 2, r
 
 ## Lábléc
 
-Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
+Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul `group`; az előző szakasz alsó terével (`section`) együtt nagyobb levegő az utolsó szakasz alatt (döntés 2026-12-04). Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
 
 ## Formák
 
