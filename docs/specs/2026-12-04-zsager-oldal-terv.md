@@ -47,7 +47,7 @@ Mért értékek a vázlatból (1728 px széles képernyőn), amiket a rendszer a
 5. Events: évenként csoportosítva, gaborlazar-táblázatként: `dátum | város | helyszín | esemény | megjegyzés`. A jövőbeli események felül, kiemelve.
 6. Lábléc: e-mail (zsager@freeseq.com), Instagram, YouTube, Bandcamp.
 
-**Releases (`/releases`):** az összes kiadvány ugyanazokkal a kártyákkal.
+**Releases:** saját oldal nincs; a „See all” a Free Sequence Bandcamp-oldalára visz (döntés 2026-12-04).
 
 **About (`/about`):** hosszú bio, alatta a diszkográfia gaborlazar-táblázatként: `év | előadó/projekt | cím | kiadó | formátum`. A Free Sequence-es Zságer-kiadványok a Bandcampről jönnek, a régiek (Žagar, Yonderboi) egy kézi fájlból, egyszer felvive.
 

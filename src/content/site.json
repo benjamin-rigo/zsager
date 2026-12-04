@@ -39,10 +39,6 @@
       "href": "/about"
     },
     {
-      "label": "Releases",
-      "href": "/releases"
-    },
-    {
       "label": "Contact",
       "href": "#contact"
     }
@@ -59,7 +55,6 @@
     "soldOut": "Sold out",
     "comingSoon": "coming soon",
     "skipToContent": "Skip to content",
-    "filmography": "Filmography",
-    "releases": "Releases"
+    "filmography": "Filmography"
   }
 }

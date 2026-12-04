@@ -12,18 +12,18 @@ import releases from '../content/releases.json'
 import videos from '../content/videos.json'
 import type { Release } from '../lib/types'
 
-const youtube = site.links.find((l) => l.label === 'YouTube')!.href
+const link = (label: string) => site.links.find((l) => l.label === label)!.href
 ---
 <Base>
   <Header />
   <main>
     <Hero />
-    <Section title={site.copy.latestReleases} action={{ href: '/releases', label: site.copy.seeAll }}>
+    <Section title={site.copy.latestReleases} action={{ href: link('Bandcamp'), label: site.copy.seeAll }}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
         {(releases as Release[]).slice(0, 8).map((r) => <ReleaseCard release={r} />)}
       </div>
     </Section>
-    <Section title={site.copy.videos} action={{ href: youtube, label: site.copy.seeAll }}>
+    <Section title={site.copy.videos} action={{ href: link('YouTube'), label: site.copy.seeAll }}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
         {videos.slice(0, 6).map((v) => <VideoCard video={v} />)}
       </div>
