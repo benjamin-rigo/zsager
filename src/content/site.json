@@ -56,5 +56,31 @@
     "comingSoon": "coming soon",
     "skipToContent": "Skip to content",
     "filmography": "Filmography"
-  }
+  },
+  "livePhotos": [
+    {
+      "src": "/images/live/infinite-resonance.jpg",
+      "alt": "Balázs Zságer playing modular synths in front of a large projection at Transcendent Waves: Infinite Resonance"
+    },
+    {
+      "src": "/images/live/CEicgibB8fU.jpg",
+      "alt": "Balázs Zságer playing live under the Ozora Festival dome"
+    },
+    {
+      "src": "/images/live/YmUquAq-Ns0.jpg",
+      "alt": "Balázs Zságer and Deva performing at Trafó under a blue projection"
+    },
+    {
+      "src": "/images/live/varkert-bazar.jpg",
+      "alt": "Balázs Zságer playing at Várkert Bazár under coloured light projections"
+    },
+    {
+      "src": "/images/live/cB60gkANNsE.jpg",
+      "alt": "Balázs Zságer on stage at Transcendent Waves in Inota, in light beams"
+    },
+    {
+      "src": "/images/live/np4Mvksg70g.jpg",
+      "alt": "Balázs Zságer playing synthesizers outdoors at a quarry"
+    }
+  ]
 }
