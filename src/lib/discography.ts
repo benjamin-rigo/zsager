@@ -1,0 +1,29 @@
+import type { PhysicalFormat, Release } from './types'
+
+export interface DiscographyRow {
+  year: number | null
+  artist: string
+  title: string
+  label: string
+  format: string
+  url?: string
+}
+
+const FORMAT_LABEL: Record<PhysicalFormat, string> = { vinyl: 'Vinyl', cassette: 'Cassette', cd: 'CD', other: 'Other' }
+
+const stripArtist = (title: string, artist: string) =>
+  title.startsWith(artist) ? title.slice(artist.length).replace(/^\s*[-–]\s*/, '') : title
+
+export function buildDiscography(releases: Release[], extra: DiscographyRow[], artistMatch: RegExp): DiscographyRow[] {
+  const fromBandcamp = releases
+    .filter((r) => artistMatch.test(r.artist))
+    .map((r) => ({
+      year: Number(r.date.slice(0, 4)),
+      artist: r.artist,
+      title: stripArtist(r.title, r.artist),
+      label: 'Free Sequence',
+      format: [...r.physical.map((p) => FORMAT_LABEL[p.format]), 'Digital'].join(', '),
+      url: r.url,
+    }))
+  return [...fromBandcamp, ...extra].sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))
+}

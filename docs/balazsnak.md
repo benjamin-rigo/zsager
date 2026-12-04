@@ -34,6 +34,7 @@ Az oldal „Videos” része egy YouTube-lejátszási listából frissül magát
 
 - **Instagram-link:** a vázlatban még a Squarespace mintalinkje van.
 - **Portré:** a vázlatban lévő fotó eredeti, nagy felbontású fájlja, és a fotós neve (a képaláírásba vagy az impresszumba).
+- **Események:** a „Transcendent Waves · ambisonic ambient night” (Turbina, 2026) dátuma hiányzik, ezért egyelőre kimaradt; két 2025-ös és egy 2024-es eseménynél a helyszín hiányzik.
 - **Diszkográfia:** az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a vázlatban még hiányzik (a Bandcampről ki tudjuk tölteni, ha jó onnan).
 
 ## 6. Események frissítése

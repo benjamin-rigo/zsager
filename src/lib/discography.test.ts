@@ -1,0 +1,38 @@
+import { expect, test } from 'vitest'
+import releases from '../content/releases.json'
+import { buildDiscography, type DiscographyRow } from './discography'
+import type { Release } from './types'
+
+const extra: DiscographyRow[] = [
+  { year: 2019, artist: 'Žagar', title: 'Woods, Spirits & Sorcery', label: 'Zagarmusic', format: 'Album' },
+  { year: null, artist: 'Žagar', title: 'Undated', label: '', format: 'Album' },
+]
+const rows = buildDiscography(releases as Release[], extra, /Zs[aá]ger/i)
+
+test('keeps only releases matching the artist', () => {
+  expect(rows.some((r) => r.artist === 'Planctophob')).toBe(false)
+  expect(rows.some((r) => r.title === 'Aqua Obscura')).toBe(true)
+})
+
+test('bandcamp row has year, label, formats, link and title without artist prefix', () => {
+  const aqua = rows.find((r) => r.title === 'Aqua Obscura')!
+  expect(aqua).toMatchObject({
+    year: 2024,
+    artist: 'Zságer Balázs',
+    label: 'Free Sequence',
+    format: 'Cassette, Vinyl, Digital',
+    url: 'https://freesequence.bandcamp.com/album/zs-ger-bal-zs-aqua-obscura',
+  })
+})
+
+test('digital-only release says Digital', () => {
+  expect(rows.find((r) => r.title === 'Sacral Design')!.format).toBe('Digital')
+})
+
+test('newest year first, undated last', () => {
+  const years = rows.map((r) => r.year)
+  expect(years[0]).toBe(2026)
+  expect(years.at(-1)).toBeNull()
+  const dated = years.filter((y): y is number => y !== null)
+  expect(dated).toEqual([...dated].sort((a, b) => b - a))
+})
