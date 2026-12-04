@@ -39,6 +39,18 @@ Ezeket a cégnek kell biztosítania, érdemes könyvelővel vagy jogásszal átn
 
 A Bandcamp útnál (1.) a jogi szövegek egy része a Bandcamp oldalán van, de a számlázási és adózási kérdéseket ott is érdemes a könyvelővel tisztázni, mert az eladó a kiadó marad.
 
+## Kérés a Bandcamp felé: API-hozzáférés
+
+Az új oldal a kiadványokat és a vinyleket a Bandcampről mutatja. Ahhoz, hogy ez magától frissüljön (új lemez, ár, készlet), a Bandcamp hivatalos hozzáférése (API) kell. A Bandcamp a sima, programból jövő oldallekérést egy ellenőrző oldallal megállítja, ezt nem akarjuk megkerülni.
+
+- **Ki kérheti:** a Free Sequence kiadói fiókjának tulajdonosa. A Bandcamp az API-t csak kiadói (label) fiókoknak adja, és nem önkiszolgáló, kérni kell.
+- **Hol:** a Bandcamp ügyfélszolgálatán (bandcamp.com/help → Contact), vagy a fejlesztői oldalról: bandcamp.com/developer.
+- **Mit kérjetek:** hozzáférést az **Account API**-hoz és a **Merch Orders API**-hoz („get_merch_details”), hogy a saját oldalunkon megjeleníthessük a kiadványokat és a fizikai termékeket (ár, készlet). Rendelést, vásárlói adatot nem kérünk le.
+- **Mintaszöveg (angolul):**
+  > Hi, we run the label Free Sequence (freesequence.bandcamp.com). We are building our own website and would like to show our releases and physical merch (price and stock) there, linking buyers back to Bandcamp. Could you please enable API access (Account API and Merch Orders API) for our label account? We only need read access to our own catalogue and merch details. Thank you!
+- **Ha megadják:** a Bandcamp beállításainál, az „API Access” fülön megjelenik egy „client ID” és „client secret”. Ezt **ne küldjétek el e-mailben**, hanem tegyétek be közvetlenül a GitHub-repó titkai közé (Settings → Secrets), vagy szóljatok, és közösen beállítjuk.
+- **Addig:** a kiadványok listáját kézzel frissítjük. Egy új lemeznél elég szólni (vagy később az AI-nak megírni a Bandcamp-linket), és felkerül.
+
 ## Javaslat
 
 Induljatok a Bandcamp merch-csel: nincs fejlesztés, nincs új jogi szöveg, és kiderül, mekkora az érdeklődés. Ha később fontos, hogy a vásárlás a saját oldalon történjen, a PayPal gomb utólag beépíthető.

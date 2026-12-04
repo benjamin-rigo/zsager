@@ -4,7 +4,7 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 
 ## 2026-12-04
 
-- **Megjelenések:** automatikusan a Bandcampről (freesequence.bandcamp.com), napi szinkronnal. Kézi felvitel nincs.
+- **Megjelenések:** a Bandcamp a programból jövő lekérést botszűrővel megállítja, ezt nem kerüljük meg. Balázs hivatalos API-hozzáférést kér (Account és Merch Orders API). Addig a `releases.json` kézzel, böngészőből frissül; a mostani minta a 12 legutóbbi kiadvány és a Zságer-lemezek (14 db). Ha jön API, a szinkron tölti, a kinézet nem változik.
 - **Vinyl-értékesítés:** Bandcamp merch. Az oldal a fizikai változatokat (formátum, ár, készlet) a Bandcampről veszi át, a gomb a Bandcamp vásárlási részére visz. Elfogyott termék: látszik, de nem kattintható.
 - **Videók:** YouTube RSS-feedből, API-kulcs nélkül. Javaslat: Balázs „Website” lejátszási listája a forrás.
 - **Események:** az egyetlen kézzel frissített tartalom, mezőkre bontott fájlban (dátum, város, helyszín, cím, megjegyzés). A szerkesztés módja később dől el, valószínűleg AI-val; űrlap egyelőre nincs.

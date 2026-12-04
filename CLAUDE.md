@@ -18,7 +18,8 @@ Zságer Balázs oldala. Astro, statikus, GitHub Pages. Az oldalt átadjuk Baláz
 ## Semmi nincs beégetve
 
 - Szövegek és linkek: `src/content/site.json`.
-- Kiadványok és videók: `src/content/releases.json`, `videos.json` (generált, `npm run sync`, kézzel ne írd).
+- Videók: `src/content/videos.json` (generált, `npm run sync`, kézzel ne írd).
+- Kiadványok: `src/content/releases.json`. A Bandcamp botszűrő miatt a szinkron nem éri el; amíg nincs hivatalos API, a böngészőből, kézzel frissítjük (a formátum a `Release` típus, `src/lib/types.ts`). A szinkron ilyenkor nem írja felül.
 - Események: `src/content/events.json` (kézi). Régi diszkográfia: `src/content/discography-extra.json`.
 - Kinézet: `DESIGN.md` → `src/styles/theme.css`. Új szín, méret, térköz előbb a `DESIGN.md`-be, mérve. Komponensben nyers px, szín vagy `text-[…]` nincs.
 
