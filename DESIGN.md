@@ -76,12 +76,11 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 ## Kártya (videó)
 
-Kép 16:9, bal alsó sarkában 16 px-re a kitöltött „Play” felirat; alatta a cím (`heading`, `related` távolságra), majd az év (`row`). Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
 ## Formák
 
 - **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, `label` szerep.
-- **Kitöltött gomb:** ugyanaz a forma, `foreground` kitöltéssel és `background` felirattal (a gomb rámutatott állapota). Csak képre helyezve (Play), ahol a körvonalas gomb nem látszana.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
 
