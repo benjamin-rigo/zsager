@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro'
+import site from '../content/site.json'
+---
+<section data-surface="light" class="grid items-center gap-x-gutter gap-y-group bg-background px-page pb-section pt-group text-foreground md:grid-cols-12">
+  <div class="flex flex-col items-start gap-related md:col-span-6 lg:col-span-5">
+    <p class="max-w-prose">{site.intro}</p>
+    <Button href="/about">{site.copy.learnMore}</Button>
+  </div>
+  <img
+    src={site.portrait.src}
+    alt={site.portrait.alt}
+    width="800"
+    height="1000"
+    class="aspect-portrait w-full object-cover md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9"
+  />
+</section>

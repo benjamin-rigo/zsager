@@ -1,10 +1,21 @@
 ---
 import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import Section from '../components/Section.astro'
+import ReleaseCard from '../components/ReleaseCard.astro'
 import site from '../content/site.json'
+import releases from '../content/releases.json'
+import type { Release } from '../lib/types'
 ---
 <Base>
-  <main class="px-page py-section">
-    <h1 class="font-display text-title">{site.copy.latestReleases}</h1>
-    <p class="mt-group max-w-prose">{site.intro}</p>
+  <Header />
+  <main>
+    <Hero />
+    <Section title={site.copy.latestReleases} action={{ href: '/releases', label: site.copy.seeAll }}>
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
+        {(releases as Release[]).slice(0, 8).map((r) => <ReleaseCard release={r} />)}
+      </div>
+    </Section>
   </main>
 </Base>

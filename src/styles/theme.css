@@ -42,6 +42,8 @@
   --text-label--line-height: 0.75rem;
   --text-label--letter-spacing: 0.04em;
 
+  --aspect-portrait: 4 / 5;
+
   --spacing-tight: 8px;
   --spacing-row: 12px;
   --spacing-related: 16px;

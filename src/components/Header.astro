@@ -1,0 +1,13 @@
+---
+import site from '../content/site.json'
+---
+<header data-surface="light" class="flex items-center justify-between gap-related bg-background px-page py-gutter text-foreground">
+  <a href="/" class="font-display text-heading">{site.name}</a>
+  <nav>
+    <ul class="flex gap-gutter">
+      {site.nav.map((item) => (
+        <li><a href={item.href} class="font-display text-body hover:underline">{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
