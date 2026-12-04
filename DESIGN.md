@@ -111,6 +111,7 @@ Visszafogott; a sorrendet mutatja (mi jön előbb), nem magát. Csak CSS és egy
 
 - **Megjelenés (`data-reveal`):** átlátszóból teljes, közben 16 px-t felfelé, egyszer. Az egyszerre képernyőre érő elemek sorban követik egymást (`stagger`). Ezt kapja: a szakaszcím sora, a kártyák, a nyitórész szövege, gombja és portréja (ez utóbbi `slow`).
 - **Rámutatás a borítón:** 2%-os nagyítás a saját keretén belül.
+- **Görgetés horgonyra:** a „Contact” sima görgetéssel ér le a láblécre (`scroll-behavior: smooth`).
 - **Oldalváltás:** a böngésző beépített áttűnése (`@view-transition`), szkript nélkül.
 - **Nincs:** parallax, folyamatos mozgás, betűnkénti animáció.
 
