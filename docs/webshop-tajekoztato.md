@@ -1,0 +1,52 @@
+# Vinyl-értékesítés a Free Sequence oldalon: mi kell hozzá?
+
+Rövid összefoglaló arról, hogyan lehetne a lemezeket a saját oldalon eladni, és mit kell ehhez intézni. A postázást ti csináljátok, ezzel itt nem foglalkozunk.
+
+## Három út, a legegyszerűbbtől
+
+### 1. Bandcamp merch (javasolt kezdésnek)
+
+A Free Sequence már a Bandcampen van, ott a vinylt „merch” tételként lehet felvenni a kiadvány mellé. Néhány kiadványnál ez már meg is van (pl. Aqua Obscura: 12" vinyl és kazetta). Az új oldal ezeket automatikusan átveszi: formátum, ár, készleten van-e, és a gomb egyenesen a Bandcamp vásárlási részére visz.
+
+- **Mit ad:** kosár, fizetés (PayPal vagy kártya), szállítási díj régiónként (Magyarország, EU, világ), készletkövetés, értesítés minden rendelésről, vevő címe.
+- **A saját oldalon:** minden lemeznél egy „Vinyl megvásárlása” gomb, ami a Bandcamp-oldalra visz. Fejlesztés gyakorlatilag nincs.
+- **Költség:** a Bandcamp a fizikai termékek árának 10%-át tartja meg (a szállítási díj és az adó nem számít bele), erre jön a fizetési szolgáltató díja, nagyjából 4–7%.
+- **Hátrány:** a vásárlás nem a saját oldalon történik.
+
+### 2. PayPal „Buy” gomb a saját oldalon
+
+A céges PayPal-fiókban lemezenként egy fizetőgomb hozható létre kód nélkül, ezt beillesztjük az oldalba.
+
+- **Mit ad:** fizetés a saját oldalon, a szállítási díj a gombban beállítható, a vevő címét a PayPal elkéri.
+- **Mit nem ad:** nincs kosár (lemezenként külön fizetés), nincs készletkövetés. Ha elfogy egy lemez, a tartalomfájlban „elfogyott”-ra állítjuk, és a gomb eltűnik.
+- **Költség:** csak a PayPal tranzakciós díja (az aktuális magyar üzleti díjat a PayPal-fiókban érdemes megnézni). Havidíj nincs.
+
+### 3. Teljes webshop (Shopify, Snipcart és társaik)
+
+Kosár, kuponok, készlet, számlázó-integráció. Havidíjas vagy jutalékos, néhány lemezhez túlzás. Akkor érdemes, ha később sok termék lesz.
+
+## Ami a saját oldalon történő eladáshoz mindenképp kell (2. és 3. út)
+
+Ezeket a cégnek kell biztosítania, érdemes könyvelővel vagy jogásszal átnézni:
+
+1. **Impresszum:** cégnév, székhely, cégjegyzékszám, adószám, elérhetőség.
+2. **ÁSZF:** a vásárlás feltételei, árak, szállítás, fizetés, panaszkezelés, szavatosság.
+3. **Elállási jog tájékoztató:** a vevő 14 napon belül indoklás nélkül elállhat, ehhez minta-nyilatkozat is kell.
+4. **Adatkezelési tájékoztató (GDPR):** milyen adatot kértek (név, cím, e-mail), mire, meddig tároljátok, és hogy a PayPal is kezeli.
+5. **Számla:** minden eladásról számla kell, ami a NAV Online Számla rendszerébe kerül. Egyszerű megoldás egy online számlázó (pl. Számlázz.hu, Billingo), ott kézzel is gyorsan kiállítható rendelésenként.
+6. **ÁFA és külföldi vevők:** a lemez ára után ÁFA-t kell fizetni; EU-s magánvevőknél évi 10 000 euró feletti összforgalom fölött a vevő országának ÁFA-ja vonatkozik (OSS rendszer). Ezt a könyvelővel kell egyeztetni.
+7. **Szállítási díjak:** régiónként fix díj (pl. Magyarország, EU, világ), ezt a gomb vagy a Bandcamp számolja.
+
+A Bandcamp útnál (1.) a jogi szövegek egy része a Bandcamp oldalán van, de a számlázási és adózási kérdéseket ott is érdemes a könyvelővel tisztázni, mert az eladó a kiadó marad.
+
+## Javaslat
+
+Induljatok a Bandcamp merch-csel: nincs fejlesztés, nincs új jogi szöveg, és kiderül, mekkora az érdeklődés. Ha később fontos, hogy a vásárlás a saját oldalon történjen, a PayPal gomb utólag beépíthető.
+
+## Mit kérünk tőletek, ha a 2. utat választjátok
+
+- Hozzáférés a céges PayPal-fiókhoz (a gombokat ti hozzátok létre, mi csak beillesztjük).
+- Szállítási díjak régiónként.
+- A cég adatai az impresszumhoz, és az ÁSZF, elállási és adatkezelési szöveg (könyvelő, jogász vagy sablonszolgáltató).
+
+Források: [Bandcamp díjak](https://get.bandcamp.help/hc/en-us/articles/23020665520663-What-are-Bandcamp-s-fees), [PayPal kód nélküli fizetőgomb](https://developer.paypal.com/guides/low-code-buy-button), [Számlázási kisokos webáruházaknak (Adózóna)](https://adozona.hu/afa/Szamlazasi_kisokos_indulo_webaruhazaknak_RU8UHI), [NAIH webáruház-tájékoztató](https://naih.hu/files/2017-02-17-webaruhaz-tajekoztato-NAIH-2017-1060-V.pdf), [EU: e-kereskedelem és távértékesítés](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_hu.htm).
