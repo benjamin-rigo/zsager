@@ -37,8 +37,8 @@
   --text-heading: 1.25rem;
   --text-heading--line-height: 1.5rem;
   --text-heading--letter-spacing: -0.05em;
-  --text-body: 0.75rem;
-  --text-body--line-height: 1.25rem;
+  --text-body: var(--body-size);
+  --text-body--line-height: var(--body-leading);
   --text-body--letter-spacing: 0.01em;
   --text-label: 0.75rem;
   --text-label--line-height: 0.75rem;
@@ -76,6 +76,9 @@
   --header-height: calc(2 * var(--gutter) + 1.5rem);
   --hero-image-max: max(2 * var(--section), 100svh - var(--header-height) - 2 * var(--group) - var(--section) - 2rem - var(--gutter));
 
+  --body-size: 0.75rem;
+  --body-leading: 1.25rem;
+
   --gutter: 16px;
   --group: 32px;
   --section: 64px;
@@ -93,6 +96,8 @@
 
 @media (width >= 64rem) {
   :root {
+    --body-size: 0.875rem;
+    --body-leading: 1.5rem;
     --gutter: 32px;
     --group: 64px;
     --section: 128px;
