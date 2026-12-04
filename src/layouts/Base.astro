@@ -1,0 +1,22 @@
+---
+import '../styles/theme.css'
+import site from '../content/site.json'
+
+interface Props {
+  title?: string
+  surface?: 'light' | 'dark'
+}
+const { title, surface = 'dark' } = Astro.props
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.title}` : site.title}</title>
+    <meta name="description" content={site.description} />
+  </head>
+  <body data-surface={surface}>
+    <slot />
+  </body>
+</html>

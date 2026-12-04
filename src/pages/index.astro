@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'
+import site from '../content/site.json'
+---
+<Base>
+  <main class="px-page py-section">
+    <h1 class="font-display text-title">{site.copy.latestReleases}</h1>
+    <p class="mt-group max-w-prose">{site.intro}</p>
+  </main>
+</Base>
