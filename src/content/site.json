@@ -39,6 +39,10 @@
       "href": "/about"
     },
     {
+      "label": "Releases",
+      "href": "/releases"
+    },
+    {
       "label": "Contact",
       "href": "#contact"
     }
@@ -54,6 +58,8 @@
     "buyOnBandcamp": "Buy on Bandcamp",
     "soldOut": "Sold out",
     "comingSoon": "coming soon",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "filmography": "Filmography",
+    "releases": "Releases"
   }
 }

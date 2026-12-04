@@ -82,7 +82,9 @@ Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” f
 
 Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 3, cím 4 (Bandcamp-link, ha van), kiadó 2, formátum 2. Mobilon három sor: év és előadó; cím; kiadó és formátum (üres kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
 
-About oldal (a vázlat szerint): felül fehér bemutatkozás cím nélkül, a nyitórész felépítésével és térközeivel. Balra a bio bekezdései (`row` közzel, lg 5 hasáb; vázlat: 523 px, 12 px köz), jobbra a fekvő kép 5:4-ben (md-től 6 hasáb, a 7.-től); a kettő függőlegesen középre igazítva; mobilon a kép a szöveg alatt. Albumcím dőlt (`<em>`). Alatta a sötét „Discography” szakasz.
+About oldal (a vázlat szerint): felül fehér bemutatkozás cím nélkül, a nyitórész felépítésével és térközeivel. Balra a bio bekezdései (`row` közzel, lg 5 hasáb; vázlat: 523 px, 12 px köz), jobbra a fekvő kép 5:4-ben (md-től 6 hasáb, a 7.-től); a kettő függőlegesen középre igazítva; mobilon a kép a szöveg alatt. Albumcím dőlt (`<em>`). Alatta a sötét „Discography”, majd a „Filmography” szakasz.
+
+Filmográfia: ugyanaz a sorstílus; md-től év 1, cím 4, típus 2, szerep 2, rendező/cég 3. Mobilon: év és típus; cím; szerep és rendező. Több év egy cellában, vesszővel, egy sorban. Forrás: `src/content/filmography.json` (kézi).
 
 ## Lábléc
 

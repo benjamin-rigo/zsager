@@ -16,6 +16,7 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 - **Főoldali mozgás:** visszafogott megjelenés görgetésre, lassabb nyitórész, oldalváltáskor áttűnés; részletek a `DESIGN.md` „Mozgás” részében.
 - **Videókártya:** csak kép és cím, „Play” felirat és évszám nélkül.
 - **Eseménytáblázat:** a sorok között 1 px-es vonal (a vonal nélküli változattal összevetve).
+- **Oldalszerkezet:** `/` (nyitórész, Latest Releases, Videos, Events), `/about` (bemutatkozás, Discography, Filmography), `/releases` (a Free Sequence összes kiadványa). Menü: About · Releases · Contact. A diszkográfia egy táblázat (nem a vázlat Solo/Žagar/Soundtracks csoportjai); a projektet az előadó oszlop mutatja.
 
 ## Nyitott
 

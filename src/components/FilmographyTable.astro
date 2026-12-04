@@ -1,0 +1,22 @@
+---
+import { sortFilms, type Film } from '../lib/filmography'
+import { tableRow } from '../lib/table'
+import films from '../content/filmography.json'
+
+const rows = sortFilms(films as Film[])
+---
+<ul data-reveal class="flex flex-col">
+  {rows.map((f) => (
+    <li class:list={[tableRow, 'md:grid-cols-12']}>
+      <span class="flex gap-tight md:contents">
+        <span class="whitespace-nowrap md:col-span-1">{f.years.join(', ')}</span>
+        <span class="md:order-1 md:col-span-2">{f.type}</span>
+      </span>
+      <span class="md:col-span-4">{f.title}</span>
+      <span class="flex gap-tight md:contents">
+        <span class="md:order-2 md:col-span-2">{f.role}</span>
+        <span class="empty:hidden md:order-2 md:col-span-3 md:empty:block">{f.by}</span>
+      </span>
+    </li>
+  ))}
+</ul>
