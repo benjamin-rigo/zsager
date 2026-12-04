@@ -11,8 +11,7 @@ import type { Release } from '../lib/types'
 const roles = [
   { cls: 'font-display text-title', name: 'title', spec: '32 / 32 · Space Grotesk 500', sample: site.copy.latestReleases },
   { cls: 'font-display text-heading', name: 'heading', spec: '20 / 24 · Space Grotesk 500', sample: 'Zságer Balázs - Aqua Obscura' },
-  { cls: 'text-body', name: 'body', spec: '16 / 24 · Raleway 500', sample: site.intro },
-  { cls: 'text-meta', name: 'meta', spec: '12 / 20 · Raleway 500', sample: '2024 · Cassette, Vinyl, Digital' },
+  { cls: 'text-body', name: 'body', spec: '12 / 20 · Raleway 500', sample: site.intro },
   { cls: 'font-display text-label font-bold uppercase', name: 'label', spec: '12 / 12 · Space Grotesk 700', sample: site.copy.buyOnBandcamp },
 ]
 const scale = [2, 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128]
@@ -26,7 +25,7 @@ const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => (
       <div class="flex flex-col gap-group">
         {roles.map((r) => (
           <div class="grid gap-tight md:grid-cols-12 md:gap-gutter">
-            <p class="text-meta md:col-span-3">{r.name}<br />{r.spec}</p>
+            <p class="text-body md:col-span-3">{r.name}<br />{r.spec}</p>
             <p class:list={[r.cls, 'md:col-span-9 max-w-prose']}>{r.sample}</p>
           </div>
         ))}
@@ -50,7 +49,7 @@ const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => (
         {scale.map((n) => (
           <div class="flex flex-col items-start gap-tight">
             <div class="bg-foreground" style={`width:${n}px;height:${n}px`} />
-            <p class="text-meta">{n}</p>
+            <p class="text-body">{n}</p>
           </div>
         ))}
       </div>
@@ -60,14 +59,7 @@ const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => (
     </Section>
 
     <Section title={site.copy.latestReleases} action={{ href: '#', label: site.copy.seeAll }}>
-      <div class="grid grid-cols-12 gap-gutter">
-        {Array.from({ length: 12 }, (_, i) => (
-          <div class="h-tight bg-muted-foreground">
-            <span class="sr-only">column {i + 1}</span>
-          </div>
-        ))}
-      </div>
-      <div class="mt-related grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
         {shown.map((r) => <ReleaseCard release={r} />)}
       </div>
     </Section>
@@ -79,7 +71,7 @@ const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => (
             <img src={v.thumb} alt="" class="aspect-video w-full object-cover" />
             <figcaption class="flex flex-col gap-tight">
               <span class="font-display text-heading">{v.title}</span>
-              <span class="text-meta">{v.published.slice(0, 4)}</span>
+              <span class="text-body">{v.published.slice(0, 4)}</span>
             </figcaption>
           </figure>
         ))}

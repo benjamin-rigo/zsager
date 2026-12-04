@@ -13,7 +13,7 @@ const base =
     <span class:list={[base, 'border-muted-foreground text-muted-foreground']} aria-disabled="true">
       <slot />
     </span>
-    <span class="text-meta text-muted-foreground">{disabled}</span>
+    <span class="text-body text-muted-foreground">{disabled}</span>
   </span>
 ) : (
   <a href={href} class:list={[base, 'border-foreground hover:bg-foreground hover:text-background']}>

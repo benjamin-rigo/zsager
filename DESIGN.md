@@ -32,11 +32,10 @@ Saját tárhelyről (Fontsource), Google-kérés nincs. Space Grotesk 500 (címe
 |---|---|---|---|---|
 | `title` | 32 / 32 | Space Grotesk 500, -0,05 em | 28,6 | szakaszcím |
 | `heading` | 20 / 24 | Space Grotesk 500, -0,05 em | 18,2–20 | logó, kártyacím, évszám, lábléc e-mail |
-| `body` | 16 / 24 | Raleway 500, +0,01 em | 14 | szöveg, menü, eseménysor |
-| `meta` | 12 / 20 | Raleway 500, +0,01 em | 13 | év, formátum, kiadó |
+| `body` | 12 / 20 | Raleway 500, +0,01 em | 14 / 13 | szöveg, menü, eseménysor, év, formátum, kiadó |
 | `label` | 12 / 12 | Space Grotesk 700, nagybetű, +0,04 em | 9,9 | gombfelirat |
 
-Egy szerep, egy sortáv. A cím a szöveg 2×-e (a vázlat aránya). A vázlat eltérései, amiket ez egységesít: a logó, a kártyacím és a lábléc e-mail három közeli mérete (18,2 / 20 / 18,2, ez utóbbi Raleway-jel); a szöveg kétféle sortávja (1,6 és 1,4).
+Egy szerep, egy sortáv. A vázlat szövege (14) és metája (13) egy szerepbe vonva, 12 px (döntés 2026-12-04: a szöveg kisebb). A meta a helyével különül el, nem mérettel. A vázlat eltérései, amiket ez egységesít: a logó, a kártyacím és a lábléc e-mail három közeli mérete (18,2 / 20 / 18,2, ez utóbbi Raleway-jel); a szöveg kétféle sortávja (1,6 és 1,4).
 
 ## Szín
 

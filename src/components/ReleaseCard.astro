@@ -16,7 +16,7 @@ const buy = release.physical.find((p) => p.inStock) ?? release.physical[0]
     <h3 class="font-display text-heading">{release.title}</h3>
   </a>
   <p class="mt-tight line-clamp-4">{release.description}</p>
-  <p class="mt-row text-meta">{release.date.slice(0, 4)} · {releaseFormats(release)}</p>
+  <p class="mt-row text-body">{release.date.slice(0, 4)} · {releaseFormats(release)}</p>
   {buy && (
     <div class="mt-related">
       <Button href={buy.buyUrl} disabled={buy.inStock ? undefined : site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
