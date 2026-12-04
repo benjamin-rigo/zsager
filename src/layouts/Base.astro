@@ -36,8 +36,9 @@ const { title, surface = 'dark' } = Astro.props
       const later = all.filter((el) => !first?.contains(el))
       all.filter((el) => first?.contains(el)).forEach((el) => io.observe(el))
       const observeLater = () => later.forEach((el) => io.observe(el))
-      if (scrollY > 0) observeLater()
-      else addEventListener('scroll', observeLater, { once: true, passive: true })
+      const scrollLinked = CSS.supports('animation-timeline: view()')
+      if (!scrollLinked && scrollY > 0) observeLater()
+      else if (!scrollLinked) addEventListener('scroll', observeLater, { once: true, passive: true })
     </script>
   </body>
 </html>

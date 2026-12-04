@@ -67,6 +67,7 @@
   --stagger: 200ms;
   --stagger-hero: 900ms;
   --reveal-distance: 24px;
+  --reveal-range: 30vh;
   --grain-amount: 0.015;
 
   --gutter: 16px;
@@ -141,5 +142,23 @@
   .js [data-reveal].is-visible {
     opacity: 1;
     translate: 0 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    .js main > section:not(:first-child) [data-reveal] {
+      opacity: 1;
+      translate: 0 0;
+      transition: none;
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry var(--reveal-range);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 var(--reveal-distance);
+    }
   }
 }
