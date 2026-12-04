@@ -146,6 +146,12 @@
     translate: 0 0;
   }
 
+  .intro-seen main > section:first-child [data-reveal] {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+
   @supports (animation-timeline: view()) {
     .js main > section:not(:first-child) [data-reveal] {
       opacity: 1;

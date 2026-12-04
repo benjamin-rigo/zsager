@@ -15,7 +15,10 @@ const { title, surface = 'dark' } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} | ${site.title}` : site.title}</title>
     <meta name="description" content={site.description} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      document.documentElement.classList.add('js')
+      if (sessionStorage.getItem('intro:' + location.pathname)) document.documentElement.classList.add('intro-seen')
+    </script>
   </head>
   <body data-surface={surface}>
     <slot />
@@ -35,6 +38,7 @@ const { title, surface = 'dark' } = Astro.props
       const all = [...document.querySelectorAll('[data-reveal]')]
       const later = all.filter((el) => !first?.contains(el))
       all.filter((el) => first?.contains(el)).forEach((el) => io.observe(el))
+      sessionStorage.setItem('intro:' + location.pathname, '1')
       const observeLater = () => later.forEach((el) => io.observe(el))
       const scrollLinked = CSS.supports('animation-timeline: view()')
       if (!scrollLinked && scrollY > 0) observeLater()
