@@ -39,7 +39,7 @@ const [lead, ...rest] = site.bio
     </Section>
     <section data-surface="dark" class="grid grid-cols-2 bg-background md:grid-cols-3">
       {site.livePhotos.map((photo) => (
-        <img data-reveal src={photo.src} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover" />
+        <img data-reveal src={photo.src} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover grayscale" />
       ))}
     </section>
   </main>
