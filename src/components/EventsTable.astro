@@ -21,15 +21,13 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', t
       <h3 class="font-display text-heading lg:col-span-2">{g.label}</h3>
       <ul class="flex flex-col lg:col-span-10">
         {g.events.map((e) => (
-          <li class:list={[tableRow, 'md:grid-cols-10']}>
-            <span class="flex flex-col md:contents">
-              <time datetime={e.date} class="md:col-span-1">{day.format(new Date(e.date))}</time>
-              <span class="flex flex-col md:col-span-4">
-                <span>{e.title}</span>
-                {e.note && <span>{e.note}</span>}
-              </span>
+          <li class:list={[tableRow, 'grid-cols-4 md:grid-cols-10']}>
+            <time datetime={e.date} class="md:col-span-1">{day.format(new Date(e.date))}</time>
+            <span class="col-span-3 flex flex-col md:col-span-4">
+              <span>{e.title}</span>
+              {e.note && <span>{e.note}</span>}
             </span>
-            <span class="flex gap-tight md:contents">
+            <span class="col-span-3 col-start-2 flex gap-tight md:contents">
               {e.venue && <span class="md:col-span-3">{e.venue}</span>}
               <span class="md:col-span-2 md:col-start-9">{e.city}</span>
             </span>
