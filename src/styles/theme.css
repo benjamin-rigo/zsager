@@ -67,7 +67,6 @@
   --stagger: 200ms;
   --stagger-hero: 900ms;
   --reveal-distance: 24px;
-  --reveal-distance-near: 8px;
   --grain-amount: 0.015;
 
   --gutter: 16px;
@@ -135,13 +134,8 @@
     transition-delay: calc(var(--i, 0) * var(--stagger));
   }
 
-  .js [data-reveal="slow"],
-  .js [data-reveal="near"] {
+  .js [data-reveal="slow"] {
     transition-duration: var(--duration-slow);
-  }
-
-  .js [data-reveal="near"] {
-    translate: 0 var(--reveal-distance-near);
   }
 
   .js [data-reveal].is-visible {
