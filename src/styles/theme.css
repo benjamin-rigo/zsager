@@ -125,11 +125,13 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-out var(--duration-page-out) ease-out both;
+    animation: page-out var(--duration-page-out) linear both;
+    mix-blend-mode: plus-lighter;
   }
 
   ::view-transition-new(root) {
-    animation: page-in var(--duration-page-out) ease-in both;
+    animation: page-in var(--duration-page-out) linear both;
+    mix-blend-mode: plus-lighter;
   }
 
   ::view-transition-group(header) {
