@@ -1,0 +1,39 @@
+---
+import { groupEvents, type Event } from '../lib/events'
+import events from '../content/events.json'
+import site from '../content/site.json'
+
+interface Props {
+  today?: string
+}
+const { today = new Date().toISOString().slice(0, 10) } = Astro.props
+const { upcoming, past } = groupEvents(events as Event[], today)
+const groups = [
+  ...(upcoming.length ? [{ label: site.copy.upcoming, events: upcoming }] : []),
+  ...past.map((g) => ({ label: String(g.year), events: g.events })),
+]
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+---
+<div class="flex flex-col gap-group">
+  {!upcoming.length && <p>{site.copy.noEvents}</p>}
+  {groups.map((g) => (
+    <div data-reveal class="grid gap-x-gutter gap-y-related lg:grid-cols-12">
+      <h3 class="font-display text-heading lg:col-span-2">{g.label}</h3>
+      <ul class="flex flex-col lg:col-span-10">
+        {g.events.map((e) => (
+          <li class="grid gap-x-gutter border-t border-border py-row first:border-t-0 first:pt-0 md:grid-cols-10">
+            <span class="flex gap-tight md:contents">
+              <time datetime={e.date} class="md:col-span-1">{day.format(new Date(e.date))}</time>
+              <span class="md:col-span-2">{e.city}</span>
+            </span>
+            <span class="md:col-span-3">{e.venue}</span>
+            <span class="flex flex-col md:col-span-4">
+              <span>{e.title}</span>
+              {e.note && <span>{e.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>

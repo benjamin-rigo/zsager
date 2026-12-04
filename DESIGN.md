@@ -15,7 +15,7 @@ Monokróm márka: a semleges szürke itt szándékos, mert a márkának nincs sa
 | `background` | #000000 | | #ffffff | | felület |
 | `foreground` | #fafafa | 20,12:1 | #000000 | 21:1 | szöveg, ikon, gombkeret |
 | `muted-foreground` | #afafaf | 9,57:1 | #595959 | 7,00:1 | kiadó neve, dátum, meta |
-| `border` | #646464 | 3,55:1 | #8c8c8c | 3,36:1 | táblázatsor-elválasztó (nyitott, lásd lent) |
+| `border` | #646464 | 3,55:1 | #8c8c8c | 3,36:1 | táblázatsor-elválasztó |
 | `ring` | #fafafa | 20,12:1 | #000000 | 21:1 | fókuszgyűrű |
 
 A felületet a szakasz `data-surface="light|dark"` attribútuma választja; a tokenek ugyanazok a nevek mindkettőn.
@@ -108,6 +108,8 @@ Visszafogott; a sorrendet mutatja (mi jön előbb), nem magát. Csak CSS és egy
 - Rámutatás a gombon: kitöltés `foreground`, felirat `background`.
 - Letiltott (pl. elfogyott lemez): látszik, áthúzott keret helyett halvány (`muted-foreground`) felirat és keret, mellette rövid ok („Sold out”).
 
-## Nyitott kérdések
+## Eseménytáblázat
 
-- **Táblázatsor-elválasztó:** a gaborlazar-mintában 1 px-es vonal van a sorok között. Ez szerkezeti elválasztó, a házszabály szerint előbb jóváhagyás kell. Az eseménytáblázat bemutatásakor döntjük el.
+Csoportok: „Upcoming” (ha van, növekvő sorrendben), utána évenként, csökkenő sorrendben; csoportok között `group`. lg-től balra a csoport címe (`heading`, 2 hasáb), jobbra a sorok; md-n a cím a sorok fölött. A sorok md-től 10 hasábosak ( dátum 1, város 2, helyszín 3, esemény 4, alatta a megjegyzés). Mobilon a dátum és a város egy sorban, alattuk a helyszín és az esemény. Dátum: „18 Jul” (az évet a csoport adja). Ha nincs közelgő esemény, egy rövid szöveg (`noEvents`) áll a táblázat fölött.
+
+A sorok között 1 px-es `border` vonal, fölötte és alatta `row` (12); csoporton belül az első sor fölött nincs vonal. Ez a „nincs vékony szürke keret” házszabály jóváhagyott kivétele (döntés 2026-12-04, a vonal nélküli változattal összevetve: mobilon a több soros események vonal nélkül összefolynak).

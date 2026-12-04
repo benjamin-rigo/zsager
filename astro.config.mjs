@@ -5,7 +5,8 @@ const devOnlyPages = {
   name: 'dev-only-pages',
   hooks: {
     'astro:config:setup': ({ command, injectRoute }) => {
-      if (command === 'dev') injectRoute({ pattern: '/design-system', entrypoint: './src/dev/design-system.astro' })
+      if (command !== 'dev') return
+      injectRoute({ pattern: '/design-system', entrypoint: './src/dev/design-system.astro' })
     },
   },
 }
