@@ -1,4 +1,5 @@
 ---
+import { linkAttrs } from '../lib/link'
 import Button from './Button.astro'
 import { releaseFormats } from '../lib/discography'
 import site from '../content/site.json'
@@ -11,7 +12,7 @@ const { release } = Astro.props
 const buy = release.physical.find((p) => p.inStock) ?? release.physical[0]
 ---
 <article data-reveal class="flex flex-col">
-  <a href={release.url} class="group flex flex-col gap-related">
+  <a href={release.url} {...linkAttrs(release.url)} class="group flex flex-col gap-related">
     <div class="overflow-hidden">
       <img src={release.cover} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102" />
     </div>

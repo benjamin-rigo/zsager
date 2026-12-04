@@ -1,4 +1,5 @@
 ---
+import { linkAttrs } from '../lib/link'
 import { buildDiscography, type DiscographyRow } from '../lib/discography'
 import { tableRow } from '../lib/table'
 import releases from '../content/releases.json'
@@ -15,7 +16,7 @@ const rows = buildDiscography(releases as Release[], extra as DiscographyRow[], 
         <span class="md:col-span-3">{r.artist}</span>
       </span>
       <span class="md:col-span-4">
-        {r.url ? <a href={r.url} class="hover:underline">{r.title}</a> : r.title}
+        {r.url ? <a href={r.url} {...linkAttrs(r.url)} class="hover:underline">{r.title}</a> : r.title}
       </span>
       <span class="flex gap-tight md:contents">
         <span class="empty:hidden md:col-span-2 md:empty:block">{r.label}</span>

@@ -1,4 +1,5 @@
 ---
+import { linkAttrs } from '../lib/link'
 import type { Video } from '../lib/types'
 
 interface Props {
@@ -9,6 +10,7 @@ const { video } = Astro.props
 <article data-reveal class="flex flex-col">
   <a
     href={`https://www.youtube.com/watch?v=${video.id}`}
+    {...linkAttrs(`https://www.youtube.com/watch?v=${video.id}`)}
     data-video={video.id}
     data-title={video.title}
     class="group overflow-hidden"
