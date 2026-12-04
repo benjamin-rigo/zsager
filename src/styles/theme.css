@@ -128,13 +128,12 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-out var(--duration-page-out) linear both;
-    mix-blend-mode: plus-lighter;
+    z-index: 1;
+    animation: page-out var(--duration-page-out) ease-out both;
   }
 
   ::view-transition-new(root) {
-    animation: page-in var(--duration-page-out) linear both;
-    mix-blend-mode: plus-lighter;
+    animation: none;
   }
 
   ::view-transition-group(header) {
@@ -143,12 +142,6 @@
 
   @keyframes page-out {
     to {
-      opacity: 0;
-    }
-  }
-
-  @keyframes page-in {
-    from {
       opacity: 0;
     }
   }
