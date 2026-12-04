@@ -80,7 +80,7 @@ Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” f
 
 ## Lábléc
 
-Sötét felület, a fejléc párja: balra az e-mail (levélküldő link), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
+Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
 
 ## Formák
 
