@@ -13,10 +13,12 @@ Monokróm márka: a semleges szürke itt szándékos, mert a márkának nincs sa
 | Token | Sötét felület | Kontraszt | Világos felület | Kontraszt | Használat |
 |---|---|---|---|---|---|
 | `background` | #000000 | | #ffffff | | felület |
-| `foreground` | #fafafa | 20,12:1 | #000000 | 21:1 | szöveg, ikon, gombkeret |
+| `foreground` | #d4d4d4 | 14,17:1 | #000000 | 21:1 | szöveg, ikon, gombkeret |
 | `muted-foreground` | #afafaf | 9,57:1 | #595959 | 7,00:1 | kiadó neve, dátum, meta |
 | `border` | #646464 | 3,55:1 | #8c8c8c | 3,36:1 | táblázatsor-elválasztó |
-| `ring` | #fafafa | 20,12:1 | #000000 | 21:1 | fókuszgyűrű |
+| `ring` | #fafafa | 20,12:1 | #000000 | 21:1 | fókuszgyűrű (sötéten a szövegnél világosabb, hogy kitűnjön) |
+
+Sötét felületen a szöveg nem tiszta fehér, mert az bántotta a szemet (döntés 2026-12-04: #fafafa → #d4d4d4).
 
 A felületet a szakasz `data-surface="light|dark"` attribútuma választja; a tokenek ugyanazok a nevek mindkettőn.
 
