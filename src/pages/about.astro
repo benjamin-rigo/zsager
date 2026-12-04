@@ -6,22 +6,30 @@ import DiscographyTable from '../components/DiscographyTable.astro'
 import FilmographyTable from '../components/FilmographyTable.astro'
 import Footer from '../components/Footer.astro'
 import site from '../content/site.json'
+
+const [lead, ...rest] = site.bio
 ---
 <Base title="About">
   <Header />
   <main>
-    <section data-surface="light" class="grid items-center gap-x-gutter gap-y-section bg-background px-page pb-section pt-section text-foreground md:grid-cols-12 md:pt-group">
-      <div class="flex flex-col gap-row md:col-span-6 lg:col-span-5">
-        {site.bio.map((p) => <p data-reveal class="max-w-prose" set:html={p} />)}
+    <section data-surface="light" class="flex flex-col gap-group bg-background px-page pb-section pt-group text-foreground">
+      <p data-reveal class="max-w-4xl font-display text-title" set:html={lead} />
+      <div data-reveal="slow" class="grid">
+        <img
+          src={site.aboutImage.src}
+          alt={site.aboutImage.alt}
+          width="2000"
+          height="2000"
+          class="aspect-portrait-short w-full object-cover md:aspect-video lg:col-start-1 lg:row-start-1"
+        />
+        <div data-surface="dark" class="grid gap-row bg-background p-related text-foreground md:p-gutter lg:col-start-1 lg:row-start-1 lg:grid-cols-12 lg:content-between lg:bg-transparent lg:bg-linear-to-r lg:from-background/70 lg:to-transparent">
+          {[rest.slice(0, 2), rest.slice(2)].map((half) => (
+            <div class="flex flex-col gap-row lg:col-span-5 lg:col-start-1">
+              {half.map((p) => <p class="max-w-prose" set:html={p} />)}
+            </div>
+          ))}
+        </div>
       </div>
-      <img
-        data-reveal="slow"
-        src={site.aboutImage.src}
-        alt={site.aboutImage.alt}
-        width="829"
-        height="829"
-        class="aspect-landscape w-full object-cover md:col-span-6 md:col-start-7"
-      />
     </section>
     <Section title={site.copy.discography}>
       <DiscographyTable />

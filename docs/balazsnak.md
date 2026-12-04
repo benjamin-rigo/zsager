@@ -33,7 +33,7 @@ Az oldal „Videos” része egy YouTube-lejátszási listából frissül magát
 ## 5. Tartalom, amit tőled kérünk
 
 - **Instagram-link:** a vázlatban még a Squarespace mintalinkje van.
-- **Fotók:** a két vázlatbeli fotó (a főoldali portré és az About oldal képe) eredeti, nagy felbontású fájlja, és a fotósok neve. Az About oldal képe most csak 829×829 px, nagy képernyőn kicsit lágy.
+- **Fotók:** a főoldali portré eredeti, nagy felbontású fájlja, és mindkét fotó (portré, About oldal képe) fotósának neve. Az About oldal képét a Bandcampről eredeti méretben megtaláltuk.
 - **Események:** a „Transcendent Waves · ambisonic ambient night” (Turbina, 2026) dátuma hiányzik, ezért egyelőre kimaradt; két 2025-ös és egy 2024-es eseménynél a helyszín hiányzik.
 - **Diszkográfia:** az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a vázlatban még hiányzik (a Bandcampről ki tudjuk tölteni, ha jó onnan).
 

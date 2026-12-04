@@ -78,7 +78,7 @@ Nyitórész mobilon: a fejléc és a szöveg, illetve a szöveg és a portré k�
 
 ## Képek
 
-Borító 1:1, videó 16:9, fekvő kép 5:4 (`landscape`, az About oldalon; vázlat: 723×576), portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Mobilon a nyitórész portréja 9:10 (`portrait-short`), a tetejéből és aljából vágva, hogy a nagyobb térközök mellett a nyitórész magassága ne nőjön (döntés 2026-12-04). Kép szögletes, `object-fit: cover`.
+Borító 1:1, videó 16:9, fekvő kép 5:4 (`landscape`), portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Mobilon a nyitórész portréja 9:10 (`portrait-short`), a tetejéből és aljából vágva, hogy a nagyobb térközök mellett a nyitórész magassága ne nőjön (döntés 2026-12-04). Kép szögletes, `object-fit: cover`.
 
 ## Kártya (kiadvány)
 
@@ -92,7 +92,7 @@ Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” f
 
 Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 3, cím 4 (Bandcamp-link, ha van), kiadó 2, formátum 2. Mobilon három sor: év és előadó; cím; kiadó és formátum (üres kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
 
-About oldal (a vázlat szerint): felül fehér bemutatkozás cím nélkül, a nyitórész felépítésével és térközeivel. Balra a bio bekezdései (`row` közzel, lg 5 hasáb; vázlat: 523 px, 12 px köz), jobbra a fekvő kép 5:4-ben (md-től 6 hasáb, a 7.-től); a kettő függőlegesen középre igazítva; mobilon a kép a szöveg alatt. Albumcím dőlt (`<em>`). Alatta a sötét „Discography”, majd a „Filmography” szakasz.
+About oldal (döntés 2026-12-04, a vázlattól eltérve, mert az „semmilyen” volt és nem jelezte, hogy lejjebb van még tartalom): felül fehér sáv, benne a bio első mondata nagyban (`title`, max. kb. 8 hasáb), alatta a fotó a teljes tartalomszélességben 16:9-ben (mobilon 9:10), ami kilóg a képernyő aljáról. lg-től a többi bekezdés a képre írva, fehérrel, balról sötétedő átmenet (`background` 70% → átlátszó) fölött: az első két bekezdés bal felül, a másik kettő bal alul (5 hasáb, `gutter` belső tér). lg alatt a bekezdések a kép alatti fekete blokkban. A kép a Bandcamp eredetijéből, 2000 px, `public/images/about.jpg`. Albumcím dőlt (`<em>`). Alatta a sötét „Discography”, majd a „Filmography” szakasz.
 
 Filmográfia: ugyanaz a sorstílus; md-től év 1, cím 4, típus 2, szerep 2, rendező/cég 3. Mobilon: év és típus; cím; szerep és rendező. Több év egy cellában, vesszővel, egy sorban. Forrás: `src/content/filmography.json` (kézi).
 
