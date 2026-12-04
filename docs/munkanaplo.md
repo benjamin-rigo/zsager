@@ -8,13 +8,14 @@ A Claude-dal közös munkamenetek idejét a munkamenet időbélyegei adják (els
 
 | Időszak | Óra | Összeg |
 |---|---:|---:|
-| Összesen | 0,5 | 4 000 Ft |
+| Összesen | 1,0 | 8 000 Ft |
 
 ## Tételek
 
 | Dátum | Munka | Óra | Összeg | Forrás |
 |---|---|---:|---:|---|
 | 2026-12-04 | Felmérés és tervezés: a Squarespace-vázlat átnézése, a referenciák (wa-ve.jp, gaborlazar.com) elemzése, a Bandcamp és YouTube automatikus átvételének kipróbálása, a vinyl-értékesítés tájékoztatójának megírása, stack- és szerkesztési javaslat | 0,5 | 4 000 Ft | munkamenet, 20:43–21:00 (kb. 17 perc), kerekítve |
+| 2026-12-04 | Terv és megvalósítási terv, Astro-váz, tokenek, `DESIGN.md`, Bandcamp- és YouTube-olvasó tesztekkel, szinkron futtató, élő YouTube-adat | 0,5 | 4 000 Ft | munkamenet, 21:00–21:20, kerekítve |
 | (kitöltendő) | Squarespace-vázlat elkészítése | ? | ? | kézi |
 | (kitöltendő) | Egyeztetés Balázzsal | ? | ? | kézi |
 
