@@ -31,7 +31,13 @@ const { title, surface = 'dark' } = Astro.props
           io.unobserve(el)
         })
       }, { rootMargin: '0px 0px -10% 0px' })
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
+      const first = document.querySelector('main > section')
+      const all = [...document.querySelectorAll('[data-reveal]')]
+      const later = all.filter((el) => !first?.contains(el))
+      all.filter((el) => first?.contains(el)).forEach((el) => io.observe(el))
+      const observeLater = () => later.forEach((el) => io.observe(el))
+      if (scrollY > 0) observeLater()
+      else addEventListener('scroll', observeLater, { once: true, passive: true })
     </script>
   </body>
 </html>
