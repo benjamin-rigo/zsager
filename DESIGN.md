@@ -78,6 +78,10 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
+## Lábléc
+
+Sötét felület, a fejléc párja: balra az e-mail (`heading`, levélküldő link), jobbra a linkek (Space Grotesk, `body` méret, mint a fejléc menüje); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
+
 ## Formák
 
 - **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, `label` szerep.
@@ -110,6 +114,6 @@ Visszafogott; a sorrendet mutatja (mi jön előbb), nem magát. Csak CSS és egy
 
 ## Eseménytáblázat
 
-Csoportok: „Upcoming” (ha van, növekvő sorrendben), utána évenként, csökkenő sorrendben; csoportok között `group`. lg-től balra a csoport címe (`heading`, 2 hasáb), jobbra a sorok; md-n a cím a sorok fölött. A sorok md-től 10 hasábosak ( dátum 1, város 2, helyszín 3, esemény 4, alatta a megjegyzés). Mobilon a dátum és a város egy sorban, alattuk a helyszín és az esemény. Dátum: „18 Jul” (az évet a csoport adja). Ha nincs közelgő esemény, egy rövid szöveg (`noEvents`) áll a táblázat fölött.
+Csoportok: „Upcoming” (ha van, növekvő sorrendben), utána évenként, csökkenő sorrendben; csoportok között `group`. lg-től balra a csoport címe (`heading`, 2 hasáb), jobbra a sorok; md-n a cím a sorok fölött. A sorok md-től 10 hasábosak ( dátum 1, város 2, helyszín 3, esemény 4, alatta a megjegyzés). Mobilon a dátum és a város egy sorban, alattuk a helyszín és az esemény. Dátum: „18 Jul” (az évet a csoport adja). Ha nincs közelgő esemény, nincs „Upcoming” csoport és magyarázó szöveg sem (döntés 2026-12-04).
 
 A sorok között 1 px-es `border` vonal, fölötte és alatta `row` (12); csoporton belül az első sor fölött nincs vonal. Ez a „nincs vékony szürke keret” házszabály jóváhagyott kivétele (döntés 2026-12-04, a vonal nélküli változattal összevetve: mobilon a több soros események vonal nélkül összefolynak).
