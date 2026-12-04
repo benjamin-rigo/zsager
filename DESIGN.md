@@ -4,7 +4,7 @@ A konkrét kinézet forrása kizárólag a Squarespace-vázlat; más projektből
 
 ## Hangulat
 
-Fekete-fehér, csendes, galériaszerű. A borítók és a fotók adják a színt, a felület visszahúzódik. Egyetlen fehér sáv van (a nyitórész), minden más fekete.
+Fekete-fehér, csendes, galériaszerű. A borítók és a fotók adják a színt, a felület visszahúzódik. Oldalanként egyetlen fehér sáv van a fejléc alatt (főoldalon a nyitórész, az About oldalon a bemutatkozás), minden más fekete.
 
 ## Színek
 
@@ -68,7 +68,7 @@ Nyitórész mobilon: a fejléc és a szöveg, illetve a szöveg és a portré k�
 
 ## Képek
 
-Borító 1:1, videó 16:9, portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Mobilon a nyitórész portréja 9:10 (`portrait-short`), a tetejéből és aljából vágva, hogy a nagyobb térközök mellett a nyitórész magassága ne nőjön (döntés 2026-12-04). Kép szögletes, `object-fit: cover`.
+Borító 1:1, videó 16:9, fekvő kép 5:4 (`landscape`, az About oldalon; vázlat: 723×576), portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Mobilon a nyitórész portréja 9:10 (`portrait-short`), a tetejéből és aljából vágva, hogy a nagyobb térközök mellett a nyitórész magassága ne nőjön (döntés 2026-12-04). Kép szögletes, `object-fit: cover`.
 
 ## Kártya (kiadvány)
 
@@ -82,7 +82,7 @@ Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” f
 
 Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 3, cím 4 (Bandcamp-link, ha van), kiadó 2, formátum 2. Mobilon három sor: év és előadó; cím; kiadó és formátum (üres kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
 
-About oldal: sötét, a fejléc fehér, mint a főoldalon. „About” szakasz: bio bekezdései (`related` közzel) balra, portré 4:5 jobbra, ugyanazon a rácson, mint a nyitórész; mobilon a portré a szöveg alatt. Alatta a „Discography” szakasz.
+About oldal (a vázlat szerint): felül fehér bemutatkozás cím nélkül, a nyitórész felépítésével és térközeivel. Balra a bio bekezdései (`row` közzel, lg 5 hasáb; vázlat: 523 px, 12 px köz), jobbra a fekvő kép 5:4-ben (md-től 6 hasáb, a 7.-től); a kettő függőlegesen középre igazítva; mobilon a kép a szöveg alatt. Albumcím dőlt (`<em>`). Alatta a sötét „Discography” szakasz.
 
 ## Lábléc
 

@@ -5,7 +5,7 @@
   "intro": "Balázs Zságer is a Budapest-based producer, live performer and founder of the label Free Sequence. His work moves between techno, ambient and film music.",
   "bio": [
     "Balázs Zságer is a Budapest-based producer, live performer and founder of the label Free Sequence. His work moves between techno, ambient and film music.",
-    "He started out as keyboardist and co-writer on Yonderboi's Shallow and Profound, then founded Žagar in 2001 and led the project for two decades. Žagar released records across Europe, supported Depeche Mode in Budapest and was remixed by Deadbeat, Minilogue and Vakula.",
+    "He started out as keyboardist and co-writer on Yonderboi's <em>Shallow and Profound</em>, then founded Žagar in 2001 and led the project for two decades. Žagar released records across Europe, supported Depeche Mode in Budapest and was remixed by Deadbeat, Minilogue and Vakula.",
     "Today he works mainly solo. His live sets are built on long-form structures, repetition and the use of chance. With visual artist Kati Katona he performs as an audiovisual duo.",
     "He runs Free Sequence together with Csaba Bognár (Sabw). The label releases atmospheric electronic music from Budapest and hosts a live series based on improvisation.",
     "Alongside his own records, he composes for film, television and theatre."
@@ -13,6 +13,10 @@
   "portrait": {
     "src": "https://images.squarespace-cdn.com/content/v1/6af222e4303ac173f6664a5c/08b0cd8b-c5db-4567-a184-e892ad0d985c/zsagerbalazs.jpg",
     "alt": "Black and white portrait of Balázs Zságer with long hair and glasses, looking to the right"
+  },
+  "aboutImage": {
+    "src": "https://images.squarespace-cdn.com/content/v1/6af222e4303ac173f6664a5c/b3a40ccf-9cc7-43ef-916d-54a9f4c65fae/0037560056_10.jpg?format=2500w",
+    "alt": "Black and white photo of Balázs Zságer in front of a wet wall, looking up"
   },
   "email": "zsager@freeseq.com",
   "links": [

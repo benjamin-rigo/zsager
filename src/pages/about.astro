@@ -9,21 +9,19 @@ import site from '../content/site.json'
 <Base title="About">
   <Header />
   <main>
-    <Section title="About">
-      <div class="grid gap-x-gutter gap-y-group md:grid-cols-12">
-        <div class="flex flex-col gap-related md:col-span-6 lg:col-span-5">
-          {site.bio.map((p) => <p data-reveal class="max-w-prose">{p}</p>)}
-        </div>
-        <img
-          data-reveal="slow"
-          src={site.portrait.src}
-          alt={site.portrait.alt}
-          width="800"
-          height="1000"
-          class="aspect-portrait w-full object-cover md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9"
-        />
+    <section data-surface="light" class="grid items-center gap-x-gutter gap-y-section bg-background px-page pb-section pt-section text-foreground md:grid-cols-12 md:pt-group">
+      <div class="flex flex-col gap-row md:col-span-6 lg:col-span-5">
+        {site.bio.map((p) => <p data-reveal class="max-w-prose" set:html={p} />)}
       </div>
-    </Section>
+      <img
+        data-reveal="slow"
+        src={site.aboutImage.src}
+        alt={site.aboutImage.alt}
+        width="829"
+        height="829"
+        class="aspect-landscape w-full object-cover md:col-span-6 md:col-start-7"
+      />
+    </section>
     <Section title={site.copy.discography}>
       <DiscographyTable />
     </Section>

@@ -44,6 +44,7 @@
 
   --aspect-portrait: 4 / 5;
   --aspect-portrait-short: 9 / 10;
+  --aspect-landscape: 5 / 4;
 
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
 
