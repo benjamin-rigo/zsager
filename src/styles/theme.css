@@ -154,6 +154,12 @@
       animation-timeline: view();
       animation-range: entry var(--reveal-start) entry calc(var(--reveal-start) + var(--reveal-range));
     }
+
+    .js main > section:not(:first-child) [data-reveal].is-revealed {
+      animation: none;
+      transition-property: opacity, translate;
+      transition-duration: var(--duration-reveal);
+    }
   }
 
   @keyframes reveal {

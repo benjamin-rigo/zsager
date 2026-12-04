@@ -39,6 +39,24 @@ const { title, surface = 'dark' } = Astro.props
       const scrollLinked = CSS.supports('animation-timeline: view()')
       if (!scrollLinked && scrollY > 0) observeLater()
       else if (!scrollLinked) addEventListener('scroll', observeLater, { once: true, passive: true })
+      const pending = new Set(scrollLinked ? later : [])
+      let queued = false
+      const settle = () => {
+        queued = false
+        const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+        for (const el of pending) {
+          const progress = el.getAnimations()[0]?.effect?.getComputedTiming().progress ?? 0
+          if (progress < 1 && !(atEnd && progress > 0)) continue
+          el.classList.add('is-revealed')
+          pending.delete(el)
+        }
+        if (!pending.size) removeEventListener('scroll', onScroll)
+      }
+      const onScroll = () => {
+        if (!queued) requestAnimationFrame(settle)
+        queued = true
+      }
+      if (pending.size) addEventListener('scroll', onScroll, { passive: true })
     </script>
   </body>
 </html>
