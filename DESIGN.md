@@ -20,41 +20,62 @@ Monokróm márka: a semleges szürke itt szándékos, mert a márkának nincs sa
 
 A felületet a szakasz `data-surface="light|dark"` attribútuma választja; a tokenek ugyanazok a nevek mindkettőn.
 
+## Skála
+
+Minden méret (betű, sortáv, térköz, fix méret) egy sorból jön: **2, 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128 px** (döntés 2026-12-04). A vázlat értékei ennek a sornak a legközelebbi lépcsőjére kerülnek; a vázlat ott, ahol nem következetes, nem minta.
+
 ## Betűk
 
-Saját tárhelyről (Fontsource), Google-kérés nincs.
+Saját tárhelyről (Fontsource), Google-kérés nincs. Space Grotesk 500 (címek, logó), 700 (gombfelirat); Raleway 500 (szöveg).
 
-- **Space Grotesk 500:** logó, menü, címek, gomb. Betűköz -0,05 em (a vázlatból: -1,43 / 28,59 px), a gombon +0,04 em.
-- **Raleway 500:** szövegtörzs, meta. Betűköz +0,01 em, sortáv 150%.
+| Szerep | Méret / sortáv | Betű | Vázlat | Használat |
+|---|---|---|---|---|
+| `title` | 32 / 32 | Space Grotesk 500, -0,05 em | 28,6 | szakaszcím |
+| `heading` | 20 / 24 | Space Grotesk 500, -0,05 em | 18,2–20 | logó, kártyacím, évszám, lábléc e-mail |
+| `body` | 16 / 24 | Raleway 500, +0,01 em | 14 | szöveg, menü, eseménysor |
+| `meta` | 12 / 20 | Raleway 500, +0,01 em | 13 | év, formátum, kiadó |
+| `label` | 12 / 12 | Space Grotesk 700, nagybetű, +0,04 em | 9,9 | gombfelirat |
 
-| Szerep | Méret | Sortáv | Betű | Vázlat (1728 px) | Használat |
-|---|---|---|---|---|---|
-| `title` | 28 px | 1,15 | Space Grotesk | 28,6 | szakaszcím (Latest Releases, Videos, Events) |
-| `heading` | 18 px | 1,25 | Space Grotesk | 18,2 | kártyacím, logó |
-| `nav` | 14 px | 1,25 | Space Grotesk | 14,1 | menü |
-| `body` | 14 px | 1,5 | Raleway | 14,1 | szöveg, eseménysor |
-| `meta` | 13 px | 1,5 | Raleway | 13 | kiadó, dátum |
-| `label` | 10 px, 700, nagybetűs | 1 | Space Grotesk | 9,9 | gombfelirat |
+Egy szerep, egy sortáv. A cím a szöveg 2×-e (a vázlat aránya). A vázlat eltérései, amiket ez egységesít: a logó, a kártyacím és a lábléc e-mail három közeli mérete (18,2 / 20 / 18,2, ez utóbbi Raleway-jel); a szöveg kétféle sortávja (1,6 és 1,4).
 
-A méretek a vázlat értékei egész pixelre kerekítve (döntés 2026-12-04: az oldal most kinézet-központú, az akadálymentesség nem elsődleges). Nagybetűs, ritkított címke cím fölött nincs; a nagybetű csak a gombfeliraté (a vázlatból).
+## Szín
 
-## Térköz
+Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe beolvad. A `muted-foreground` csak letiltott elemen van. Hierarchiát méret és betű ad, nem szín.
 
-Skála: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px. Oldalon szerepek:
+## Rács
+
+- 12 hasáb, hasábköz (`gutter`) 16 / md 24 / lg 32.
+- Oldalszél (`page`) 16 / md 24 / lg 64 (vázlat: 69 = a képernyő 4%-a).
+- Kiadványok: 1 / md 2 / lg 4 oszlop (3 hasáb). Videók: 1 / md 2 / lg 3 oszlop (4 hasáb). A szélek így közös függőleges vonalra esnek.
+
+## Szakasz
+
+Minden szakasz ugyanúgy épül (`Section`): fent egy sorban a cím és, ha van, a gomb (jobbra, a címmel függőlegesen középre igazítva); alatta a tartalom. Az Events is ezt kapja (a vázlatban balra a cím, jobbra a lista: ez egységesítve).
+
+## Függőleges ritmus
 
 | Szerep | Érték | Használat |
 |---|---|---|
-| `snug` | 4 | kártyacím és a leírása |
-| `tight` | 8 | ikon és szöveg, egy soron belül |
-| `row` | 12 | sorok között (táblázatsor, meta-sor) |
-| `related` | 16 / md 24 | kártyák egymás közt |
-| `group` | 32 / md 48 | szakaszcím és tartalma |
-| `section` | 64 / md 96 / lg 128 | szakaszok között |
-| `page` | 16 / md 24 / lg 64 | az oldal bal és jobb széle (vázlat: ~60 px) |
+| `tight` | 8 | kártyacím és leírása; egy soron belül |
+| `row` | 12 | leírás és meta; táblázatsorok |
+| `related` | 16 | kép és kártyacím |
+| `gutter` | 16 / md 24 / lg 32 | kártyák között vízszintesen (hasábköz) |
+| `group` (sorok) | 32 / md 48 / lg 64 | kártyasorok között függőlegesen: nagyobb, mint a kártyán belüli 16, hogy látszódjon, hol ér véget egy kártya |
+| `group` | 32 / md 48 / lg 64 | szakaszcím és tartalma (vázlat: ~80) |
+| `section` | 64 / md 96 / lg 128 | szakasz teteje és alja (vázlat: ~137) |
+| `page` | 16 / md 24 / lg 64 | oldalszél |
+
+## Képek
+
+Borító 1:1, videó 16:9, portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Kép szögletes, `object-fit: cover`.
+
+## Kártya (kiadvány)
+
+Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva), meta sor (év · formátumok). A borító és a cím a Bandcamp-oldalra visz; „Read more” link nincs. Ha van fizikai változat, alatta a gomb. A vázlatban a kártyák magassága a leírás hossza miatt 134 és 246 px között szórt; a 4 soros vágás ezt egységesíti.
 
 ## Formák
 
-- **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, Space Grotesk 700, nagybetű, +0,04 em. Felirat 10 px, mint a vázlatban.
+- **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, `label` szerep.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
 

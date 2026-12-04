@@ -1,22 +1,99 @@
 ---
 import Base from '../layouts/Base.astro'
 import Button from '../components/Button.astro'
+import Section from '../components/Section.astro'
+import ReleaseCard from '../components/ReleaseCard.astro'
 import site from '../content/site.json'
+import releases from '../content/releases.json'
+import videos from '../content/videos.json'
+import type { Release } from '../lib/types'
 
-const surfaces = ['light', 'dark'] as const
+const roles = [
+  { cls: 'font-display text-title', name: 'title', spec: '32 / 32 · Space Grotesk 500', sample: site.copy.latestReleases },
+  { cls: 'font-display text-heading', name: 'heading', spec: '20 / 24 · Space Grotesk 500', sample: 'Zságer Balázs - Aqua Obscura' },
+  { cls: 'text-body', name: 'body', spec: '16 / 24 · Raleway 500', sample: site.intro },
+  { cls: 'text-meta', name: 'meta', spec: '12 / 20 · Raleway 500', sample: '2024 · Cassette, Vinyl, Digital' },
+  { cls: 'font-display text-label font-bold uppercase', name: 'label', spec: '12 / 12 · Space Grotesk 700', sample: site.copy.buyOnBandcamp },
+]
+const scale = [2, 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128]
+const rhythm = ['tight 8', 'row 12', 'related 16', 'gutter 16 / 24 / 32', 'group 32 / 48 / 64', 'section 64 / 96 / 128', 'page 16 / 24 / 64']
+const shown = (releases as Release[]).filter((r) => r.physical.length).concat(releases as Release[]).slice(0, 4)
+const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => ({ ...p, inStock: false })) }
 ---
 <Base title="Design system">
   <main>
-    {surfaces.map((surface) => (
-      <section data-surface={surface} class="bg-background px-page py-section text-foreground">
-        <h2 class="font-display text-title">Button · {surface}</h2>
-        <div class="mt-group flex flex-wrap items-center gap-related">
+    <Section title="Typography" surface="light">
+      <div class="flex flex-col gap-group">
+        {roles.map((r) => (
+          <div class="grid gap-tight md:grid-cols-12 md:gap-gutter">
+            <p class="text-meta md:col-span-3">{r.name}<br />{r.spec}</p>
+            <p class:list={[r.cls, 'md:col-span-9 max-w-prose']}>{r.sample}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+
+    <Section title="Color" surface="light">
+      <div class="grid grid-cols-2 gap-gutter md:grid-cols-4">
+        {(['light', 'dark'] as const).map((s) => (
+          <div data-surface={s} class="flex flex-col gap-row bg-background p-related text-foreground">
+            <p class="font-display text-heading">{s}</p>
+            <p class="text-body">foreground</p>
+            <p class="text-body text-muted-foreground">muted · disabled only</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+
+    <Section title="Scale" surface="light">
+      <div class="flex flex-wrap items-end gap-related">
+        {scale.map((n) => (
+          <div class="flex flex-col items-start gap-tight">
+            <div class="bg-foreground" style={`width:${n}px;height:${n}px`} />
+            <p class="text-meta">{n}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="mt-group grid gap-row text-body md:grid-cols-2">
+        {rhythm.map((r) => <li>{r}</li>)}
+      </ul>
+    </Section>
+
+    <Section title={site.copy.latestReleases} action={{ href: '#', label: site.copy.seeAll }}>
+      <div class="grid grid-cols-12 gap-gutter">
+        {Array.from({ length: 12 }, (_, i) => (
+          <div class="h-tight bg-muted-foreground">
+            <span class="sr-only">column {i + 1}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-related grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
+        {shown.map((r) => <ReleaseCard release={r} />)}
+      </div>
+    </Section>
+
+    <Section title={site.copy.videos}>
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+        {videos.slice(0, 3).map((v) => (
+          <figure class="flex flex-col gap-related">
+            <img src={v.thumb} alt="" class="aspect-video w-full object-cover" />
+            <figcaption class="flex flex-col gap-tight">
+              <span class="font-display text-heading">{v.title}</span>
+              <span class="text-meta">{v.published.slice(0, 4)}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+
+    <Section title="States">
+      <div class="grid gap-gutter md:grid-cols-2 lg:grid-cols-4">
+        <ReleaseCard release={soldOut} />
+        <div class="flex flex-col items-start gap-related">
           <Button href="#">{site.copy.learnMore}</Button>
-          <Button href="#">{site.copy.buyOnBandcamp}</Button>
-          <Button href="#">{site.copy.seeAll}</Button>
           <Button href="#" disabled={site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
         </div>
-      </section>
-    ))}
+      </div>
+    </Section>
   </main>
 </Base>

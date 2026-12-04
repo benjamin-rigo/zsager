@@ -1,0 +1,25 @@
+---
+import Button from './Button.astro'
+import { releaseFormats } from '../lib/discography'
+import site from '../content/site.json'
+import type { Release } from '../lib/types'
+
+interface Props {
+  release: Release
+}
+const { release } = Astro.props
+const buy = release.physical.find((p) => p.inStock) ?? release.physical[0]
+---
+<article class="flex flex-col">
+  <a href={release.url} class="flex flex-col gap-related">
+    <img src={release.cover} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover" />
+    <h3 class="font-display text-heading">{release.title}</h3>
+  </a>
+  <p class="mt-tight line-clamp-4">{release.description}</p>
+  <p class="mt-row text-meta">{release.date.slice(0, 4)} · {releaseFormats(release)}</p>
+  {buy && (
+    <div class="mt-related">
+      <Button href={buy.buyUrl} disabled={buy.inStock ? undefined : site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
+    </div>
+  )}
+</article>

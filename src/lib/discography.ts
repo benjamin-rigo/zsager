@@ -11,6 +11,8 @@ export interface DiscographyRow {
 
 const FORMAT_LABEL: Record<PhysicalFormat, string> = { vinyl: 'Vinyl', cassette: 'Cassette', cd: 'CD', other: 'Other' }
 
+export const releaseFormats = (r: Release) => [...r.physical.map((p) => FORMAT_LABEL[p.format]), 'Digital'].join(', ')
+
 const stripArtist = (title: string, artist: string) =>
   title.startsWith(artist) ? title.slice(artist.length).replace(/^\s*[-–]\s*/, '') : title
 
@@ -22,7 +24,7 @@ export function buildDiscography(releases: Release[], extra: DiscographyRow[], a
       artist: r.artist,
       title: stripArtist(r.title, r.artist),
       label: 'Free Sequence',
-      format: [...r.physical.map((p) => FORMAT_LABEL[p.format]), 'Digital'].join(', '),
+      format: releaseFormats(r),
       url: r.url,
     }))
   return [...fromBandcamp, ...extra].sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))

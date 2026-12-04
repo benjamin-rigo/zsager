@@ -29,29 +29,26 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Raleway", system-ui, sans-serif;
 
-  --text-title: 1.75rem;
-  --text-title--line-height: 1.15;
+  --text-title: 2rem;
+  --text-title--line-height: 2rem;
   --text-title--letter-spacing: -0.05em;
-  --text-heading: 1.125rem;
-  --text-heading--line-height: 1.25;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.5rem;
   --text-heading--letter-spacing: -0.05em;
-  --text-nav: 0.875rem;
-  --text-nav--line-height: 1.25;
-  --text-nav--letter-spacing: -0.05em;
-  --text-body: 0.875rem;
-  --text-body--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
   --text-body--letter-spacing: 0.01em;
-  --text-meta: 0.8125rem;
-  --text-meta--line-height: 1.5;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.25rem;
   --text-meta--letter-spacing: 0.01em;
-  --text-label: 0.625rem;
-  --text-label--line-height: 1;
+  --text-label: 0.75rem;
+  --text-label--line-height: 0.75rem;
   --text-label--letter-spacing: 0.04em;
 
-  --spacing-snug: 4px;
   --spacing-tight: 8px;
   --spacing-row: 12px;
-  --spacing-related: var(--related);
+  --spacing-related: 16px;
+  --spacing-gutter: var(--gutter);
   --spacing-group: var(--group);
   --spacing-section: var(--section);
   --spacing-page: var(--page);
@@ -59,7 +56,7 @@
 }
 
 :root {
-  --related: 16px;
+  --gutter: 16px;
   --group: 32px;
   --section: 64px;
   --page: 16px;
@@ -67,7 +64,7 @@
 
 @media (width >= 48rem) {
   :root {
-    --related: 24px;
+    --gutter: 24px;
     --group: 48px;
     --section: 96px;
     --page: 24px;
@@ -76,6 +73,8 @@
 
 @media (width >= 64rem) {
   :root {
+    --gutter: 32px;
+    --group: 64px;
     --section: 128px;
     --page: 64px;
   }

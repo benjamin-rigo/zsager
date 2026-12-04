@@ -1,0 +1,20 @@
+---
+import Button from './Button.astro'
+
+interface Props {
+  title: string
+  surface?: 'light' | 'dark'
+  action?: { href: string; label: string }
+  id?: string
+}
+const { title, surface = 'dark', action, id } = Astro.props
+---
+<section id={id} data-surface={surface} class="bg-background px-page py-section text-foreground">
+  <div class="flex items-center justify-between gap-related">
+    <h2 class="font-display text-title">{title}</h2>
+    {action && <Button href={action.href}>{action.label}</Button>}
+  </div>
+  <div class="mt-group">
+    <slot />
+  </div>
+</section>
