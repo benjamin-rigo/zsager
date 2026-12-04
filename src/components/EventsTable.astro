@@ -17,19 +17,21 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', t
 ---
 <div class="flex flex-col gap-group">
   {groups.map((g) => (
-    <div data-reveal class="grid gap-x-gutter gap-y-related lg:grid-cols-12">
+    <div data-reveal class="grid gap-x-gutter gap-y-gutter lg:grid-cols-12">
       <h3 class="font-display text-heading lg:col-span-2">{g.label}</h3>
       <ul class="flex flex-col lg:col-span-10">
         {g.events.map((e) => (
           <li class:list={[tableRow, 'md:grid-cols-10']}>
-            <span class="flex gap-tight md:contents">
+            <span class="flex flex-col md:contents">
               <time datetime={e.date} class="md:col-span-1">{day.format(new Date(e.date))}</time>
-              <span class="md:col-span-2">{e.city}</span>
+              <span class="flex flex-col md:col-span-4">
+                <span>{e.title}</span>
+                {e.note && <span>{e.note}</span>}
+              </span>
             </span>
-            <span class="md:col-span-3">{e.venue}</span>
-            <span class="flex flex-col md:col-span-4">
-              <span>{e.title}</span>
-              {e.note && <span>{e.note}</span>}
+            <span class="flex gap-tight md:contents">
+              {e.venue && <span class="md:col-span-3">{e.venue}</span>}
+              <span class="md:col-span-2 md:col-start-9">{e.city}</span>
             </span>
           </li>
         ))}
