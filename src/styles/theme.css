@@ -67,6 +67,7 @@
   --stagger: 200ms;
   --stagger-hero: 900ms;
   --reveal-distance: 24px;
+  --reveal-start: 15vh;
   --reveal-range: 30vh;
   --grain-amount: 0.015;
 
@@ -151,7 +152,7 @@
       transition: none;
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry var(--reveal-range);
+      animation-range: entry var(--reveal-start) entry calc(var(--reveal-start) + var(--reveal-range));
     }
   }
 
