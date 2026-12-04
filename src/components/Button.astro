@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string
+  disabled?: string
+}
+const { href, disabled } = Astro.props
+
+const base =
+  'inline-flex h-control items-center justify-center rounded-full border-2 px-6 font-display text-label uppercase'
+---
+{disabled ? (
+  <span class="inline-flex items-center gap-tight">
+    <span class:list={[base, 'border-muted-foreground text-muted-foreground']} aria-disabled="true">
+      <slot />
+    </span>
+    <span class="text-meta text-muted-foreground">{disabled}</span>
+  </span>
+) : (
+  <a href={href} class:list={[base, 'border-foreground hover:bg-foreground hover:text-background']}>
+    <slot />
+  </a>
+)}

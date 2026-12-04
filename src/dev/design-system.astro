@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'
+import Button from '../components/Button.astro'
+import site from '../content/site.json'
+
+const surfaces = ['light', 'dark'] as const
+---
+<Base title="Design system">
+  <main>
+    {surfaces.map((surface) => (
+      <section data-surface={surface} class="bg-background px-page py-section text-foreground">
+        <h2 class="font-display text-title">Button · {surface}</h2>
+        <div class="mt-group flex flex-wrap items-center gap-related">
+          <Button href="#">{site.copy.learnMore}</Button>
+          <Button href="#">{site.copy.buyOnBandcamp}</Button>
+          <Button href="#">{site.copy.seeAll}</Button>
+          <Button href="#" disabled={site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
