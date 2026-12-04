@@ -129,7 +129,7 @@
   }
 
   ::view-transition-new(root) {
-    animation: page-in var(--duration-reveal) var(--ease-reveal) both;
+    animation: page-in var(--duration-page-out) ease-in both;
   }
 
   ::view-transition-group(header) {
@@ -145,7 +145,6 @@
   @keyframes page-in {
     from {
       opacity: 0;
-      translate: 0 var(--reveal-distance);
     }
   }
 
@@ -168,9 +167,8 @@
   }
 
   .intro-seen main > section:first-child [data-reveal] {
-    opacity: 1;
-    translate: 0 0;
-    transition: none;
+    transition-duration: var(--duration-reveal);
+    transition-delay: 0s;
   }
 
   @supports (animation-timeline: view()) {

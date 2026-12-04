@@ -115,11 +115,11 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 | `duration-reveal` | 1400 ms | megjelenés görgetésre |
 | `duration-slow` | 2400 ms | a nyitórész portréja |
 | `duration-scroll` | 2000 ms | oldalon belüli ugrás (pl. Contact) lassú, lágyan induló és megálló görgetéssel |
-| `duration-page-out` | 400 ms | oldalváltás: a régi oldal ennyi alatt halványul el, az új `duration-reveal` alatt úszik be alulról (`reveal-distance`), a fejléc helyben marad (döntés 2026-12-04) |
+| `duration-page-out` | 400 ms | oldalváltás: a régi oldal ennyi alatt halványul el, az új ennyi alatt jelenik meg (csak áttűnés, a háttér nem mozog); az első szakasz tartalma közben együtt, `duration-reveal` alatt úszik be alulról; a fejléc helyben marad (döntés 2026-12-04) |
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
 | `stagger` | 200 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
 | `reveal-start`, `reveal-range` | 25vh, 50vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: a képernyő aljától `reveal-start` magasságban kezdenek (betöltéskor így az első sor sem látszik), és `reveal-range` görgetés alatt érnek a helyükre (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
-| `stagger-hero` | 900 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; csak a legelső belépéskor (böngészőfülenként egyszer), utána az első szakasz azonnal látszik |
+| `stagger-hero` | 900 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; csak a legelső belépéskor (böngészőfülenként egyszer), utána oldalváltáskor az első szakasz tartalma egyszerre úszik be |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
 
