@@ -31,7 +31,7 @@ Saját tárhelyről (Fontsource), Google-kérés nincs. Space Grotesk 500 (címe
 | Szerep | Méret / sortáv | Betű | Vázlat | Használat |
 |---|---|---|---|---|
 | `title` | 32 / 32 | Space Grotesk 500, -0,05 em | 28,6 | szakaszcím |
-| `heading` | 20 / 24 | Space Grotesk 500, -0,05 em | 18,2–20 | logó, kártyacím, évszám, lábléc e-mail |
+| `heading` | 20 / 24 | Space Grotesk 500, -0,05 em | 18,2–20 | logó, kártyacím, évszám |
 | `body` | 12 / 20 | Raleway 500, +0,01 em | 14 / 13 | szöveg, menü, eseménysor, év, formátum, kiadó |
 | `label` | 12 / 12 | Space Grotesk 700, nagybetű, +0,04 em | 9,9 | gombfelirat |
 
@@ -80,7 +80,7 @@ Kép 16:9, alatta a cím (`heading`, `related` távolságra). Nincs „Play” f
 
 ## Lábléc
 
-Sötét felület, a fejléc párja: balra az e-mail (`heading`, levélküldő link), jobbra a linkek (Space Grotesk, `body` méret, mint a fejléc menüje); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
+Sötét felület, a fejléc párja: balra az e-mail (levélküldő link), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül nincs saját tér, az előző szakasz alsó tere (`section`) választja el; alul `group`. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
 
 ## Formák
 
