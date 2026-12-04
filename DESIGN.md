@@ -112,10 +112,10 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 
 | Token | Érték | Használat |
 |---|---|---|
-| `duration-reveal` | 900 ms | megjelenés görgetésre |
-| `duration-slow` | 1600 ms | a nyitórész portréja |
+| `duration-reveal` | 1400 ms | megjelenés görgetésre |
+| `duration-slow` | 2400 ms | a nyitórész portréja |
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
-| `stagger` | 120 ms | az egyszerre megjelenő elemek közti késés |
+| `stagger` | 200 ms | az egyszerre megjelenő elemek közti késés |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
 

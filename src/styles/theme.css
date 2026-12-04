@@ -61,10 +61,10 @@
 }
 
 :root {
-  --duration-reveal: 900ms;
-  --duration-slow: 1600ms;
+  --duration-reveal: 1400ms;
+  --duration-slow: 2400ms;
   --duration-hover: 700ms;
-  --stagger: 120ms;
+  --stagger: 200ms;
   --reveal-distance: 24px;
   --grain-amount: 0.015;
 
