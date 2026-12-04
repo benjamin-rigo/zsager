@@ -12,7 +12,8 @@ const devOnlyPages = {
 }
 
 export default defineConfig({
-  site: 'https://zsagerbalazs.com',
+  site: process.env.SITE || 'https://zsagerbalazs.com',
+  base: process.env.BASE_PATH || '/',
   integrations: [devOnlyPages],
   vite: { plugins: [tailwindcss()] },
 })

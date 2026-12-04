@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linkAttrs } from './link'
+import { linkAttrs, withBase } from './link'
 
 describe('linkAttrs', () => {
   it('opens http and https links in a new tab', () => {
@@ -11,5 +11,19 @@ describe('linkAttrs', () => {
     expect(linkAttrs('/about')).toEqual({})
     expect(linkAttrs('#contact')).toEqual({})
     expect(linkAttrs('mailto:a@b.c')).toEqual({})
+  })
+})
+
+describe('withBase', () => {
+  it('prefixes root-relative paths with the base', () => {
+    expect(withBase('/about', '/zsager/')).toBe('/zsager/about')
+    expect(withBase('/', '/zsager')).toBe('/zsager/')
+    expect(withBase('/images/a.jpg', '/')).toBe('/images/a.jpg')
+  })
+
+  it('leaves external, anchor and mailto links alone', () => {
+    expect(withBase('https://x.com', '/zsager/')).toBe('https://x.com')
+    expect(withBase('#contact', '/zsager/')).toBe('#contact')
+    expect(withBase('mailto:a@b.c', '/zsager/')).toBe('mailto:a@b.c')
   })
 })

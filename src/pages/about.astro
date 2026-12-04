@@ -6,6 +6,7 @@ import DiscographyTable from '../components/DiscographyTable.astro'
 import FilmographyTable from '../components/FilmographyTable.astro'
 import Footer from '../components/Footer.astro'
 import site from '../content/site.json'
+import { withBase } from '../lib/link'
 
 const [lead, ...rest] = site.bio
 ---
@@ -16,7 +17,7 @@ const [lead, ...rest] = site.bio
       <p data-reveal class="max-w-4xl font-display text-title" set:html={lead} />
       <div data-reveal="slow" class="grid">
         <img
-          src={site.aboutImage.src}
+          src={withBase(site.aboutImage.src)}
           alt={site.aboutImage.alt}
           width="2000"
           height="2000"
@@ -39,7 +40,7 @@ const [lead, ...rest] = site.bio
     </Section>
     <section data-surface="dark" class="grid grid-cols-2 bg-background md:grid-cols-3">
       {site.livePhotos.map((photo) => (
-        <img data-reveal src={photo.src} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover grayscale" />
+        <img data-reveal src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover grayscale" />
       ))}
     </section>
   </main>

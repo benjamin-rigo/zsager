@@ -1,6 +1,7 @@
 ---
 import Button from './Button.astro'
 import site from '../content/site.json'
+import { withBase } from '../lib/link'
 ---
 <section data-surface="light" class="[--stagger:var(--stagger-hero)] grid items-center gap-x-gutter gap-y-section bg-background px-page pb-section pt-section md:py-group text-foreground md:grid-cols-12">
   <div class="flex flex-col items-start gap-related md:col-span-6 lg:col-span-5">
@@ -10,7 +11,7 @@ import site from '../content/site.json'
   <img
     data-reveal="slow"
     data-reveal-order="0"
-    src={site.portrait.src}
+    src={withBase(site.portrait.src)}
     alt={site.portrait.alt}
     width="800"
     height="1000"
