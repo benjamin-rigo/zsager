@@ -6,7 +6,7 @@
 [data-surface="dark"] {
   --background: #000000;
   --noise-dark: #000000;
-  --noise-light: #1d1d1d;
+  --noise-light: #141414;
   --foreground: #fafafa;
   --muted-foreground: #afafaf;
   --border: #646464;
@@ -66,7 +66,7 @@
   --duration-hover: 700ms;
   --stagger: 120ms;
   --reveal-distance: 24px;
-  --grain-opacity: 0.08;
+  --grain-opacity: 0.14;
 
   --gutter: 16px;
   --group: 32px;
