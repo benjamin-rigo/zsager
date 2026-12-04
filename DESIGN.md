@@ -45,7 +45,7 @@ Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe b
 
 A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most az Events szakaszon van (`Section noise`).
 
-- Lassan hullámzó, torzított turbulens zaj `noise-dark` (#000000) és `noise-light` (#1d1d1d, a vázlat darkAccent színe) között, WebGL-lel.
+- Nagy, puha foltokból álló, nagyon lassan hullámzó zaj (3 oktáv, döntés 2026-12-04: kevésbé részletes, lassabb) `noise-dark` (#000000) és `noise-light` (#1d1d1d, a vázlat darkAccent színe) között, WebGL-lel.
 - A vászon a szakasz méretének 1/8-án rajzol, a böngésző nagyítja fel: ettől puha, elmosott, és olcsó.
 - Fölötte szemcse (`grain`: SVG-zajminta, `grain-opacity` 0,08; az „átlátszó szín nincs” szabály kivétele, mert textúra, nem szín).
 - Legfeljebb 30 képkocka/s, és csak akkor fut, amikor a szakasz látszik. Csökkentett mozgásnál egy álló kép. WebGL nélkül fekete marad.

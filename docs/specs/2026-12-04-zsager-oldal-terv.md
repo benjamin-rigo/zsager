@@ -43,8 +43,8 @@ Mért értékek a vázlatból (1728 px széles képernyőn), amiket a rendszer a
 1. Fejléc: balra `zsagerbalazs`, jobbra About, Contact (a láblécre ugrik).
 2. Nyitórész (fehér): rövid bio és „Learn more” gomb balra, portré jobbra.
 3. Latest Releases (fekete): a legutóbbi 8 Free Sequence kiadvány 4 oszlopban: borító, cím, leírás, kiadó. „See all” a teljes listára. Ha egy kiadványnak van vinyl vagy kazetta változata, alatta: formátum, ár, „Buy on Bandcamp” (elfogyottnál letiltva, „Sold out”).
-4. Videos: 3 oszlop, a YouTube lejátszási listából (vagy névszűrésből, nyitott). Kattintásra a videó helyben indul (előtte csak a kép töltődik be).
-5. Events: évenként csoportosítva, gaborlazar-táblázatként: `dátum | város | helyszín | esemény | megjegyzés`. A jövőbeli események felül, kiemelve.
+4. Events: évenként csoportosítva, gaborlazar-táblázatként: `dátum | város | helyszín | esemény | megjegyzés`. A jövőbeli események felül, kiemelve.
+5. Videos: 3 oszlop, a YouTube lejátszási listából (vagy névszűrésből, nyitott). Kattintásra a videó helyben indul (előtte csak a kép töltődik be).
 6. Lábléc: e-mail (zsager@freeseq.com), Instagram, YouTube, Bandcamp.
 
 **Releases:** saját oldal nincs; a „See all” a Free Sequence Bandcamp-oldalára visz (döntés 2026-12-04).
