@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
 @import "@fontsource/raleway/500.css";
 
 [data-surface="dark"] {
@@ -54,7 +55,7 @@
   --spacing-group: var(--group);
   --spacing-section: var(--section);
   --spacing-page: var(--page);
-  --spacing-control: 48px;
+  --spacing-control: 40px;
 }
 
 :root {

@@ -1,6 +1,6 @@
 # Design System: zsagerbalazs
 
-A forrás a Squarespace-vázlat (aqua-piccolo-aybe.squarespace.com, 2026-12-04-én mérve, 1728 px széles képernyőn). A vázlat a betűket a képernyőhöz skálázza; itt fix lépcsők vannak, a vázlat arányait tartva. Új érték előbb ide kerül, mérve, utána a `src/styles/theme.css`-be. Komponensben és oldalon egyedi érték nincs.
+A konkrét kinézet forrása kizárólag a Squarespace-vázlat; más projektből (pl. Csányi) csak az általános szabályok jönnek (tokenek, skála, mérés, kontraszt, olvashatóság, célterület). A forrás a Squarespace-vázlat (aqua-piccolo-aybe.squarespace.com, 2026-12-04-én mérve, 1728 px széles képernyőn). A vázlat a betűket a képernyőhöz skálázza; itt fix lépcsők vannak, a vázlat arányait tartva. Új érték előbb ide kerül, mérve, utána a `src/styles/theme.css`-be. Komponensben és oldalon egyedi érték nincs.
 
 ## Hangulat
 
@@ -34,7 +34,7 @@ Saját tárhelyről (Fontsource), Google-kérés nincs.
 | `nav` | 16 px | 1,25 | Space Grotesk | 14,1 | menü |
 | `body` | 16 px | 1,5 | Raleway | 14,1 | szöveg, eseménysor |
 | `meta` | 14 px | 1,5 | Raleway | 13 | kiadó, dátum |
-| `label` | 14 px, nagybetűs | 1 | Space Grotesk | 9,9 | gombfelirat |
+| `label` | 14 px, 700, nagybetűs | 1 | Space Grotesk | 9,9 | gombfelirat |
 
 A cím legalább 2× a törzsszöveg. Nagybetűs, ritkított címke cím fölött nincs; a nagybetű csak a gombfeliraté (a vázlatból).
 
@@ -54,7 +54,7 @@ Skála: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px. Oldalon szerepek:
 
 ## Formák
 
-- **Vezérlő:** pill, 2 px keret (`foreground`), 48 px magas, 24 px vízszintes belső tér. Eltérés a vázlattól (szögletes, 10 px-es felirat): a házszabály szerint pill, és a felirat 14 px. Jóváhagyásra vár.
+- **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, Space Grotesk 700, nagybetű, +0,04 em. Egyetlen eltérés: a felirat 14 px (vázlat: ~10 px), olvashatóság miatt.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
 
