@@ -98,7 +98,7 @@ Filmográfia: ugyanaz a sorstílus; md-től év 1, cím 4, típus 2, szerep 2, r
 
 ## Lábléc
 
-Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul egyforma: mobilon és tableten `section` (64 / 96 px), lg-től `group` (64 px) (döntés 2026-12-04); az utolsó szakasz alsó terével (`section`) együtt kicsit több levegő a lábléc előtt (döntés 2026-12-04). Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
+Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul `section` (64 / 96 / 128 px) (döntés 2026-12-04); az utolsó szakasz alsó terével (`section`) együtt kicsit több levegő a lábléc előtt (döntés 2026-12-04). Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A fejléc „Contact” linkje ide ugrik (`#contact`).
 
 ## Formák
 

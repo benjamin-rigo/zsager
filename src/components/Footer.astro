@@ -5,7 +5,7 @@ import site from '../content/site.json'
 const links = site.links.filter((l) => l.href)
 const year = new Date().getFullYear()
 ---
-<footer id="contact" data-surface="dark" class="flex flex-col gap-related bg-background px-page py-section lg:py-group text-foreground md:flex-row md:items-center md:justify-between">
+<footer id="contact" data-surface="dark" class="flex flex-col gap-related bg-background px-page py-section text-foreground md:flex-row md:items-center md:justify-between">
   <div class="flex flex-wrap gap-x-gutter gap-y-tight font-display">
     <a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a>
     <p>© {year} {site.title}</p>
