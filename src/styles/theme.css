@@ -65,6 +65,7 @@
   --duration-slow: 2400ms;
   --duration-hover: 700ms;
   --stagger: 200ms;
+  --stagger-hero: 900ms;
   --reveal-distance: 24px;
   --grain-amount: 0.015;
 

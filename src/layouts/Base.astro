@@ -21,14 +21,15 @@ const { title, surface = 'dark' } = Astro.props
     <slot />
     <script>
       const io = new IntersectionObserver((entries) => {
-        entries
-          .filter((e) => e.isIntersecting)
-          .forEach((e, i) => {
-            const el = e.target as HTMLElement
-            el.style.setProperty('--i', String(i))
-            el.classList.add('is-visible')
-            io.unobserve(el)
-          })
+        const shown = entries.filter((e) => e.isIntersecting)
+        const rows = [...new Set(shown.map((e) => Math.round(e.boundingClientRect.top)))].sort((a, b) => a - b)
+        shown.forEach((e) => {
+          const el = e.target as HTMLElement
+          const row = rows.indexOf(Math.round(e.boundingClientRect.top))
+          el.style.setProperty('--i', el.dataset.revealOrder ?? String(row))
+          el.classList.add('is-visible')
+          io.unobserve(el)
+        })
       }, { rootMargin: '0px 0px -10% 0px' })
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
     </script>
