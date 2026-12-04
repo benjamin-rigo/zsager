@@ -10,9 +10,11 @@ interface Props {
 const { release } = Astro.props
 const buy = release.physical.find((p) => p.inStock) ?? release.physical[0]
 ---
-<article class="flex flex-col">
-  <a href={release.url} class="flex flex-col gap-related">
-    <img src={release.cover} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover" />
+<article data-reveal class="flex flex-col">
+  <a href={release.url} class="group flex flex-col gap-related">
+    <div class="overflow-hidden">
+      <img src={release.cover} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102" />
+    </div>
     <h3 class="font-display text-heading">{release.title}</h3>
   </a>
   <p class="mt-tight line-clamp-4">{release.description}</p>

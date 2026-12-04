@@ -15,8 +15,22 @@ const { title, surface = 'dark' } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} | ${site.title}` : site.title}</title>
     <meta name="description" content={site.description} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body data-surface={surface}>
     <slot />
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        entries
+          .filter((e) => e.isIntersecting)
+          .forEach((e, i) => {
+            const el = e.target as HTMLElement
+            el.style.setProperty('--i', String(i))
+            el.classList.add('is-visible')
+            io.unobserve(el)
+          })
+      }, { rootMargin: '0px 0px -10% 0px' })
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
+    </script>
   </body>
 </html>

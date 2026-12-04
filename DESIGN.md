@@ -64,9 +64,11 @@ Minden szakasz ugyanúgy épül (`Section`): fent egy sorban a cím és, ha van,
 | `section` | 64 / md 96 / lg 128 | szakasz teteje és alja (vázlat: ~137) |
 | `page` | 16 / md 24 / lg 64 | oldalszél |
 
+Nyitórész mobilon: a fejléc és a szöveg, illetve a szöveg és a portré között `section` (64), hogy a három elem külön blokként olvasson (döntés 2026-12-04). md-től a szöveg és a portré egy sorban van, a felső tér `group`.
+
 ## Képek
 
-Borító 1:1, videó 16:9, portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Kép szögletes, `object-fit: cover`.
+Borító 1:1, videó 16:9, portré 4:5 (a vázlat ~10:9 portréja helyett szabályos arány). Mobilon a nyitórész portréja 9:10 (`portrait-short`), a tetejéből és aljából vágva, hogy a nagyobb térközök mellett a nyitórész magassága ne nőjön (döntés 2026-12-04). Kép szögletes, `object-fit: cover`.
 
 ## Kártya (kiadvány)
 
@@ -77,6 +79,24 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 - **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, `label` szerep.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
+
+## Mozgás
+
+Visszafogott; a sorrendet mutatja (mi jön előbb), nem magát. Csak CSS és egy kis IntersectionObserver, könyvtár nincs. Ha a látogató csökkentett mozgást kér, minden animáció kimarad.
+
+| Token | Érték | Használat |
+|---|---|---|
+| `duration-reveal` | 500 ms | megjelenés görgetésre |
+| `duration-slow` | 900 ms | a nyitórész portréja |
+| `duration-hover` | 400 ms | borító nagyítása rámutatáskor |
+| `stagger` | 60 ms | az egyszerre megjelenő elemek közti késés |
+| `reveal-distance` | 16 px | a megjelenéskor megtett út felfelé |
+| `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
+
+- **Megjelenés (`data-reveal`):** átlátszóból teljes, közben 16 px-t felfelé, egyszer. Az egyszerre képernyőre érő elemek sorban követik egymást (`stagger`). Ezt kapja: a szakaszcím sora, a kártyák, a nyitórész szövege, gombja és portréja (ez utóbbi `slow`).
+- **Rámutatás a borítón:** 2%-os nagyítás a saját keretén belül.
+- **Oldalváltás:** a böngésző beépített áttűnése (`@view-transition`), szkript nélkül.
+- **Nincs:** parallax, folyamatos mozgás, betűnkénti animáció.
 
 ## Fókusz és állapotok
 
