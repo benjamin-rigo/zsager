@@ -64,6 +64,7 @@
   --duration-reveal: 1400ms;
   --duration-slow: 2400ms;
   --duration-hover: 700ms;
+  --duration-page-out: 400ms;
   --duration-scroll: 2000ms;
   --stagger: 200ms;
   --stagger-hero: 900ms;
@@ -123,9 +124,29 @@
     navigation: auto;
   }
 
-  ::view-transition-old(root),
+  ::view-transition-old(root) {
+    animation: page-out var(--duration-page-out) ease-out both;
+  }
+
   ::view-transition-new(root) {
-    animation-duration: var(--duration-reveal);
+    animation: page-in var(--duration-reveal) var(--ease-reveal) both;
+  }
+
+  ::view-transition-group(header) {
+    animation: none;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--reveal-distance);
+    }
   }
 
   .js [data-reveal] {
