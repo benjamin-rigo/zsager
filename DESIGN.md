@@ -47,7 +47,7 @@ A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és söt
 
 - Nagy, puha foltokból álló, nagyon lassan hullámzó zaj (3 oktáv, döntés 2026-12-04: kevésbé részletes; időlépték 0,01/s) `noise-dark` (#000000) és `noise-light` (#161616; a vázlat darkAccent színénél, #1d1d1d, sötétebb, döntés 2026-12-04: épp hogy nem fekete, egy kis szürkével) között, WebGL-lel.
 - A vászon a szakasz méretében rajzol (a szemcse pixelenként éles); a foltok puhaságát a nagy léptékű, 3 oktávos zaj adja.
-- Filmszemcse a shaderben: pixelenként véletlen fényerő-eltérés (`grain-amount` 0,015), 24 képkocka/s-mal újrasorsolva, mint a film. A keverés `smoothstep(0.45, 0.75)`: a felület nagy része fekete, a foltok külön látszanak; mérve 3–14/255 között mozog, épp hogy nem fekete (döntés 2026-12-04).
+- Filmszemcse a shaderben: 2×2 px-es szemcsénként véletlen fényerő-eltérés (`grain-amount` 0,015), 24 képkocka/s-mal újrasorsolva, mint a film. A keverés `smoothstep(0.45, 0.75)`: a felület nagy része fekete, a foltok külön látszanak; mérve 3–14/255 között mozog, épp hogy nem fekete (döntés 2026-12-04).
 - Legfeljebb 24 képkocka/s, és csak akkor fut, amikor a szakasz látszik. Csökkentett mozgásnál egy álló kép. WebGL nélkül fekete marad.
 - Rétegek egy rácscellában (nem abszolút pozícióval): vászon, tartalom.
 
