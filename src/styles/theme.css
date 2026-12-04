@@ -29,22 +29,22 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Raleway", system-ui, sans-serif;
 
-  --text-title: 2rem;
+  --text-title: 1.75rem;
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.05em;
-  --text-heading: 1.25rem;
+  --text-heading: 1.125rem;
   --text-heading--line-height: 1.25;
   --text-heading--letter-spacing: -0.05em;
-  --text-nav: 1rem;
+  --text-nav: 0.875rem;
   --text-nav--line-height: 1.25;
   --text-nav--letter-spacing: -0.05em;
-  --text-body: 1rem;
+  --text-body: 0.875rem;
   --text-body--line-height: 1.5;
   --text-body--letter-spacing: 0.01em;
-  --text-meta: 0.875rem;
+  --text-meta: 0.8125rem;
   --text-meta--line-height: 1.5;
   --text-meta--letter-spacing: 0.01em;
-  --text-label: 0.875rem;
+  --text-label: 0.625rem;
   --text-label--line-height: 1;
   --text-label--letter-spacing: 0.04em;
 

@@ -1,6 +1,6 @@
 # Design System: zsagerbalazs
 
-A konkrét kinézet forrása kizárólag a Squarespace-vázlat; más projektből (pl. Csányi) csak az általános szabályok jönnek (tokenek, skála, mérés, kontraszt, olvashatóság, célterület). A forrás a Squarespace-vázlat (aqua-piccolo-aybe.squarespace.com, 2026-12-04-én mérve, 1728 px széles képernyőn). A vázlat a betűket a képernyőhöz skálázza; itt fix lépcsők vannak, a vázlat arányait tartva. Új érték előbb ide kerül, mérve, utána a `src/styles/theme.css`-be. Komponensben és oldalon egyedi érték nincs.
+A konkrét kinézet forrása kizárólag a Squarespace-vázlat; más projektből (pl. Csányi) csak az általános szabályok jönnek (tokenek, skála, mérés). Az oldal most kinézet-központú: az akadálymentesség nem elsődleges, a vázlat értékei nem írhatók felül olvashatósági okból. A forrás a Squarespace-vázlat (aqua-piccolo-aybe.squarespace.com, 2026-12-04-én mérve, 1728 px széles képernyőn). A vázlat a betűket a képernyőhöz skálázza; itt fix lépcsők vannak, a vázlat arányait tartva. Új érték előbb ide kerül, mérve, utána a `src/styles/theme.css`-be. Komponensben és oldalon egyedi érték nincs.
 
 ## Hangulat
 
@@ -29,14 +29,14 @@ Saját tárhelyről (Fontsource), Google-kérés nincs.
 
 | Szerep | Méret | Sortáv | Betű | Vázlat (1728 px) | Használat |
 |---|---|---|---|---|---|
-| `title` | 32 px | 1,15 | Space Grotesk | 28,6 | szakaszcím (Latest Releases, Videos, Events) |
-| `heading` | 20 px | 1,25 | Space Grotesk | ~18 | kártyacím, logó |
-| `nav` | 16 px | 1,25 | Space Grotesk | 14,1 | menü |
-| `body` | 16 px | 1,5 | Raleway | 14,1 | szöveg, eseménysor |
-| `meta` | 14 px | 1,5 | Raleway | 13 | kiadó, dátum |
-| `label` | 14 px, 700, nagybetűs | 1 | Space Grotesk | 9,9 | gombfelirat |
+| `title` | 28 px | 1,15 | Space Grotesk | 28,6 | szakaszcím (Latest Releases, Videos, Events) |
+| `heading` | 18 px | 1,25 | Space Grotesk | 18,2 | kártyacím, logó |
+| `nav` | 14 px | 1,25 | Space Grotesk | 14,1 | menü |
+| `body` | 14 px | 1,5 | Raleway | 14,1 | szöveg, eseménysor |
+| `meta` | 13 px | 1,5 | Raleway | 13 | kiadó, dátum |
+| `label` | 10 px, 700, nagybetűs | 1 | Space Grotesk | 9,9 | gombfelirat |
 
-A cím legalább 2× a törzsszöveg. Nagybetűs, ritkított címke cím fölött nincs; a nagybetű csak a gombfeliraté (a vázlatból).
+A méretek a vázlat értékei egész pixelre kerekítve (döntés 2026-12-04: az oldal most kinézet-központú, az akadálymentesség nem elsődleges). Nagybetűs, ritkított címke cím fölött nincs; a nagybetű csak a gombfeliraté (a vázlatból).
 
 ## Térköz
 
@@ -54,7 +54,7 @@ Skála: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px. Oldalon szerepek:
 
 ## Formák
 
-- **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, Space Grotesk 700, nagybetű, +0,04 em. Egyetlen eltérés: a felirat 14 px (vázlat: ~10 px), olvashatóság miatt.
+- **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, Space Grotesk 700, nagybetű, +0,04 em. Felirat 10 px, mint a vázlatban.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
 
