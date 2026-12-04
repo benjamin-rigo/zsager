@@ -23,7 +23,7 @@ const { title, surface = 'dark' } = Astro.props
   <body data-surface={surface}>
     <slot />
     <script>
-      const io = new IntersectionObserver((entries) => {
+      const reveal: IntersectionObserverCallback = (entries, observer) => {
         const shown = entries.filter((e) => e.isIntersecting)
         const rows = [...new Set(shown.map((e) => Math.round(e.boundingClientRect.top)))].sort((a, b) => a - b)
         shown.forEach((e) => {
@@ -31,13 +31,21 @@ const { title, surface = 'dark' } = Astro.props
           const row = rows.indexOf(Math.round(e.boundingClientRect.top))
           el.style.setProperty('--i', el.dataset.revealOrder ?? String(row))
           el.classList.add('is-visible')
-          io.unobserve(el)
+          observer.unobserve(el)
         })
-      }, { rootMargin: '0px 0px -10% 0px' })
+      }
+      const io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -10% 0px' })
+      const ioAtLoad = new IntersectionObserver(reveal)
       const first = document.querySelector('main > section')
       const all = [...document.querySelectorAll('[data-reveal]')]
-      const later = all.filter((el) => !first?.contains(el))
-      all.filter((el) => first?.contains(el)).forEach((el) => io.observe(el))
+      const inView = (el: Element) => el.getBoundingClientRect().top < innerHeight
+      const atLoad = all.filter((el) => first?.contains(el) || inView(el))
+      const later = all.filter((el) => !atLoad.includes(el))
+      atLoad.forEach((el) => {
+        if (first?.contains(el)) return io.observe(el)
+        el.classList.add('in-view')
+        ioAtLoad.observe(el)
+      })
       sessionStorage.setItem('intro', '1')
       const observeLater = () => later.forEach((el) => io.observe(el))
       const scrollLinked = CSS.supports('animation-timeline: view()')

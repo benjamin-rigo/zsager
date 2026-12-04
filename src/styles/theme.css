@@ -73,6 +73,9 @@
   --reveal-range: 50vh;
   --grain-amount: 0.015;
 
+  --header-height: calc(2 * var(--gutter) + 1.5rem);
+  --hero-image-max: max(2 * var(--section), 100svh - var(--header-height) - 2 * var(--group) - var(--section) - 2rem - var(--gutter));
+
   --gutter: 16px;
   --group: 32px;
   --section: 64px;
@@ -174,7 +177,7 @@
   }
 
   @supports (animation-timeline: view()) {
-    .js main > section:not(:first-child) [data-reveal] {
+    .js main > section:not(:first-child) [data-reveal]:not(.in-view) {
       opacity: 1;
       translate: 0 0;
       transition: none;
