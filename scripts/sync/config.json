@@ -1,0 +1,11 @@
+{
+  "bandcampUrl": "https://freesequence.bandcamp.com/music",
+  "youtube": {
+    "playlistId": "",
+    "channels": [
+      { "id": "UC8JYXPOqu8j6JAYMg_3z_Gg" },
+      { "id": "UCTuZ2D8N-O8aft6RarjKb5g", "titleFilter": "Zs[aá]ger" }
+    ],
+    "max": 12
+  }
+}
