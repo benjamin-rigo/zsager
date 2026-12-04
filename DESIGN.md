@@ -114,6 +114,7 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 |---|---|---|
 | `duration-reveal` | 1400 ms | megjelenés görgetésre |
 | `duration-slow` | 2400 ms | a nyitórész portréja |
+| `duration-scroll` | 2000 ms | oldalon belüli ugrás (pl. Contact) lassú, lágyan induló és megálló görgetéssel |
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
 | `stagger` | 200 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
 | `reveal-start`, `reveal-range` | 25vh, 50vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: a képernyő aljától `reveal-start` magasságban kezdenek (betöltéskor így az első sor sem látszik), és `reveal-range` görgetés alatt érnek a helyükre (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |

@@ -57,6 +57,26 @@ const { title, surface = 'dark' } = Astro.props
         queued = true
       }
       if (pending.size) addEventListener('scroll', onScroll, { passive: true })
+
+      const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const target = document.querySelector(a.hash)
+          if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+          e.preventDefault()
+          const from = scrollY
+          const to = Math.min(target.getBoundingClientRect().top + from, document.documentElement.scrollHeight - innerHeight)
+          const duration = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--duration-scroll'))
+          const start = performance.now()
+          const step = (now: number) => {
+            const t = Math.min(1, (now - start) / duration)
+            scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' })
+            if (t < 1) requestAnimationFrame(step)
+            else history.replaceState(null, '', a.hash)
+          }
+          requestAnimationFrame(step)
+        })
+      })
     </script>
   </body>
 </html>

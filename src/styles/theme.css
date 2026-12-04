@@ -64,6 +64,7 @@
   --duration-reveal: 1400ms;
   --duration-slow: 2400ms;
   --duration-hover: 700ms;
+  --duration-scroll: 2000ms;
   --stagger: 200ms;
   --stagger-hero: 900ms;
   --reveal-distance: 24px;
