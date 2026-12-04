@@ -1,0 +1,92 @@
+<canvas data-noise aria-hidden="true" class="z-0 col-start-1 row-start-1 h-full w-full"></canvas>
+<div aria-hidden="true" class="grain z-10 col-start-1 row-start-1"></div>
+
+<script>
+  const FRAG = `
+    precision mediump float;
+    uniform vec2 res;
+    uniform float time;
+    uniform vec3 dark;
+    uniform vec3 light;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+    }
+    float turb(vec2 p) {
+      float v = 0.0, a = 0.5;
+      for (int i = 0; i < 5; i++) { v += a * abs(noise(p) * 2.0 - 1.0); p *= 2.0; a *= 0.5; }
+      return v;
+    }
+    void main() {
+      vec2 uv = gl_FragCoord.xy / res.y * 1.4;
+      float t = time * 0.02;
+      vec2 q = vec2(turb(uv + t), turb(uv + vec2(5.2, 1.3) - t));
+      float n = turb(uv + 1.6 * q + vec2(1.7, 9.2) + t * 0.5);
+      gl_FragColor = vec4(mix(dark, light, smoothstep(0.15, 0.75, n)), 1.0);
+    }`
+  const VERT = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }'
+  const SCALE = 0.125
+  const FRAME_MS = 1000 / 30
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const rgb = (el: Element, name: string) => {
+    const hex = getComputedStyle(el).getPropertyValue(name).trim().slice(1)
+    return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  }
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-noise]')) {
+    const gl = canvas.getContext('webgl')
+    if (!gl) continue
+    const shader = (type: number, src: string) => {
+      const s = gl.createShader(type)!
+      gl.shaderSource(s, src)
+      gl.compileShader(s)
+      return s
+    }
+    const prog = gl.createProgram()!
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT))
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG))
+    gl.linkProgram(prog)
+    gl.useProgram(prog)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    gl.enableVertexAttribArray(0)
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+    gl.uniform3fv(gl.getUniformLocation(prog, 'dark'), rgb(canvas, '--noise-dark'))
+    gl.uniform3fv(gl.getUniformLocation(prog, 'light'), rgb(canvas, '--noise-light'))
+    const res = gl.getUniformLocation(prog, 'res')
+    const time = gl.getUniformLocation(prog, 'time')
+
+    const resize = () => {
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * SCALE))
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * SCALE))
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.uniform2f(res, canvas.width, canvas.height)
+    }
+    const draw = (ms: number) => {
+      gl.uniform1f(time, ms / 1000)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+
+    let visible = false
+    let last = 0
+    const loop = (ms: number) => {
+      if (ms - last >= FRAME_MS) {
+        last = ms
+        draw(ms)
+      }
+      if (visible) requestAnimationFrame(loop)
+    }
+    new ResizeObserver(() => {
+      resize()
+      draw(performance.now())
+    }).observe(canvas)
+    if (still) continue
+    new IntersectionObserver(([e]) => {
+      const was = visible
+      visible = e.isIntersecting
+      if (visible && !was) requestAnimationFrame(loop)
+    }).observe(canvas)
+  }
+</script>

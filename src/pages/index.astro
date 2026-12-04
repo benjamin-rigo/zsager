@@ -28,7 +28,7 @@ const link = (label: string) => site.links.find((l) => l.label === label)!.href
         {videos.slice(0, 6).map((v) => <VideoCard video={v} />)}
       </div>
     </Section>
-    <Section id="events" title={site.copy.events}>
+    <Section id="events" title={site.copy.events} noise>
       <EventsTable />
     </Section>
   </main>

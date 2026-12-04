@@ -1,20 +1,25 @@
 ---
 import Button from './Button.astro'
+import NoiseBackground from './NoiseBackground.astro'
 
 interface Props {
   title: string
   surface?: 'light' | 'dark'
   action?: { href: string; label: string }
   id?: string
+  noise?: boolean
 }
-const { title, surface = 'dark', action, id } = Astro.props
+const { title, surface = 'dark', action, id, noise = false } = Astro.props
 ---
-<section id={id} data-surface={surface} class="bg-background px-page py-section text-foreground">
-  <div data-reveal class="flex items-center justify-between gap-related">
-    <h2 class="font-display text-title">{title}</h2>
-    {action && <Button href={action.href}>{action.label}</Button>}
-  </div>
-  <div class="mt-group">
-    <slot />
+<section id={id} data-surface={surface} class="grid bg-background text-foreground">
+  {noise && <NoiseBackground />}
+  <div class="z-20 col-start-1 row-start-1 px-page py-section">
+    <div data-reveal class="flex items-center justify-between gap-related">
+      <h2 class="font-display text-title">{title}</h2>
+      {action && <Button href={action.href}>{action.label}</Button>}
+    </div>
+    <div class="mt-group">
+      <slot />
+    </div>
   </div>
 </section>

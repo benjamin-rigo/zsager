@@ -41,6 +41,16 @@ Egy szerep, egy sortáv. A vázlat szövege (14) és metája (13) egy szerepbe v
 
 Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe beolvad. A `muted-foreground` csak letiltott elemen van. Hierarchiát méret és betű ad, nem szín.
 
+## Zajos háttér
+
+A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most az Events szakaszon van (`Section noise`).
+
+- Lassan hullámzó, torzított turbulens zaj `noise-dark` (#000000) és `noise-light` (#1d1d1d, a vázlat darkAccent színe) között, WebGL-lel.
+- A vászon a szakasz méretének 1/8-án rajzol, a böngésző nagyítja fel: ettől puha, elmosott, és olcsó.
+- Fölötte szemcse (`grain`: SVG-zajminta, `grain-opacity` 0,08; az „átlátszó szín nincs” szabály kivétele, mert textúra, nem szín).
+- Legfeljebb 30 képkocka/s, és csak akkor fut, amikor a szakasz látszik. Csökkentett mozgásnál egy álló kép. WebGL nélkül fekete marad.
+- Rétegek egy rácscellában (nem abszolút pozícióval): vászon, szemcse, tartalom.
+
 ## Rács
 
 - 12 hasáb, hasábköz (`gutter`) 16 / md 24 / lg 32.
@@ -98,21 +108,21 @@ Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mel
 
 ## Mozgás
 
-Visszafogott; a sorrendet mutatja (mi jön előbb), nem magát. Csak CSS és egy kis IntersectionObserver, könyvtár nincs. Ha a látogató csökkentett mozgást kér, minden animáció kimarad.
+Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt); a sorrendet mutatja (mi jön előbb), nem magát. Csak CSS és egy kis IntersectionObserver, könyvtár nincs. Ha a látogató csökkentett mozgást kér, minden animáció kimarad.
 
 | Token | Érték | Használat |
 |---|---|---|
-| `duration-reveal` | 500 ms | megjelenés görgetésre |
-| `duration-slow` | 900 ms | a nyitórész portréja |
-| `duration-hover` | 400 ms | borító nagyítása rámutatáskor |
-| `stagger` | 60 ms | az egyszerre megjelenő elemek közti késés |
-| `reveal-distance` | 16 px | a megjelenéskor megtett út felfelé |
+| `duration-reveal` | 900 ms | megjelenés görgetésre |
+| `duration-slow` | 1600 ms | a nyitórész portréja |
+| `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
+| `stagger` | 120 ms | az egyszerre megjelenő elemek közti késés |
+| `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
 
-- **Megjelenés (`data-reveal`):** átlátszóból teljes, közben 16 px-t felfelé, egyszer. Az egyszerre képernyőre érő elemek sorban követik egymást (`stagger`). Ezt kapja: a szakaszcím sora, a kártyák, a nyitórész szövege, gombja és portréja (ez utóbbi `slow`).
+- **Megjelenés (`data-reveal`):** átlátszóból teljes, közben 24 px-t felfelé, egyszer. Az egyszerre képernyőre érő elemek sorban követik egymást (`stagger`). Ezt kapja: a szakaszcím sora, a kártyák, a nyitórész szövege, gombja és portréja (ez utóbbi `slow`).
 - **Rámutatás a borítón:** 2%-os nagyítás a saját keretén belül.
 - **Görgetés horgonyra:** a „Contact” sima görgetéssel ér le a láblécre (`scroll-behavior: smooth`).
-- **Oldalváltás:** a böngésző beépített áttűnése (`@view-transition`), szkript nélkül.
+- **Oldalváltás:** a böngésző beépített áttűnése (`@view-transition`), szkript nélkül, `duration-reveal` hosszan.
 - **Nincs:** parallax, folyamatos mozgás, betűnkénti animáció.
 
 ## Fókusz és állapotok

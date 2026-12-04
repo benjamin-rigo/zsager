@@ -5,6 +5,8 @@
 
 [data-surface="dark"] {
   --background: #000000;
+  --noise-dark: #000000;
+  --noise-light: #1d1d1d;
   --foreground: #fafafa;
   --muted-foreground: #afafaf;
   --border: #646464;
@@ -59,11 +61,12 @@
 }
 
 :root {
-  --duration-reveal: 500ms;
-  --duration-slow: 900ms;
-  --duration-hover: 400ms;
-  --stagger: 60ms;
-  --reveal-distance: 16px;
+  --duration-reveal: 900ms;
+  --duration-slow: 1600ms;
+  --duration-hover: 700ms;
+  --stagger: 120ms;
+  --reveal-distance: 24px;
+  --grain-opacity: 0.08;
 
   --gutter: 16px;
   --group: 32px;
@@ -103,6 +106,12 @@
   }
 }
 
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+}
+
 @utility duration-hover {
   transition-duration: var(--duration-hover);
 }
@@ -114,6 +123,11 @@
 
   @view-transition {
     navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-reveal);
   }
 
   .js [data-reveal] {
