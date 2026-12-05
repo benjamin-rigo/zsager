@@ -89,7 +89,7 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 ## Kártya (videó)
 
-Kép 16:9, a cím (`body`) a képen bal alul, `related` (md-től `gutter`) belső térrel, alulról sötétedő átmenet fölött (`background` 100% → 70% a kép negyedénél → átlátszó a 60%-nál), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Kép 16:9, a cím (`body`) a képen bal felül (döntés 2026-12-05), `related` (md-től `gutter`) belső térrel, felülről sötétedő átmenet fölött (`background` 100% → 70% a kép negyedénél → átlátszó a 60%-nál), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
 ## Diszkográfia-táblázat és About
 
