@@ -60,7 +60,7 @@ const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => (
     </Section>
 
     <Section title={site.copy.latestReleases} action={{ href: '#', label: site.copy.seeAll }}>
-      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2">
         {shown.map((r) => <ReleaseCard release={r} />)}
       </div>
     </Section>

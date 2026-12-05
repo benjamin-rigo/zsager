@@ -20,8 +20,8 @@ const link = (label: string) => site.links.find((l) => l.label === label)!.href
   <main>
     <Hero />
     <Section title={site.copy.latestReleases} action={{ href: link('Bandcamp'), label: site.copy.seeAll }}>
-      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
-        {ownReleases(releases as Release[]).slice(0, 8).map((r) => <ReleaseCard release={r} />)}
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2">
+        {ownReleases(releases as Release[]).slice(0, 4).map((r) => <ReleaseCard release={r} />)}
       </div>
     </Section>
     <Section id="events" title={site.copy.events} noise>

@@ -58,7 +58,7 @@ A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és söt
 
 - 12 hasáb, hasábköz (`gutter`) 16 / md 24 / lg 32.
 - Oldalszél (`page`) 16 / md 24 / lg 64 (vázlat: 69 = a képernyő 4%-a).
-- Kiadványok: 1 / md 2 / lg 4 oszlop (3 hasáb). Videók: 1 / md-től 2 oszlop (2×3 rács), a kijelző széléig, hézag nélkül (döntés 2026-12-05). A szélek így közös függőleges vonalra esnek.
+- Kiadványok: 1 / md-től 2 oszlop (2×2 rács, a főoldalon a 4 legújabb saját kiadvány; döntés 2026-12-05). Videók: 1 / md-től 2 oszlop (2×3 rács), a kijelző széléig, hézag nélkül (döntés 2026-12-05). A szélek így közös függőleges vonalra esnek.
 
 ## Szakasz
 
