@@ -17,7 +17,7 @@ import { ownReleases } from '../lib/discography'
 const link = (label: string) => site.links.find((l) => l.label === label)!.href
 ---
 <Base>
-  <Header />
+  <Header overlay />
   <main>
     <Hero />
     <Section title={site.copy.latestReleases} action={{ href: link('Bandcamp'), label: site.copy.seeAll }}>

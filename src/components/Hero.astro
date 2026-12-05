@@ -3,19 +3,19 @@ import Button from './Button.astro'
 import site from '../content/site.json'
 import { withBase } from '../lib/link'
 ---
-<section data-surface="light" class="[--stagger:var(--stagger-hero)] grid items-center gap-x-gutter gap-y-section bg-background px-page pb-section pt-section md:py-group text-foreground md:grid-cols-12">
-  <div class="flex flex-col items-start gap-related md:col-span-6 lg:col-span-5">
+<section data-surface="light" class="[--stagger:var(--stagger-hero)] grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
+  <div class="flex flex-col items-start justify-center gap-related px-page pb-section md:pt-(--header-offset) md:pr-0">
     <p data-reveal="slow" data-reveal-order="1" class="max-w-prose text-lead">{site.intro}</p>
     <div data-reveal="slow" data-reveal-order="1.25"><Button href="/about">{site.copy.learnMore}</Button></div>
   </div>
-  <img
-    data-mosh
-    data-reveal="slow"
-    data-reveal-order="0"
-    src={withBase(site.portrait.src)}
-    alt={site.portrait.alt}
-    width="800"
-    height="1000"
-    class="aspect-portrait-short w-full md:aspect-portrait md:max-h-(--hero-image-max) object-cover md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9"
-  />
+  <div data-reveal="slow" data-reveal-order="0" data-reveal-from="right" class="order-first grid md:order-none">
+    <img
+      data-mosh
+      src={withBase(site.portrait.src)}
+      alt={site.portrait.alt}
+      width="800"
+      height="1000"
+      class="col-start-1 row-start-1 aspect-portrait-short w-full object-cover md:aspect-auto md:h-(--hero-height)"
+    />
+  </div>
 </section>

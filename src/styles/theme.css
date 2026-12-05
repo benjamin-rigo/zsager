@@ -90,6 +90,7 @@
   --header-height: calc(2 * var(--gutter) + 1.5rem);
   --header-offset: calc(var(--header-height) + var(--group));
   --hero-image-max: max(2 * var(--section), 100svh - var(--header-height) - 2 * var(--group) - var(--section) - 2rem - var(--gutter));
+  --hero-height: calc(var(--header-height) + 2 * var(--group) + var(--hero-image-max));
 
   --body-size: 0.75rem;
   --lead-size: 0.875rem;
