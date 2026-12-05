@@ -52,13 +52,15 @@
     precision highp float;
     uniform sampler2D prev, cur, shaded;
     uniform vec2 res;
-    uniform float opacity;
+    uniform float opacity, amt;
     // only the displayed frame is faded; the feedback buffer keeps full strength, so the tail length stays.
-    // The feedback runs on unshaded images, so a shaded edge smears like any other; the smear (feedback minus
-    // the clean frame) is then laid over the shaded frame, which keeps the shade wherever nothing moves.
+    // The feedback runs on unshaded images, so a shaded edge smears like any other. The shade sits under the
+    // smear: it gives way as the effect builds and returns as the image settles.
     void main() {
       vec2 uv = gl_FragCoord.xy / res;
-      gl_FragColor = clamp(texture2D(shaded, uv) + (texture2D(prev, uv) - texture2D(cur, uv)) * opacity, 0.0, 1.0);
+      vec4 clean = texture2D(cur, uv);
+      vec4 moshed = mix(clean, texture2D(prev, uv), opacity);
+      gl_FragColor = clamp(moshed + (texture2D(shaded, uv) - clean) * (1.0 - amt), 0.0, 1.0);
     }`
 
   const canvas = document.createElement('canvas')
@@ -225,6 +227,7 @@
       gl.uniform1i(show.u('shaded'), 2)
       gl.uniform2f(show.u('res'), w, h)
       gl.uniform1f(show.u('opacity'), OPACITY)
+      gl.uniform1f(show.u('amt'), amt)
       gl.bindTexture(gl.TEXTURE_2D, write.tex)
       gl.activeTexture(gl.TEXTURE2)
       gl.bindTexture(gl.TEXTURE_2D, shaded.tex)
