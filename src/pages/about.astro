@@ -22,6 +22,7 @@ const [lead, ...rest] = site.bio
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="grid px-page pb-section md:p-0">
         <img
+          data-mosh
           src={withBase(site.aboutImage.src)}
           alt={site.aboutImage.alt}
           width="2000"
@@ -39,7 +40,7 @@ const [lead, ...rest] = site.bio
     </Section>
     <section data-surface="dark" class="grid grid-cols-2 bg-background md:grid-cols-3">
       {site.livePhotos.map((photo) => (
-        <img data-reveal data-reveal-from="none" src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover grayscale" />
+        <img data-mosh data-reveal data-reveal-from="none" src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover grayscale" />
       ))}
     </section>
   </main>

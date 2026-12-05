@@ -85,6 +85,9 @@
   --reveal-start: 25vh;
   --reveal-range: 50vh;
   --grain-amount: 0.015;
+  --mosh-block: 16;
+  --mosh-range: 40;
+  --mosh-decay: 0.85;
 
   --header-height: calc(2 * var(--gutter) + 1.5rem);
   --header-offset: calc(var(--header-height) + var(--group));

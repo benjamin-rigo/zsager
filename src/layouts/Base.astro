@@ -1,6 +1,7 @@
 ---
 import '../styles/theme.css'
 import site from '../content/site.json'
+import Datamosh from '../components/Datamosh.astro'
 
 interface Props {
   title?: string
@@ -22,6 +23,7 @@ const { title, surface = 'dark' } = Astro.props
   </head>
   <body data-surface={surface}>
     <slot />
+    <Datamosh />
     <script>
       const reveal: IntersectionObserverCallback = (entries, observer) => {
         const shown = entries.filter((e) => e.isIntersecting)
