@@ -87,10 +87,10 @@
   --grain-amount: 0.015;
   --mosh-block: 1;
   --mosh-range: 40;
-  --mosh-decay: 0.96;
+  --mosh-decay: 0.97;
   --mosh-floor: 0.5;
   --mosh-shift: 1;
-  --mosh-ease: 0.05;
+  --mosh-ease: 0.04;
   --mosh-opacity: 0.7;
 
   --header-height: calc(2 * var(--gutter) + 1.5rem);

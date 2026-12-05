@@ -150,10 +150,10 @@ Görgetés közben a képek finoman szétcsúsznak a görgetés irányába, mint
 | `mosh-range` | 40 | ekkora sebességnél (px/képkocka) teljes az erő |
 | `mosh-floor` | 0.5 | ennyi erő már a legkisebb mozgásnál is |
 | `mosh-shift` | 1 | elcsúszás képkockánként a sebességhez képest |
-| `mosh-decay` | 0.96 | a sebesség lecsengése (lassú visszaállás) |
-| `mosh-ease` | 0.05 | az erő ilyen lassan fut fel és le, nincs hirtelen ugrás; egy képkockában legfeljebb 24 px mozgás számít |
+| `mosh-decay` | 0.97 | a sebesség lecsengése (lassú visszaállás) |
+| `mosh-ease` | 0.04 | az erő ilyen lassan fut fel és le, nincs hirtelen ugrás; egy képkockában legfeljebb 24 px mozgás számít |
 | `mosh-opacity` | 0.7 | a megjelenített hatás erőssége; a csík hossza ettől nem változik |
-| `HOLD` (shaderben) | 0.93 | a csík hossza: kb. 1/(1−HOLD) képkocka |
+| `HOLD` (shaderben) | 0.95 | a csík hossza: kb. 1/(1−HOLD) képkocka |
 
 ## Fókusz és állapotok
 
