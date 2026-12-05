@@ -8,13 +8,14 @@ interface Props {
   action?: { href: string; label: string }
   id?: string
   noise?: boolean
+  bleed?: boolean
 }
-const { title, surface = 'dark', action, id, noise = false } = Astro.props
+const { title, surface = 'dark', action, id, noise = false, bleed = false } = Astro.props
 ---
 <section id={id} data-surface={surface} class="grid bg-background text-foreground">
   {noise && <NoiseBackground />}
-  <div class="z-20 col-start-1 row-start-1 px-page py-section">
-    <div data-reveal class="flex items-center justify-between gap-related">
+  <div class:list={['z-20 col-start-1 row-start-1 pt-section', !bleed && 'px-page pb-section']}>
+    <div data-reveal class:list={['flex items-center justify-between gap-related', bleed && 'px-page']}>
       <h2 class="font-display text-title">{title}</h2>
       {action && <Button href={action.href}>{action.label}</Button>}
     </div>

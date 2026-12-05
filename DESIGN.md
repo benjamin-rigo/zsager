@@ -58,7 +58,7 @@ A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és söt
 
 - 12 hasáb, hasábköz (`gutter`) 16 / md 24 / lg 32.
 - Oldalszél (`page`) 16 / md 24 / lg 64 (vázlat: 69 = a képernyő 4%-a).
-- Kiadványok: 1 / md 2 / lg 4 oszlop (3 hasáb). Videók: 1 / md 2 / lg 3 oszlop (4 hasáb). A szélek így közös függőleges vonalra esnek.
+- Kiadványok: 1 / md 2 / lg 4 oszlop (3 hasáb). Videók: 1 / md 2 / lg 3 oszlop, a kijelző széléig, hézag nélkül (döntés 2026-12-05). A szélek így közös függőleges vonalra esnek.
 
 ## Szakasz
 
@@ -89,7 +89,7 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 ## Kártya (videó)
 
-Kép 16:9, alatta a cím (`body`, `related` távolságra; döntés 2026-12-04: a `heading` túl hangos volt a hosszú videócímekhez). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Kép 16:9, a cím (`body`) a képen bal alul, `related` (md-től `gutter`) belső térrel, alulról sötétedő átmenet fölött (`background` 100% → 70% a kép negyedénél → átlátszó a 60%-nál), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
 ## Diszkográfia-táblázat és About
 

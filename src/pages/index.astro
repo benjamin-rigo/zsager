@@ -26,8 +26,8 @@ const link = (label: string) => site.links.find((l) => l.label === label)!.href
     <Section id="events" title={site.copy.events} noise>
       <EventsTable />
     </Section>
-    <Section title={site.copy.videos} action={{ href: link('YouTube'), label: site.copy.seeAll }}>
-      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+    <Section title={site.copy.videos} action={{ href: link('YouTube'), label: site.copy.seeAll }} bleed>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3">
         {videos.slice(0, 6).map((v) => <VideoCard video={v} />)}
       </div>
     </Section>
