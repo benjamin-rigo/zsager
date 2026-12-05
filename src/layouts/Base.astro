@@ -18,7 +18,8 @@ const { title, surface = 'dark' } = Astro.props
     <meta name="description" content={site.description} />
     <script is:inline>
       document.documentElement.classList.add('js')
-      if (sessionStorage.getItem('intro')) document.documentElement.classList.add('intro-seen')
+      const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload'
+      if (!reload && sessionStorage.getItem('intro')) document.documentElement.classList.add('intro-seen')
     </script>
   </head>
   <body data-surface={surface}>
