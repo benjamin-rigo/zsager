@@ -85,7 +85,7 @@
   --reveal-start: 25vh;
   --reveal-range: 50vh;
   --grain-amount: 0.015;
-  --mosh-block: 4;
+  --mosh-block: 2;
   --mosh-range: 40;
   --mosh-decay: 0.96;
   --mosh-floor: 0.5;
