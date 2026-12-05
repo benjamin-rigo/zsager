@@ -14,13 +14,13 @@ const [lead, ...rest] = site.bio
   <Header overlay />
   <main>
     <section data-surface="light" class="grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground md:-mt-(--header-height) md:grid-cols-2">
-      <div class="flex flex-col gap-group px-page pt-group md:pt-(--header-offset) md:pb-section md:pr-0">
+      <div class="flex flex-col gap-group px-page pb-section md:pt-(--header-offset) md:pr-0">
         <p data-reveal class="font-display text-title" set:html={lead} />
         <div data-reveal class="flex flex-col gap-row">
           {rest.map((p) => <p class="max-w-prose" set:html={p} />)}
         </div>
       </div>
-      <div data-reveal="slow" data-reveal-from="right" class="relative z-5 grid px-page pb-section md:p-0">
+      <div data-reveal="slow" data-reveal-from="right" class="relative z-5 order-first grid md:order-none">
         <img
           data-mosh
           src={withBase(site.aboutImage.src)}
@@ -38,7 +38,7 @@ const [lead, ...rest] = site.bio
     <Section title={site.copy.filmography} noise>
       <FilmographyTable />
     </Section>
-    <section data-surface="dark" class="grid grid-cols-2 bg-background">
+    <section data-surface="dark" class="grid bg-background md:grid-cols-2">
       {site.livePhotos.slice(0, 4).map((photo) => (
         <img data-mosh data-reveal data-reveal-from="none" src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover" />
       ))}
