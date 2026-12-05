@@ -20,7 +20,7 @@ const [lead, ...rest] = site.bio
           {rest.map((p) => <p class="max-w-prose" set:html={p} />)}
         </div>
       </div>
-      <div data-reveal="slow" data-reveal-from="right" class="relative z-5 order-first grid md:order-none">
+      <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">
         <img
           data-mosh
           src={withBase(site.aboutImage.src)}
@@ -29,7 +29,6 @@ const [lead, ...rest] = site.bio
           height="2000"
           class="col-start-1 row-start-1 aspect-portrait size-full object-cover"
         />
-        <div data-surface="dark" class="col-start-1 row-start-1 bg-linear-to-b from-background/80 via-background/80 via-[length:var(--header-height)] to-transparent to-35%"></div>
       </div>
     </section>
     <Section title={site.copy.discography}>

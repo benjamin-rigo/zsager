@@ -13,18 +13,6 @@
   --ring: var(--dark-ring);
 }
 
-[data-on-image] {
-  --foreground: var(--dark-foreground);
-  --ring: var(--dark-ring);
-}
-
-/* the name sits on the photo only on mobile; from md on it is on the light half */
-@media (width >= 48rem) {
-  [data-on-image='mobile'] {
-    --foreground: inherit;
-    --ring: inherit;
-  }
-}
 
 [data-surface="light"] {
   --background: #ffffff;
