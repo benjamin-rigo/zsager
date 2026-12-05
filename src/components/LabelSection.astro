@@ -1,15 +1,13 @@
 ---
 import Section from './Section.astro'
-import Button from './Button.astro'
 import site from '../content/site.json'
 import { withBase } from '../lib/link'
 
 const { label } = site
 ---
-<Section title={label.title} bleed>
-  <div data-reveal class="flex max-w-prose flex-col items-start gap-related px-page">
+<Section title={label.title} action={{ href: label.href, label: site.copy.checkReleases }} bleed close>
+  <div data-reveal class="flex max-w-prose flex-col gap-related px-page">
     {label.text.map((p) => <p class="text-lead">{p}</p>)}
-    <Button href={label.href}>{site.copy.checkReleases}</Button>
   </div>
   <img
     data-mosh
