@@ -52,6 +52,10 @@ describe('site.json', () => {
     expect(site.bio.every(text)).toBe(true)
   })
 
+  it('has a datamosh on/off switch', () => {
+    expect(typeof site.datamosh).toBe('boolean')
+  })
+
   it('has labelled links', () => {
     for (const l of [...site.nav, ...site.links]) expect(text(l.label), JSON.stringify(l)).toBe(true)
   })

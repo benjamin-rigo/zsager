@@ -23,7 +23,7 @@ const { title, surface = 'dark' } = Astro.props
   </head>
   <body data-surface={surface}>
     <slot />
-    <Datamosh />
+    {site.datamosh && <Datamosh />}
     <script>
       const reveal: IntersectionObserverCallback = (entries, observer) => {
         const shown = entries.filter((e) => e.isIntersecting)
