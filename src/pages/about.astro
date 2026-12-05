@@ -15,9 +15,11 @@ const [lead, ...rest] = site.bio
   <main>
     <section data-surface="light" class="grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
       <div class="flex flex-col gap-group px-page pb-section md:pt-(--header-offset) md:pr-0">
-        <p data-reveal class="font-display text-title" set:html={lead} />
-        <div data-reveal class="flex flex-col gap-row">
-          {rest.map((p) => <p class="max-w-prose" set:html={p} />)}
+        <div class="flex max-w-prose flex-col gap-group">
+          <p data-reveal class="font-display text-title text-balance" set:html={lead} />
+          <div data-reveal class="flex flex-col gap-row">
+            {rest.map((p) => <p set:html={p} />)}
+          </div>
         </div>
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">
