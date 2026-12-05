@@ -18,7 +18,10 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 - **Eseménytáblázat:** a sorok között 1 px-es vonal (a vonal nélküli változattal összevetve).
 - **Oldalszerkezet:** `/` (nyitórész, Latest Releases, Videos, Events) és `/about` (bemutatkozás, Discography, Filmography). Menü: About · Contact. Saját kiadványlista-oldal nincs: a Latest Releases „See all” gombja a Free Sequence Bandcamp-oldalára, a Videos „See all” a YouTube-csatornára visz (ott mindig teljes és friss). A diszkográfia egy táblázat (nem a vázlat Solo/Žagar/Soundtracks csoportjai); a projektet az előadó oszlop mutatja.
 
+## 2026-12-05
+
+- **Tartalomfrissítés:** Balázs a ChatGPT Codexszel frissít (van előfizetése): a Codex a repóban módosít és pull requestet nyit, Balázs merge-öl. A Codex az `AGENTS.md`-t követi (csak `src/content/`). Minden pull requestnél lefut a tartalomellenőrzés (`src/content/content.test.ts`), a teszt és a build (`.github/workflows/check.yml`).
+
 ## Nyitott
 
-- Az események szerkesztésének módja (AI).
 - A lejátszási lista vagy a névszűrés a videókhoz.

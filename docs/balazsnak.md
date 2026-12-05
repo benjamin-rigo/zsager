@@ -38,9 +38,21 @@ Az oldal „Videos” része egy YouTube-lejátszási listából frissül magát
 - **Események:** a „Transcendent Waves · ambisonic ambient night” (Turbina, 2026) dátuma hiányzik, ezért egyelőre kimaradt; két 2025-ös és egy 2024-es eseménynél a helyszín hiányzik.
 - **Diszkográfia:** az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a vázlatban még hiányzik (a Bandcampről ki tudjuk tölteni, ha jó onnan).
 
-## 6. Események frissítése
+## 6. Frissítés ChatGPT-vel (Codex)
 
-Az új oldalon kézzel csak az eseményeket kell frissíteni. Hogy ezt hogyan (pl. AI-nak megírod, és az felteszi), később közösen döntjük el.
+Az eseményeket, a bemutatkozó szöveget, a linkeket és a diszkográfiát a ChatGPT Codex nevű része tudja frissíteni; kódhoz nem kell nyúlnod. Az oldal minden más része (kiadványok, videók) magától frissül.
+
+**Egyszeri beállítás**
+- A ChatGPT-ben nyisd meg a Codexet, és kösd össze a GitHub-fiókoddal.
+- Engedd hozzá az oldal repójához (amíg Benjamin fiókján van, ő meghív közreműködőnek; az átadás után a sajátod).
+
+**Egy frissítés**
+1. Írd meg a Codexnek, mit szeretnél, pl. „Add hozzá az eseményekhez: 2027. január 15., Turbina, Budapest, Transcendent Waves, live”.
+2. A Codex elkészíti a módosítást, és nyit egy pull requestet (javaslatot).
+3. A GitHubon a pull requestnél megjelenik egy „Check” ellenőrzés. Ha zöld, nyomd meg a **Merge** gombot; ha piros, kérd meg a Codexet, hogy javítsa.
+4. Kb. 2 perc múlva élesben van.
+
+Tipp: múltbeli eseményt nem kell törölni, és a sorrenddel sem kell foglalkozni, az oldal maga rendezi. Ha valami nem tetszik, a pull request visszavonható, vagy egyszerűen kérd a Codextől az előző állapotot.
 
 ---
 
