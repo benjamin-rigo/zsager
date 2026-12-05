@@ -10,16 +10,9 @@
     precision highp float;
     uniform sampler2D img;
     uniform vec2 fit, shift;
-    uniform float alpha, shade, mid, end;
-    uniform vec3 bg;
+    uniform float alpha;
     varying vec2 v;
-    void main() {
-      // data-mosh-shade="top": the overlay's gradient (VideoCard) drawn on the canvas instead of above it, so
-      // the smear is not hidden under a dark band; 100% at the top, 70% at --shade-mid, gone at --shade-end
-      float t = 1.0 - v.y;
-      float a = shade * (t < mid ? mix(1.0, 0.7, t / mid) : mix(0.7, 0.0, clamp((t - mid) / (end - mid), 0.0, 1.0)));
-      gl_FragColor = vec4(mix(texture2D(img, v * fit + shift).rgb, bg, a), 1.0) * alpha;
-    }`
+    void main() { gl_FragColor = vec4(texture2D(img, v * fit + shift).rgb, 1.0) * alpha; }`
   const FULL = 'attribute vec2 p; void main() { gl_Position = vec4(p * 4.0 - 1.0, 0.0, 1.0); }'
   const MOSH = `
     precision highp float;
@@ -50,19 +43,13 @@
     }`
   const SHOW = `
     precision highp float;
-    uniform sampler2D prev, cur, shaded;
+    uniform sampler2D prev, cur;
     uniform vec2 res;
     uniform float opacity;
-    // only the displayed frame is faded; the feedback buffer keeps full strength, so the tail length stays.
-    // The feedback runs on unshaded images, so a shaded edge smears like any other. The shade stays put and
-    // only gives way per pixel where a smeared streak runs across it, so the streaks sit on top of it.
+    // only the displayed frame is faded; the feedback buffer keeps full strength, so the tail length stays
     void main() {
       vec2 uv = gl_FragCoord.xy / res;
-      vec4 clean = texture2D(cur, uv);
-      vec4 old = texture2D(prev, uv);
-      vec4 moshed = mix(clean, old, opacity);
-      float streak = clamp(length(old.rgb - clean.rgb) * 4.0, 0.0, 1.0);
-      gl_FragColor = clamp(moshed + (texture2D(shaded, uv) - clean) * (1.0 - streak), 0.0, 1.0);
+      gl_FragColor = mix(texture2D(cur, uv), texture2D(prev, uv), opacity);
     }`
 
   const canvas = document.createElement('canvas')
@@ -117,7 +104,6 @@
     }
     const target = () => ({ tex: texture(), fb: gl.createFramebuffer()! })
     const cur = target()
-    const shaded = target()
     const buffers = [target(), target()]
     let w = 0
     let h = 0
@@ -130,7 +116,7 @@
       h = canvas.height = innerHeight + 2 * margin
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
-      for (const t of [cur, shaded, ...buffers]) {
+      for (const t of [cur, ...buffers]) {
         gl.bindTexture(gl.TEXTURE_2D, t.tex)
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
         gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb)
@@ -170,16 +156,8 @@
       near.observe(img)
     })
 
-    // the build shortens colours (#000000 → #000); a 2D context's fillStyle reads any form back as #rrggbb
-    const paint = document.createElement('canvas').getContext('2d')!
-    const rgb = (color: string) => {
-      paint.fillStyle = color.trim()
-      return (paint.fillStyle as string).match(/\w\w/g)!.map((c) => parseInt(c, 16) / 255)
-    }
-
-    // the clean frame feeds the smear; the shaded one (data-mosh-shade) is what shows where nothing moves
-    const images = (t: { fb: WebGLFramebuffer }, shade: boolean, off: number) => {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb)
+    const images = (off: number) => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, cur.fb)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.useProgram(image.p)
@@ -194,13 +172,7 @@
         gl.uniform4f(image.u('rect'), r.left / w, 1 - (r.bottom + off) / h, r.width / w, r.height / h)
         gl.uniform2f(image.u('fit'), fit[0], fit[1])
         gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
-        const style = getComputedStyle(item.img)
-        gl.uniform1f(image.u('alpha'), parseFloat(style.opacity))
-        gl.uniform1f(image.u('shade'), shade && item.img.dataset.moshShade === 'top' ? 1 : 0)
-        const bg = rgb(style.getPropertyValue('--background'))
-        gl.uniform3f(image.u('bg'), bg[0], bg[1], bg[2])
-        gl.uniform1f(image.u('mid'), parseFloat(style.getPropertyValue('--shade-mid')) / 100)
-        gl.uniform1f(image.u('end'), parseFloat(style.getPropertyValue('--shade-end')) / 100)
+        gl.uniform1f(image.u('alpha'), parseFloat(getComputedStyle(item.img).opacity))
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }
     }
@@ -212,8 +184,7 @@
       top = Math.max(0, Math.min(scrollY - margin, document.documentElement.scrollHeight - h))
       canvas.style.translate = `0 ${top}px`
       const off = scrollY - top
-      images(cur, false, off)
-      images(shaded, true, off)
+      images(off)
 
       const [read, write] = flip ? [buffers[1], buffers[0]] : [buffers[0], buffers[1]]
       gl.useProgram(mosh.p)
@@ -235,12 +206,9 @@
       gl.useProgram(show.p)
       gl.uniform1i(show.u('cur'), 0)
       gl.uniform1i(show.u('prev'), 1)
-      gl.uniform1i(show.u('shaded'), 2)
       gl.uniform2f(show.u('res'), w, h)
       gl.uniform1f(show.u('opacity'), OPACITY)
       gl.bindTexture(gl.TEXTURE_2D, write.tex)
-      gl.activeTexture(gl.TEXTURE2)
-      gl.bindTexture(gl.TEXTURE_2D, shaded.tex)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       flip ^= 1

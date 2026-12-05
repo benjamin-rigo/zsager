@@ -7,17 +7,17 @@ interface Props {
 }
 const { video } = Astro.props
 ---
-<article data-reveal data-reveal-from="none" class="grid">
+<article data-reveal class="flex flex-col gap-related">
   <a
     href={`https://www.youtube.com/watch?v=${video.id}`}
     {...linkAttrs(`https://www.youtube.com/watch?v=${video.id}`)}
     data-video={video.id}
     data-title={video.title}
-    class="group col-start-1 row-start-1 overflow-hidden"
+    aria-label={video.title}
+    class="group overflow-hidden"
   >
     <img
       data-mosh
-      data-mosh-shade="top"
       src={video.thumb}
       alt=""
       width="480"
@@ -26,7 +26,7 @@ const { video } = Astro.props
       class="aspect-video w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102"
     />
   </a>
-  <h3 data-mosh-overlay class="pointer-events-none relative col-start-1 row-start-1 flex items-start shade-top p-related text-body md:p-gutter">{video.title}</h3>
+  <h3 class="text-body">{video.title}</h3>
 </article>
 
 <script>
@@ -40,7 +40,6 @@ const { video } = Astro.props
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
     frame.allowFullscreen = true
     frame.className = 'aspect-video w-full'
-    link.parentElement?.querySelector('h3')?.classList.add('sr-only')
     link.replaceWith(frame)
   })
 </script>

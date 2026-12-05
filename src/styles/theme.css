@@ -92,8 +92,6 @@
   --mosh-shift: 1;
   --mosh-ease: 0.05;
   --mosh-opacity: 0.7;
-  --shade-mid: 25%;
-  --shade-end: 60%;
 
   --header-height: calc(2 * var(--gutter) + 1.5rem);
   --header-offset: calc(var(--header-height) + var(--group));
@@ -144,11 +142,6 @@
   }
 }
 
-/* edge 100% → 70% at --shade-mid → transparent at --shade-end; Datamosh reads the same tokens */
-@utility shade-top {
-  background-image: linear-gradient(to bottom, var(--background), color-mix(in oklab, var(--background) 70%, transparent) var(--shade-mid), transparent var(--shade-end));
-}
-
 @utility duration-hover {
   transition-duration: var(--duration-hover);
 }
@@ -197,10 +190,6 @@
 
   .moshing img[data-mosh] {
     visibility: hidden;
-  }
-
-  .moshing [data-mosh-overlay] {
-    background: none;
   }
 
   .js [data-reveal="slow"] {

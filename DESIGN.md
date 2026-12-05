@@ -58,7 +58,7 @@ A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és söt
 
 - 12 hasáb, hasábköz (`gutter`) 16 / md 24 / lg 32.
 - Oldalszél (`page`) 16 / md 24 / lg 64 (vázlat: 69 = a képernyő 4%-a).
-- Kiadványok: 1 / md-től 2 oszlop (2×2 rács, a főoldalon a 4 legújabb saját kiadvány; döntés 2026-12-05). Videók: 1 / md-től 2 oszlop (2×3 rács), a kijelző széléig, hézag nélkül (döntés 2026-12-05). A szélek így közös függőleges vonalra esnek.
+- Kiadványok: 1 / md-től 2 oszlop (2×2 rács, a főoldalon a 4 legújabb saját kiadvány; döntés 2026-12-05). Videók: ugyanaz a rács, mint a kiadványoké (1 / md-től 2 oszlop, `gutter` / `group` hézag), 2×3 (döntés 2026-12-05).
 
 ## Szakasz
 
@@ -89,18 +89,11 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 ## Kártya (videó)
 
-Kép 16:9, a cím (`body`) a képen bal felül (döntés 2026-12-05), `related` (md-től `gutter`) belső térrel, felülről sötétedő átmenet fölött (`shade-top`, lásd Sötétítő átmenet), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Felépítése a kiadványkártyáé: kép 16:9, alatta `related` távolságra a cím, `body` méretben (döntés 2026-12-05). Szöveg és sötétítés nincs a képen, hogy a görgetéses hatást ne zavarja. A link neve a videó címe. Ugyanúgy jelenik meg, mint a kiadványkártya. Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
 ## Free Sequence szakasz
 
 A főoldalon az Events után (döntés 2026-12-05). Szakaszcím, alatta a szöveg (`lead`, legfeljebb `max-w-prose`) és a „Check releases” gomb (a kiadó Bandcamp-oldala), utána a teljes szélességű, fekete-fehér kép (16:9) szöveg és sötétítés nélkül, a kijelző széléig, mint a videóké. A kép egy Free Sequence label nightról készült (a YouTube-felvétel kockája, szürkeárnyalatosra alakítva), hogy a görgetéses hatást ne zavarja semmi. Tartalma: `site.json` → `label`.
-
-### Sötétítő átmenet
-
-| Token | Érték | Mire |
-|---|---|---|
-| `shade-top` | `background` 100% a szélen → 70% a `--shade-mid`-nél → átlátszó a `--shade-end`-nél | szöveg képen; a görgetéses hatás ugyanezeket a tokeneket olvassa |
-| `--shade-mid` / `--shade-end` | 25% / 60% | videókártya címe (egy-két sor) |
 
 ## Diszkográfia-táblázat és About
 
@@ -148,7 +141,7 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 
 Görgetés közben a képek finoman szétcsúsznak a görgetés irányába, mint egy sérült videókocka, és a csík kifolyik a képkeretből; megállva lassan kitisztulnak (döntés 2026-12-05). Ki- és bekapcsolás: `src/content/site.json` → `datamosh` (`true`/`false`). Csökkentett mozgásnál nem fut.
 
-- **Felépítés:** egyetlen WebGL-vászon, az oldalhoz rögzítve (nem a képernyőhöz, különben egy képkockával lemarad a képek mögött, és átlátszik a háttér), negyed képernyőnyi ráhagyással felül-alul. `z-0`: a szakaszok háttere fölött, a `z-20`-as szakasztartalom (címek, szöveg, videócímek) alatt. Görgetés közben a `data-mosh` képek elrejtőznek (`.moshing`), helyettük a vászon látszik; ami a képen ül, és nincs a `z-20`-as rétegben, annak a szülője kap `z-5`-öt (az About-kép oszlopa a sötétítéssel). Kivétel a videókártya sötétítése: azt a hatás alatt a vászon rajzolja (`data-mosh-shade="top"`, ugyanazokkal a lépcsőkkel), a CSS-átmenet (`data-mosh-overlay`) eltűnik. A szétcsúszás a sötétítés nélküli képből számolódik, és a sötétítés fölött van: a sötétítés végig marad, csak ott enged pixelenként, ahol éppen szétcsúszott csík fut át rajta. A felső szél így ugyanúgy kicsúszik, mint a többi képnél, és a csík nem bukik sötét sáv alá (döntés 2026-12-05). A cím `relative`, hogy a rámutatáskor nagyított kép ne takarja el.
+- **Felépítés:** egyetlen WebGL-vászon, az oldalhoz rögzítve (nem a képernyőhöz, különben egy képkockával lemarad a képek mögött, és átlátszik a háttér), negyed képernyőnyi ráhagyással felül-alul. `z-0`: a szakaszok háttere fölött, a `z-20`-as szakasztartalom (címek, szöveg) alatt. Görgetés közben a `data-mosh` képek elrejtőznek (`.moshing`), helyettük a vászon látszik; ami a képen ül, és nincs a `z-20`-as rétegben, annak a szülője kap `z-5`-öt (az About-kép oszlopa a sötétítéssel). Képre nem kerül szöveg vagy sötétítés (döntés 2026-12-05): a sötétítés a csík elé vagy mögé kerülve mindig zavarta a hatást.
 - **Képek:** minden `img[data-mosh]`. A YouTube-képek CORS-szal jönnek; a Bandcamp-borítóknak nincs CORS-a, ezért a build előtt az `npm run covers` letölti őket a `public/covers/` mappába (gitben nincs), a vászon a `data-mosh-src` címről olvas.
 
 | Token | Érték | Használat |
