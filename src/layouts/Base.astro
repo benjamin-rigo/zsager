@@ -25,6 +25,8 @@ const { title, surface = 'dark' } = Astro.props
     <slot />
     {site.datamosh && <Datamosh />}
     <script>
+      import { toMs } from '../lib/time'
+
       const reveal: IntersectionObserverCallback = (entries, observer) => {
         const shown = entries.filter((e) => e.isIntersecting)
         const rows = [...new Set(shown.map((e) => Math.round(e.boundingClientRect.top)))].sort((a, b) => a - b)
@@ -80,7 +82,7 @@ const { title, surface = 'dark' } = Astro.props
           e.preventDefault()
           const from = scrollY
           const to = Math.min(target.getBoundingClientRect().top + from, document.documentElement.scrollHeight - innerHeight)
-          const duration = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--duration-scroll'))
+          const duration = toMs(getComputedStyle(document.documentElement).getPropertyValue('--duration-scroll'))
           const start = performance.now()
           const step = (now: number) => {
             const t = Math.min(1, (now - start) / duration)
