@@ -14,11 +14,10 @@
     uniform vec3 bg;
     varying vec2 v;
     void main() {
-      // data-mosh-shade="top"/"bottom": the overlay's gradient (VideoCard, LabelSection) drawn on the canvas
-      // instead of above it, so the smear is not hidden under a dark band; 100% at the edge, 70% at --shade-mid,
-      // gone at --shade-end (theme.css). shade: 0 none, 1 from the top, -1 from the bottom
-      float t = shade > 0.0 ? 1.0 - v.y : v.y;
-      float a = abs(shade) * (t < mid ? mix(1.0, 0.7, t / mid) : mix(0.7, 0.0, clamp((t - mid) / (end - mid), 0.0, 1.0)));
+      // data-mosh-shade="top": the overlay's gradient (VideoCard) drawn on the canvas instead of above it, so
+      // the smear is not hidden under a dark band; 100% at the top, 70% at --shade-mid, gone at --shade-end
+      float t = 1.0 - v.y;
+      float a = shade * (t < mid ? mix(1.0, 0.7, t / mid) : mix(0.7, 0.0, clamp((t - mid) / (end - mid), 0.0, 1.0)));
       gl_FragColor = vec4(mix(texture2D(img, v * fit + shift).rgb, bg, a), 1.0) * alpha;
     }`
   const FULL = 'attribute vec2 p; void main() { gl_Position = vec4(p * 4.0 - 1.0, 0.0, 1.0); }'
@@ -178,8 +177,6 @@
       return (paint.fillStyle as string).match(/\w\w/g)!.map((c) => parseInt(c, 16) / 255)
     }
 
-    const SHADE: Record<string, number> = { top: 1, bottom: -1 }
-
     // the clean frame feeds the smear; the shaded one (data-mosh-shade) is what shows where nothing moves
     const images = (t: { fb: WebGLFramebuffer }, shade: boolean, off: number) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb)
@@ -199,7 +196,7 @@
         gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
         const style = getComputedStyle(item.img)
         gl.uniform1f(image.u('alpha'), parseFloat(style.opacity))
-        gl.uniform1f(image.u('shade'), shade ? (SHADE[item.img.dataset.moshShade ?? ''] ?? 0) : 0)
+        gl.uniform1f(image.u('shade'), shade && item.img.dataset.moshShade === 'top' ? 1 : 0)
         const bg = rgb(style.getPropertyValue('--background'))
         gl.uniform3f(image.u('bg'), bg[0], bg[1], bg[2])
         gl.uniform1f(image.u('mid'), parseFloat(style.getPropertyValue('--shade-mid')) / 100)

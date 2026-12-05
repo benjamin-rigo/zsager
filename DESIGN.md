@@ -93,15 +93,14 @@ Kép 16:9, a cím (`body`) a képen bal felül (döntés 2026-12-05), `related` 
 
 ## Free Sequence szakasz
 
-A főoldalon az Events után (döntés 2026-12-05). Teljes szélességű kép (mobilon 4:5, md-től 16:9, `object-cover`), rajta bal alul a cím, a szöveg (`lead`, legfeljebb `max-w-prose`) és a „Check releases” gomb (a kiadó Bandcamp-oldala), `page` oldalsó és `section` alsó-felső belső térrel. Alulról sötétedő átmenet (`shade-bottom`) a magas lépcsőkkel (`--shade-mid-tall`, `--shade-end-tall`), mert a szöveg mobilon a kép kétharmadáig ér. A kép része a görgetéses hatásnak, az átmenetet a hatás alatt a vászon rajzolja (`data-mosh-shade="bottom"`). Tartalma: `site.json` → `label`.
+A főoldalon az Events után (döntés 2026-12-05). Szakaszcím, alatta a szöveg (`lead`, legfeljebb `max-w-prose`) és a „Check releases” gomb (a kiadó Bandcamp-oldala), utána a teljes szélességű, fekete-fehér kép (16:9) szöveg és sötétítés nélkül, a kijelző széléig, mint a videóké. A kép egy Free Sequence label nightról készült (a YouTube-felvétel kockája, szürkeárnyalatosra alakítva), hogy a görgetéses hatást ne zavarja semmi. Tartalma: `site.json` → `label`.
 
 ### Sötétítő átmenet
 
 | Token | Érték | Mire |
 |---|---|---|
-| `shade-top`, `shade-bottom` | `background` 100% a szélen → 70% a `--shade-mid`-nél → átlátszó a `--shade-end`-nél | szöveg képen; a görgetéses hatás ugyanezeket a tokeneket olvassa |
+| `shade-top` | `background` 100% a szélen → 70% a `--shade-mid`-nél → átlátszó a `--shade-end`-nél | szöveg képen; a görgetéses hatás ugyanezeket a tokeneket olvassa |
 | `--shade-mid` / `--shade-end` | 25% / 60% | videókártya címe (egy-két sor) |
-| `--shade-mid-tall` / `--shade-end-tall` | 50% / 100% | Free Sequence szakasz (cím, két bekezdés, gomb) |
 
 ## Diszkográfia-táblázat és About
 
