@@ -13,7 +13,7 @@ const [lead, ...rest] = site.bio
 <Base title="About">
   <Header overlay />
   <main>
-    <section data-surface="light" class="grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground md:-mt-(--header-height) md:grid-cols-2">
+    <section data-surface="light" class="grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
       <div class="flex flex-col gap-group px-page pb-section md:pt-(--header-offset) md:pr-0">
         <p data-reveal class="font-display text-title" set:html={lead} />
         <div data-reveal class="flex flex-col gap-row">
@@ -29,7 +29,7 @@ const [lead, ...rest] = site.bio
           height="2000"
           class="col-start-1 row-start-1 aspect-portrait size-full object-cover"
         />
-        <div data-surface="dark" class="col-start-1 row-start-1 hidden bg-linear-to-b from-background/80 to-transparent to-35% md:block"></div>
+        <div data-surface="dark" class="col-start-1 row-start-1 bg-linear-to-b from-background/80 via-background/80 via-[length:var(--header-height)] to-transparent to-35%"></div>
       </div>
     </section>
     <Section title={site.copy.discography}>

@@ -4,8 +4,8 @@ import { withBase } from '../lib/link'
 
 const { overlay = false } = Astro.props as { overlay?: boolean }
 ---
-<header data-surface="light" class:list={[overlay && 'relative z-10 md:bg-transparent', 'flex items-center justify-between gap-related bg-background px-page py-gutter text-foreground']}>
-  <a href={withBase('/')} class="font-display text-heading">{site.name}</a>
+<header data-surface="light" class:list={[overlay ? 'relative z-10 bg-transparent' : 'bg-background', 'flex items-center justify-between gap-related px-page py-gutter text-foreground']}>
+  <a href={withBase('/')} data-on-image={overlay ? 'mobile' : undefined} class="font-display text-heading text-foreground">{site.name}</a>
   <nav data-on-image={overlay || undefined} class="text-foreground">
     <ul class="flex gap-gutter">
       {site.nav.map((item) => (
