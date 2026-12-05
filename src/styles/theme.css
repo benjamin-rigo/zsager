@@ -86,10 +86,11 @@
   --reveal-range: 50vh;
   --grain-amount: 0.015;
   --mosh-block: 4;
-  --mosh-range: 12;
+  --mosh-range: 40;
   --mosh-decay: 0.93;
-  --mosh-floor: 0.6;
-  --mosh-shift: 1.5;
+  --mosh-floor: 0.3;
+  --mosh-shift: 0.6;
+  --mosh-ease: 0.08;
 
   --header-height: calc(2 * var(--gutter) + 1.5rem);
   --header-offset: calc(var(--header-height) + var(--group));
@@ -184,6 +185,10 @@
 
   [data-reveal-from="none"] {
     --reveal-y: 0;
+  }
+
+  .moshing img[data-mosh] {
+    visibility: hidden;
   }
 
   .js [data-reveal="slow"] {

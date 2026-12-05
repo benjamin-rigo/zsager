@@ -19,6 +19,7 @@
     uniform sampler2D cur, prev;
     uniform vec2 res;
     uniform float vel, amt, seed, block;
+    const float HOLD = 0.85;
     float hash(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * 0.1031);
       p3 += dot(p3, p3.yzx + 33.33);
@@ -30,11 +31,11 @@
       vec2 mv = vec2(0.0, vel * (0.6 + 0.8 * h));
       vec4 now = texture2D(cur, uv);
       vec4 old = vec4(
-        texture2D(prev, uv + mv * 1.15).r,
+        texture2D(prev, uv + mv * 1.06).r,
         texture2D(prev, uv + mv).g,
-        texture2D(prev, uv + mv * 0.85).b,
+        texture2D(prev, uv + mv * 0.94).b,
         texture2D(prev, uv + mv).a);
-      gl_FragColor = mix(now, old, (0.85 + 0.15 * h) * amt * 0.92);
+      gl_FragColor = mix(now, old, (0.85 + 0.15 * h) * amt * HOLD);
     }`
   const SHOW = `
     precision highp float;
@@ -52,9 +53,12 @@
     const DECAY = parseFloat(root.getPropertyValue('--mosh-decay'))
     const FLOOR = parseFloat(root.getPropertyValue('--mosh-floor'))
     const SHIFT = parseFloat(root.getPropertyValue('--mosh-shift'))
+    const EASE = parseFloat(root.getPropertyValue('--mosh-ease'))
 
     canvas.setAttribute('aria-hidden', 'true')
-    canvas.className = 'pointer-events-none invisible fixed inset-0 z-50 size-full'
+    // z-0: above section backgrounds, below the z-20 section content, so text stays on top while the images
+    // underneath hide during the effect (`.moshing` in theme.css)
+    canvas.className = 'pointer-events-none invisible fixed inset-0 z-0 size-full'
     document.body.append(canvas)
 
     const program = (vert: string, frag: string) => {
@@ -186,24 +190,32 @@
     resize()
     addEventListener('resize', resize)
 
+    const MAX_STEP = 24
     let lastY = scrollY
     let vel = 0
+    let amt = 0
     let running = false
+    const html = document.documentElement
     const tick = () => {
-      const dy = scrollY - lastY
+      // a wheel notch can jump 100px in one frame; cap it so the effect never lurches
+      const dy = Math.max(-MAX_STEP, Math.min(MAX_STEP, scrollY - lastY))
       lastY = scrollY
       vel = vel * DECAY + dy * (1 - DECAY)
       const speed = Math.abs(vel)
-      if (speed < 0.02) {
+      // every movement gets at least FLOOR, faster scrolling adds up to full strength; eased, never stepped
+      const target = Math.min(1, FLOOR * Math.min(1, speed / 0.5) + speed / RANGE)
+      amt += (target - amt) * EASE
+      if (speed < 0.02 && amt < 0.01) {
         canvas.classList.add('invisible')
+        html.classList.remove('moshing')
         fresh = true
+        amt = 0
         running = false
         return
       }
-      // every movement gets at least FLOOR, faster scrolling adds up to full strength
-      const amt = Math.min(1, FLOOR * Math.min(1, speed / 0.5) + speed / RANGE)
       draw(vel, amt)
       canvas.classList.remove('invisible')
+      html.classList.add('moshing')
       requestAnimationFrame(tick)
     }
     addEventListener(
