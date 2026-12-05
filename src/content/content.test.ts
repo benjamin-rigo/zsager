@@ -52,6 +52,15 @@ describe('site.json', () => {
     expect(site.bio.every(text)).toBe(true)
   })
 
+  it('has a label section with text, an image and a link', () => {
+    expect(text(site.label.title)).toBe(true)
+    expect(site.label.text.length).toBeGreaterThan(0)
+    expect(site.label.text.every(text)).toBe(true)
+    expect(text(site.label.image.src) && text(site.label.image.alt), 'image src and alt').toBe(true)
+    expect(site.label.href).toMatch(/^https:\/\//)
+    expect(text(site.copy.checkReleases)).toBe(true)
+  })
+
   it('has a datamosh on/off switch', () => {
     expect(typeof site.datamosh).toBe('boolean')
   })

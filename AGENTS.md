@@ -17,6 +17,7 @@ Statikus Astro oldal, GitHub Pages. A `main` ágra került változás kb. 2 perc
 | Bemutatkozó szöveg | `src/content/site.json` → `bio` | szöveglista; az első elem a nagy betűs bevezető mondat, a többi egy-egy bekezdés; dőlt cím: `<em>…</em>` |
 | Főoldali rövid szöveg | `src/content/site.json` → `intro` | egy mondat vagy kettő |
 | E-mail, közösségi linkek | `src/content/site.json` → `email`, `links` | `{ "label": "Instagram", "href": "https://…" }`; üres `href` = nem jelenik meg |
+| Free Sequence szakasz (főoldal) | `src/content/site.json` → `label` | `title`, `text` (bekezdések listája), `image` (`src` a `public/` alatt, `alt`), `href` (a „Check releases” gomb célja) |
 | Görgetéses képhatás (datamosh) | `src/content/site.json` → `datamosh` | `true` = bekapcsolva, `false` = kikapcsolva |
 | Régi lemez a diszkográfiába | `src/content/discography-extra.json` | `{ "year": 2013, "artist": "Žagar", "title": "…", "label": "", "format": "Album" }` |
 | Film, színház, tévé | `src/content/filmography.json` | `{ "title": "…", "years": [2024], "type": "Feature film", "role": "Original score" }` |

@@ -19,6 +19,18 @@
     "src": "/images/about.jpg",
     "alt": "Black and white photo of Balázs Zságer in front of a wet wall, looking up"
   },
+  "label": {
+    "title": "Free Sequence",
+    "text": [
+      "Free Sequence is an independent label for experimental electronics and ambient music, founded in 2019 by Balázs Zságer and Csaba Bognár (Sabw).",
+      "Its releases come out digitally and on vinyl, cassette and CD."
+    ],
+    "image": {
+      "src": "/images/live/infinite-resonance.jpg",
+      "alt": "Balázs Zságer playing modular synths in front of a large projection at Transcendent Waves: Infinite Resonance"
+    },
+    "href": "https://freesequence.bandcamp.com/music"
+  },
   "email": "zsager@freeseq.com",
   "links": [
     {
@@ -56,7 +68,8 @@
     "soldOut": "Sold out",
     "comingSoon": "coming soon",
     "skipToContent": "Skip to content",
-    "filmography": "Filmography"
+    "filmography": "Filmography",
+    "checkReleases": "Check releases"
   },
   "livePhotos": [
     {

@@ -24,6 +24,7 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 - **Görgetéses képhatás (datamosh):** görgetéskor a képek finoman, a görgetés irányába szétcsúsznak és kifolynak a keretből, megállva lassan kitisztulnak (2026-12-05). Kapcsoló: `site.json` → `datamosh`. Részletek: `DESIGN.md`.
 - **Videócím:** a videókártyán a cím bal felül, felülről sötétedő átmenet fölött (2026-12-05).
 - **Latest Releases:** a főoldalon csak Zságer kiadványai (ahol az előadó mezőben szerepel a neve, a közös kiadványokkal együtt), ugyanazzal a szabállyal, mint a diszkográfia (`OWN_ARTIST`), a 4 legújabb 2×2-es rácsban (2026-12-05).
+- **Free Sequence szakasz:** a főoldalon az Events után: pár mondat a kiadóról, kép, „Check releases” gomb a kiadó Bandcamp-oldalára (2026-12-05). A szöveg a bio tényeiből készült, a kép ideiglenes (koncertfotó), amíg Balázs nem küld sajátot.
 
 ## Nyitott
 

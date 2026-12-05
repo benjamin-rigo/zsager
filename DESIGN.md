@@ -91,6 +91,10 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 Kép 16:9, a cím (`body`) a képen bal felül (döntés 2026-12-05), `related` (md-től `gutter`) belső térrel, felülről sötétedő átmenet fölött (`background` 100% → 70% a kép negyedénél → átlátszó a 60%-nál), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
+## Free Sequence szakasz
+
+A főoldalon az Events után (döntés 2026-12-05). A nyitórész mintája: md-től 12 hasáb, bal oldalt a szöveg (`lead`, 6, lg-től 5 hasáb) a „Check releases” gombbal (a kiadó Bandcamp-oldala), jobbra a fekvő kép (5:4, 6 hasáb, a 7.-től), függőlegesen középre igazítva. Mobilon szöveg, gomb, alatta a kép. Sötét felület, zaj nélkül. A kép jobbról csúszik be, és része a görgetéses hatásnak. Tartalma: `site.json` → `label`.
+
 ## Diszkográfia-táblázat és About
 
 Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 2, cím 3 (Bandcamp-link, ha van), szerep 2, kiadó 2, formátum 2 (döntés 2026-12-05: a szerep mutatja, mit csinált Balázs a lemezen; saját és Žagar-lemezeknél „Composer, producer”). Mobilon négy sor: év és előadó; cím; szerep; kiadó és formátum (üres szerep vagy kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
