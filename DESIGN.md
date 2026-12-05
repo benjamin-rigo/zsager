@@ -133,6 +133,24 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 - **Oldalváltás:** a böngésző beépített áttűnése (`@view-transition`), szkript nélkül, `duration-reveal` hosszan.
 - **Nincs:** parallax, folyamatos mozgás, betűnkénti animáció.
 
+## Görgetéses képhatás (datamosh)
+
+Görgetés közben a képek finoman szétcsúsznak a görgetés irányába, mint egy sérült videókocka, és a csík kifolyik a képkeretből; megállva lassan kitisztulnak (döntés 2026-12-05). Ki- és bekapcsolás: `src/content/site.json` → `datamosh` (`true`/`false`). Csökkentett mozgásnál nem fut.
+
+- **Felépítés:** egyetlen WebGL-vászon, az oldalhoz rögzítve (nem a képernyőhöz, különben egy képkockával lemarad a képek mögött, és átlátszik a háttér), negyed képernyőnyi ráhagyással felül-alul. `z-0`: a szakaszok háttere fölött, a `z-20`-as szakasztartalom (címek, szöveg, videócímek) alatt. Görgetés közben a `data-mosh` képek elrejtőznek (`.moshing`), helyettük a vászon látszik; ami a képen ül, és nincs a `z-20`-as rétegben, annak a szülője kap `z-5`-öt (az About-kép oszlopa a sötétítéssel).
+- **Képek:** minden `img[data-mosh]`. A YouTube-képek CORS-szal jönnek; a Bandcamp-borítóknak nincs CORS-a, ezért a build előtt az `npm run covers` letölti őket a `public/covers/` mappába (gitben nincs), a vászon a `data-mosh-src` címről olvas.
+
+| Token | Érték | Használat |
+|---|---|---|
+| `mosh-block` | 1 | pixelenként más csúszási sebesség (görgetésenként egyszer sorsolva) |
+| `mosh-range` | 40 | ekkora sebességnél (px/képkocka) teljes az erő |
+| `mosh-floor` | 0.5 | ennyi erő már a legkisebb mozgásnál is |
+| `mosh-shift` | 1 | elcsúszás képkockánként a sebességhez képest |
+| `mosh-decay` | 0.96 | a sebesség lecsengése (lassú visszaállás) |
+| `mosh-ease` | 0.05 | az erő ilyen lassan fut fel és le, nincs hirtelen ugrás; egy képkockában legfeljebb 24 px mozgás számít |
+| `mosh-opacity` | 0.7 | a megjelenített hatás erőssége; a csík hossza ettől nem változik |
+| `HOLD` (shaderben) | 0.93 | a csík hossza: kb. 1/(1−HOLD) képkocka |
+
 ## Fókusz és állapotok
 
 - Fókusz: 3 px `ring` körvonal, 2 px távolsággal, azonnal (nincs animáció).

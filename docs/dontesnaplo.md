@@ -21,6 +21,7 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 ## 2026-12-05
 
 - **Tartalomfrissítés:** Balázs a ChatGPT Codexszel frissít (van előfizetése): a Codex a repóban módosít és pull requestet nyit, Balázs merge-öl. A Codex az `AGENTS.md`-t követi (csak `src/content/`). Minden pull requestnél lefut a tartalomellenőrzés (`src/content/content.test.ts`), a teszt és a build (`.github/workflows/check.yml`).
+- **Görgetéses képhatás (datamosh):** görgetéskor a képek finoman, a görgetés irányába szétcsúsznak és kifolynak a keretből, megállva lassan kitisztulnak (2026-12-05). Kapcsoló: `site.json` → `datamosh`. Részletek: `DESIGN.md`.
 
 ## Nyitott
 
