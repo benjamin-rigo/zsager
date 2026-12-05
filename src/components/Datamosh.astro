@@ -10,9 +10,16 @@
     precision highp float;
     uniform sampler2D img;
     uniform vec2 fit, shift;
-    uniform float alpha;
+    uniform float alpha, shade;
+    uniform vec3 bg;
     varying vec2 v;
-    void main() { gl_FragColor = vec4(texture2D(img, v * fit + shift).rgb, 1.0) * alpha; }`
+    void main() {
+      // data-mosh-shade="top": the overlay's gradient (VideoCard) drawn into the image, so the smear carries it
+      // instead of sliding under a dark band; 100% at the top, 70% at a quarter, gone at 60%
+      float t = 1.0 - v.y;
+      float a = shade * (t < 0.25 ? mix(1.0, 0.7, t / 0.25) : mix(0.7, 0.0, clamp((t - 0.25) / 0.35, 0.0, 1.0)));
+      gl_FragColor = vec4(mix(texture2D(img, v * fit + shift).rgb, bg, a), 1.0) * alpha;
+    }`
   const FULL = 'attribute vec2 p; void main() { gl_Position = vec4(p * 4.0 - 1.0, 0.0, 1.0); }'
   const MOSH = `
     precision highp float;
@@ -178,7 +185,11 @@
         gl.uniform4f(image.u('rect'), r.left / w, 1 - (r.bottom + off) / h, r.width / w, r.height / h)
         gl.uniform2f(image.u('fit'), fit[0], fit[1])
         gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
-        gl.uniform1f(image.u('alpha'), parseFloat(getComputedStyle(item.img).opacity))
+        const style = getComputedStyle(item.img)
+        gl.uniform1f(image.u('alpha'), parseFloat(style.opacity))
+        gl.uniform1f(image.u('shade'), item.img.dataset.moshShade === 'top' ? 1 : 0)
+        const bg = style.getPropertyValue('--background').trim().match(/\w\w/g)!.map((c) => parseInt(c, 16) / 255)
+        gl.uniform3f(image.u('bg'), bg[0], bg[1], bg[2])
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }
 

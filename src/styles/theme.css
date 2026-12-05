@@ -192,6 +192,10 @@
     visibility: hidden;
   }
 
+  .moshing [data-mosh-overlay] {
+    background: none;
+  }
+
   .js [data-reveal="slow"] {
     transition-duration: var(--duration-slow);
   }
