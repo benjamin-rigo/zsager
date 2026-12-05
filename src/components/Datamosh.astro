@@ -18,7 +18,7 @@
     precision highp float;
     uniform sampler2D cur, prev;
     uniform vec2 res;
-    uniform float vel, amt, seed, block;
+    uniform float vel, amt, seed, block, scroll;
     const float HOLD = 0.93;
     float hash(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -28,7 +28,8 @@
     void main() {
       vec2 uv = gl_FragCoord.xy / res;
       float h = hash(floor(gl_FragCoord.xy / block) + seed);
-      vec2 mv = vec2(0.0, vel * (0.6 + 0.8 * h));
+      // follow the page (scroll) so the old frame stays on the image, then add the smear itself
+      vec2 mv = vec2(0.0, vel * (0.6 + 0.8 * h) - scroll);
       vec4 now = texture2D(cur, uv);
       vec4 old = vec4(
         texture2D(prev, uv + mv * 1.06).r,
@@ -66,8 +67,10 @@
 
     canvas.setAttribute('aria-hidden', 'true')
     // z-0: above section backgrounds, below the z-20 section content, so text stays on top while the images
-    // underneath hide during the effect (`.moshing` in theme.css)
-    canvas.className = 'pointer-events-none invisible fixed inset-0 z-0 size-full'
+    // underneath hide during the effect (`.moshing` in theme.css).
+    // Not fixed: the browser scrolls the page ahead of our drawing, and a fixed canvas would lag behind the
+    // images by a frame. A page-anchored canvas, a bit taller than the viewport, scrolls with them.
+    canvas.className = 'pointer-events-none invisible absolute left-0 top-0 z-0'
     document.body.append(canvas)
 
     const program = (vert: string, frag: string) => {
@@ -104,10 +107,15 @@
     const buffers = [target(), target()]
     let w = 0
     let h = 0
+    let margin = 0
+    let top = 0
     let fresh = true
     const resize = () => {
-      w = canvas.width = innerWidth
-      h = canvas.height = innerHeight
+      margin = Math.round(innerHeight / 4)
+      w = canvas.width = document.documentElement.clientWidth
+      h = canvas.height = innerHeight + 2 * margin
+      canvas.style.width = `${w}px`
+      canvas.style.height = `${h}px`
       for (const t of [cur, ...buffers]) {
         gl.bindTexture(gl.TEXTURE_2D, t.tex)
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
@@ -149,8 +157,12 @@
     })
 
     let flip = 0
-    let frame = 0
+    let seed = 0
     const draw = (vel: number, amt: number) => {
+      const lastTop = top
+      top = Math.max(0, Math.min(scrollY - margin, document.documentElement.scrollHeight - h))
+      canvas.style.translate = `0 ${top}px`
+      const off = scrollY - top
       gl.bindFramebuffer(gl.FRAMEBUFFER, cur.fb)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
@@ -159,11 +171,11 @@
       for (const item of items) {
         if (!item.near || !item.tex) continue
         const r = item.img.getBoundingClientRect()
-        if (r.bottom < 0 || r.top > h || !r.width) continue
+        if (r.bottom < -off || r.top > h - off || !r.width) continue
         const box = r.width / r.height
         const fit = box > item.ratio ? [1, item.ratio / box] : [box / item.ratio, 1]
         gl.bindTexture(gl.TEXTURE_2D, item.tex)
-        gl.uniform4f(image.u('rect'), r.left / w, 1 - r.bottom / h, r.width / w, r.height / h)
+        gl.uniform4f(image.u('rect'), r.left / w, 1 - (r.bottom + off) / h, r.width / w, r.height / h)
         gl.uniform2f(image.u('fit'), fit[0], fit[1])
         gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
         gl.uniform1f(image.u('alpha'), parseFloat(getComputedStyle(item.img).opacity))
@@ -178,7 +190,8 @@
       gl.uniform1f(mosh.u('block'), BLOCK)
       gl.uniform1f(mosh.u('vel'), (vel * SHIFT) / h)
       gl.uniform1f(mosh.u('amt'), fresh ? 0 : amt)
-      gl.uniform1f(mosh.u('seed'), Math.floor(frame++ / 8) % 97)
+      gl.uniform1f(mosh.u('scroll'), (top - lastTop) / h)
+      gl.uniform1f(mosh.u('seed'), seed)
       gl.activeTexture(gl.TEXTURE0)
       gl.bindTexture(gl.TEXTURE_2D, cur.tex)
       gl.activeTexture(gl.TEXTURE1)
@@ -234,6 +247,8 @@
       () => {
         if (running) return
         running = true
+        // one random speed pattern per scroll gesture; reshuffling it mid-gesture reads as jitter
+        seed = Math.random() * 97
         requestAnimationFrame(tick)
       },
       { passive: true },
