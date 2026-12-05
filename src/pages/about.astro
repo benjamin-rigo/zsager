@@ -38,9 +38,9 @@ const [lead, ...rest] = site.bio
     <Section title={site.copy.filmography} noise>
       <FilmographyTable />
     </Section>
-    <section data-surface="dark" class="grid grid-cols-2 bg-background md:grid-cols-3">
-      {site.livePhotos.map((photo) => (
-        <img data-mosh data-reveal data-reveal-from="none" src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover grayscale" />
+    <section data-surface="dark" class="grid grid-cols-2 bg-background md:grid-cols-4">
+      {site.livePhotos.slice(0, 4).map((photo) => (
+        <img data-mosh data-reveal data-reveal-from="none" src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover" />
       ))}
     </section>
   </main>
