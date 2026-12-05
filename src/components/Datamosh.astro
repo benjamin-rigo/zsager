@@ -170,6 +170,13 @@
       near.observe(img)
     })
 
+    // the build shortens colours (#000000 → #000); a 2D context's fillStyle reads any form back as #rrggbb
+    const paint = document.createElement('canvas').getContext('2d')!
+    const rgb = (color: string) => {
+      paint.fillStyle = color.trim()
+      return (paint.fillStyle as string).match(/\w\w/g)!.map((c) => parseInt(c, 16) / 255)
+    }
+
     // the clean frame feeds the smear; the shaded one (data-mosh-shade) is what shows where nothing moves
     const images = (t: { fb: WebGLFramebuffer }, shade: boolean, off: number) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb)
@@ -190,7 +197,7 @@
         const style = getComputedStyle(item.img)
         gl.uniform1f(image.u('alpha'), parseFloat(style.opacity))
         gl.uniform1f(image.u('shade'), shade && item.img.dataset.moshShade === 'top' ? 1 : 0)
-        const bg = style.getPropertyValue('--background').trim().match(/\w\w/g)!.map((c) => parseInt(c, 16) / 255)
+        const bg = rgb(style.getPropertyValue('--background'))
         gl.uniform3f(image.u('bg'), bg[0], bg[1], bg[2])
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }
@@ -234,8 +241,6 @@
       gl.bindTexture(gl.TEXTURE_2D, shaded.tex)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-      // release it before the next frame draws into it: Chrome's Metal backend reads garbage (all red) otherwise
-      gl.bindTexture(gl.TEXTURE_2D, null)
       flip ^= 1
       fresh = false
     }
