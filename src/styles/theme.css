@@ -172,6 +172,10 @@
     --reveal-y: 0;
   }
 
+  [data-reveal-from="none"] {
+    --reveal-y: 0;
+  }
+
   .js [data-reveal="slow"] {
     transition-duration: var(--duration-slow);
   }
