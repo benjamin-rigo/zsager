@@ -12,6 +12,11 @@ export interface DiscographyRow {
 
 const FORMAT_LABEL: Record<PhysicalFormat, string> = { vinyl: 'Vinyl', cassette: 'Cassette', cd: 'CD', other: 'Other' }
 
+// the label's feed also carries other artists; Zságer's own releases name him in the artist field
+export const OWN_ARTIST = /Zs[aá]ger/i
+
+export const ownReleases = (releases: Release[]) => releases.filter((r) => OWN_ARTIST.test(r.artist))
+
 export const releaseFormats = (r: Release) => [...r.physical.map((p) => FORMAT_LABEL[p.format]), 'Digital'].join(', ')
 
 const stripArtist = (title: string, artist: string) =>

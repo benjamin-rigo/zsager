@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import releases from '../content/releases.json'
-import { buildDiscography, type DiscographyRow } from './discography'
+import { buildDiscography, ownReleases, type DiscographyRow } from './discography'
 import type { Release } from './types'
 
 const extra: DiscographyRow[] = [
@@ -36,4 +36,14 @@ test('newest year first, undated last', () => {
   expect(years.at(-1)).toBeNull()
   const dated = years.filter((y): y is number => y !== null)
   expect(dated).toEqual([...dated].sort((a, b) => b - a))
+})
+
+test('own releases are the ones credited to Zságer, newest first as in the feed', () => {
+  const own = ownReleases(releases as Release[])
+  expect(own.map((r) => r.slug)).toEqual([
+    'zs-ger-bal-zs-eternal-beta-mode',
+    'transcendent-waves-at-inota',
+    'zs-ger-bal-zs-sacral-design',
+    'zs-ger-bal-zs-aqua-obscura',
+  ])
 })

@@ -1,12 +1,12 @@
 ---
 import { linkAttrs } from '../lib/link'
-import { buildDiscography, type DiscographyRow } from '../lib/discography'
+import { buildDiscography, OWN_ARTIST, type DiscographyRow } from '../lib/discography'
 import { tableRow } from '../lib/table'
 import releases from '../content/releases.json'
 import extra from '../content/discography-extra.json'
 import type { Release } from '../lib/types'
 
-const rows = buildDiscography(releases as Release[], extra as DiscographyRow[], /Zs[aá]ger/i)
+const rows = buildDiscography(releases as Release[], extra as DiscographyRow[], OWN_ARTIST)
 ---
 <ul data-reveal class="flex flex-col">
   {rows.map((r) => (

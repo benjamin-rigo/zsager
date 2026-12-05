@@ -11,6 +11,7 @@ import site from '../content/site.json'
 import releases from '../content/releases.json'
 import videos from '../content/videos.json'
 import type { Release } from '../lib/types'
+import { ownReleases } from '../lib/discography'
 
 const link = (label: string) => site.links.find((l) => l.label === label)!.href
 ---
@@ -20,7 +21,7 @@ const link = (label: string) => site.links.find((l) => l.label === label)!.href
     <Hero />
     <Section title={site.copy.latestReleases} action={{ href: link('Bandcamp'), label: site.copy.seeAll }}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-4">
-        {(releases as Release[]).slice(0, 8).map((r) => <ReleaseCard release={r} />)}
+        {ownReleases(releases as Release[]).slice(0, 8).map((r) => <ReleaseCard release={r} />)}
       </div>
     </Section>
     <Section id="events" title={site.copy.events} noise>
