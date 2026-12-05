@@ -7,10 +7,17 @@
   --background: #000000;
   --noise-dark: #000000;
   --noise-light: #161616;
-  --foreground: #d4d4d4;
+  --foreground: var(--dark-foreground);
   --muted-foreground: #afafaf;
   --border: #646464;
-  --ring: #fafafa;
+  --ring: var(--dark-ring);
+}
+
+@media (width >= 48rem) {
+  [data-on-image] {
+    --foreground: var(--dark-foreground);
+    --ring: var(--dark-ring);
+  }
 }
 
 [data-surface="light"] {
@@ -61,6 +68,9 @@
 }
 
 :root {
+  --dark-foreground: #d4d4d4;
+  --dark-ring: #fafafa;
+
   --duration-reveal: 1400ms;
   --duration-slow: 2400ms;
   --duration-hover: 700ms;
@@ -74,6 +84,7 @@
   --grain-amount: 0.015;
 
   --header-height: calc(2 * var(--gutter) + 1.5rem);
+  --header-offset: calc(var(--header-height) + var(--group));
   --hero-image-max: max(2 * var(--section), 100svh - var(--header-height) - 2 * var(--group) - var(--section) - 2rem - var(--gutter));
 
   --body-size: 0.75rem;
