@@ -1,10 +1,23 @@
 <script>
-  const VERT = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }'
-  // mosh pass: each block either refreshes from the image or drags the previous frame along a motion vector
+  // One viewport-sized canvas: every frame draws the visible images at their place, then blends in the
+  // previous frame shifted along the scroll, so the smear trails out of the image frames.
+  const QUAD = `
+    attribute vec2 p;
+    uniform vec4 rect;
+    varying vec2 v;
+    void main() { v = p; gl_Position = vec4((rect.xy + p * rect.zw) * 2.0 - 1.0, 0.0, 1.0); }`
+  const IMAGE = `
+    precision highp float;
+    uniform sampler2D img;
+    uniform vec2 fit, shift;
+    uniform float alpha;
+    varying vec2 v;
+    void main() { gl_FragColor = vec4(texture2D(img, v * fit + shift).rgb, 1.0) * alpha; }`
+  const FULL = 'attribute vec2 p; void main() { gl_Position = vec4(p * 4.0 - 1.0, 0.0, 1.0); }'
   const MOSH = `
     precision highp float;
-    uniform sampler2D img, prev;
-    uniform vec2 res, fit, shift;
+    uniform sampler2D cur, prev;
+    uniform vec2 res;
     uniform float vel, amt, seed, block;
     float hash(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -13,17 +26,15 @@
     }
     void main() {
       vec2 uv = gl_FragCoord.xy / res;
-      vec2 b = floor(gl_FragCoord.xy / block);
-      float h = hash(b + seed);
-      // vertical only: pixels trail in the scroll direction, each block at a slightly different speed
-      vec2 mv = vec2(0.0, vel * (0.6 + 0.8 * h)) * amt;
-      vec3 src = texture2D(img, uv * fit + shift).rgb;
-      vec3 old = vec3(
+      float h = hash(floor(gl_FragCoord.xy / block) + seed);
+      vec2 mv = vec2(0.0, vel * (0.6 + 0.8 * h));
+      vec4 now = texture2D(cur, uv);
+      vec4 old = vec4(
         texture2D(prev, uv + mv * 1.15).r,
         texture2D(prev, uv + mv).g,
-        texture2D(prev, uv + mv * 0.85).b);
-      float hold = (0.85 + 0.15 * h) * amt;
-      gl_FragColor = vec4(mix(src, old, hold * 0.98), 1.0);
+        texture2D(prev, uv + mv * 0.85).b,
+        texture2D(prev, uv + mv).a);
+      gl_FragColor = mix(now, old, (0.85 + 0.15 * h) * amt * 0.92);
     }`
   const SHOW = `
     precision highp float;
@@ -31,144 +42,149 @@
     uniform vec2 res;
     void main() { gl_FragColor = texture2D(prev, gl_FragCoord.xy / res); }`
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const canvas = document.createElement('canvas')
+  const gl = !matchMedia('(prefers-reduced-motion: reduce)').matches && canvas.getContext('webgl')
+
+  if (gl) {
     const root = getComputedStyle(document.documentElement)
     const BLOCK = parseFloat(root.getPropertyValue('--mosh-block'))
     const RANGE = parseFloat(root.getPropertyValue('--mosh-range'))
     const DECAY = parseFloat(root.getPropertyValue('--mosh-decay'))
+    const FLOOR = parseFloat(root.getPropertyValue('--mosh-floor'))
+    const SHIFT = parseFloat(root.getPropertyValue('--mosh-shift'))
 
-    type Mosh = { draw: (vel: number, amt: number) => void; hide: () => void; visible: boolean }
-    const items: Mosh[] = []
+    canvas.setAttribute('aria-hidden', 'true')
+    canvas.className = 'pointer-events-none invisible fixed inset-0 z-50 size-full'
+    document.body.append(canvas)
 
-    const setup = (img: HTMLImageElement) => {
-      const wrap = document.createElement('span')
-      wrap.className = `${img.className} grid grid-cols-1 grid-rows-1 overflow-hidden`
-      img.className = 'col-start-1 row-start-1 size-full object-cover'
-      // the reveal script keeps animating the img itself; the canvas copies its opacity while drawing
-      img.replaceWith(wrap)
-      const canvas = document.createElement('canvas')
-      canvas.setAttribute('aria-hidden', 'true')
-      canvas.className = 'pointer-events-none invisible col-start-1 row-start-1 size-full'
-      wrap.append(img, canvas)
-
-      const gl = canvas.getContext('webgl', { premultipliedAlpha: false })
-      if (!gl) return
-      const program = (frag: string) => {
-        const p = gl.createProgram()!
-        for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]] as const) {
-          const s = gl.createShader(type)!
-          gl.shaderSource(s, src)
-          gl.compileShader(s)
-          gl.attachShader(p, s)
-        }
-        gl.bindAttribLocation(p, 0, 'p')
-        gl.linkProgram(p)
-        return p
+    const program = (vert: string, frag: string) => {
+      const p = gl.createProgram()!
+      for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]] as const) {
+        const s = gl.createShader(type)!
+        gl.shaderSource(s, src)
+        gl.compileShader(s)
+        gl.attachShader(p, s)
       }
-      const mosh = program(MOSH)
-      const show = program(SHOW)
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-      gl.enableVertexAttribArray(0)
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+      gl.bindAttribLocation(p, 0, 'p')
+      gl.linkProgram(p)
+      const u = (n: string) => gl.getUniformLocation(p, n)
+      return { p, u }
+    }
+    const image = program(QUAD, IMAGE)
+    const mosh = program(FULL, MOSH)
+    const show = program(FULL, SHOW)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
+    gl.enableVertexAttribArray(0)
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
 
-      const texture = () => {
-        const t = gl.createTexture()!
-        gl.bindTexture(gl.TEXTURE_2D, t)
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-        return t
+    const texture = () => {
+      const t = gl.createTexture()!
+      gl.bindTexture(gl.TEXTURE_2D, t)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      return t
+    }
+    const target = () => ({ tex: texture(), fb: gl.createFramebuffer()! })
+    const cur = target()
+    const buffers = [target(), target()]
+    let w = 0
+    let h = 0
+    let fresh = true
+    const resize = () => {
+      w = canvas.width = innerWidth
+      h = canvas.height = innerHeight
+      for (const t of [cur, ...buffers]) {
+        gl.bindTexture(gl.TEXTURE_2D, t.tex)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+        gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb)
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t.tex, 0)
       }
-      const image = texture()
-      const buffers = [0, 1].map(() => ({ tex: texture(), fb: gl.createFramebuffer()! }))
-      let ready = false
-      let w = 0
-      let h = 0
-
-      // a separate CORS request: a cached non-CORS copy of the same URL would taint the canvas
-      const source = new Image()
-      source.crossOrigin = 'anonymous'
-      source.decoding = 'async'
-      const upload = () => {
-        gl.bindTexture(gl.TEXTURE_2D, image)
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source)
-        ready = true
-        resize()
-      }
-      const resize = () => {
-        w = canvas.width = Math.max(1, Math.round(canvas.clientWidth))
-        h = canvas.height = Math.max(1, Math.round(canvas.clientHeight))
-        for (const b of buffers) {
-          gl.bindTexture(gl.TEXTURE_2D, b.tex)
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, w, h, 0, gl.RGB, gl.UNSIGNED_BYTE, null)
-          gl.bindFramebuffer(gl.FRAMEBUFFER, b.fb)
-          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, b.tex, 0)
-        }
-        gl.viewport(0, 0, w, h)
-        // object-fit: cover, centered
-        const box = w / h
-        const pic = source.naturalWidth / source.naturalHeight || box
-        const fit = box > pic ? [1, pic / box] : [box / pic, 1]
-        gl.useProgram(mosh)
-        gl.uniform2f(gl.getUniformLocation(mosh, 'fit'), fit[0], fit[1])
-        gl.uniform2f(gl.getUniformLocation(mosh, 'shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
-        gl.uniform2f(gl.getUniformLocation(mosh, 'res'), w, h)
-        gl.uniform1f(gl.getUniformLocation(mosh, 'block'), BLOCK)
-        gl.uniform1i(gl.getUniformLocation(mosh, 'img'), 0)
-        gl.uniform1i(gl.getUniformLocation(mosh, 'prev'), 1)
-        gl.useProgram(show)
-        gl.uniform2f(gl.getUniformLocation(show, 'res'), w, h)
-        gl.uniform1i(gl.getUniformLocation(show, 'prev'), 1)
-        fresh = true
-      }
-      const loc = (n: string) => gl.getUniformLocation(mosh, n)
-      const uVel = loc('vel')
-      const uAmt = loc('amt')
-      const uSeed = loc('seed')
-      let flip = 0
-      let fresh = true
-      let frame = 0
-
-      const item: Mosh = {
-        visible: false,
-        hide: () => {
-          canvas.classList.add('invisible')
-          fresh = true
-        },
-        draw: (vel, amt) => {
-          if (!ready || !w) return
-          const [read, write] = flip ? [buffers[1], buffers[0]] : [buffers[0], buffers[1]]
-          gl.useProgram(mosh)
-          gl.activeTexture(gl.TEXTURE0)
-          gl.bindTexture(gl.TEXTURE_2D, image)
-          gl.activeTexture(gl.TEXTURE1)
-          gl.bindTexture(gl.TEXTURE_2D, read.tex)
-          gl.uniform1f(uVel, vel / h)
-          gl.uniform1f(uAmt, fresh ? 0 : amt)
-          gl.uniform1f(uSeed, Math.floor(frame++ / 8) % 97)
-          gl.bindFramebuffer(gl.FRAMEBUFFER, write.fb)
-          gl.drawArrays(gl.TRIANGLES, 0, 3)
-          gl.useProgram(show)
-          gl.bindTexture(gl.TEXTURE_2D, write.tex)
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-          gl.drawArrays(gl.TRIANGLES, 0, 3)
-          flip ^= 1
-          fresh = false
-          canvas.style.opacity = getComputedStyle(img).opacity
-          canvas.classList.remove('invisible')
-        },
-      }
-      source.addEventListener('load', upload, { once: true })
-      const src = img.currentSrc || img.src
-      source.src = new URL(src, location.href).origin === location.origin ? src : `${src}?cors`
-      new ResizeObserver(resize).observe(canvas)
-      new IntersectionObserver(([e]) => (item.visible = e.isIntersecting)).observe(wrap)
-      items.push(item)
+      gl.viewport(0, 0, w, h)
+      fresh = true
     }
 
-    document.querySelectorAll<HTMLImageElement>('img[data-mosh]').forEach(setup)
+    type Item = { img: HTMLImageElement; tex?: WebGLTexture; ratio: number; near: boolean }
+    const items: Item[] = []
+    const load = (item: Item) => {
+      const { img } = item
+      const src = img.dataset.moshSrc || img.currentSrc || img.src
+      const source = new Image()
+      source.crossOrigin = 'anonymous'
+      // a cached non-CORS copy of a cross-origin URL would taint the canvas, so ask for a distinct one
+      source.src = new URL(src, location.href).origin === location.origin ? src : `${src}?cors`
+      source.addEventListener('load', () => {
+        item.tex = texture()
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source)
+        item.ratio = source.naturalWidth / source.naturalHeight
+      })
+    }
+    const near = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const item = items.find((i) => i.img === e.target)!
+          item.near = e.isIntersecting
+          if (item.near && !item.tex) load(item)
+        }),
+      { rootMargin: '50% 0px' },
+    )
+    document.querySelectorAll<HTMLImageElement>('img[data-mosh]').forEach((img) => {
+      items.push({ img, ratio: 1, near: false })
+      near.observe(img)
+    })
+
+    let flip = 0
+    let frame = 0
+    const draw = (vel: number, amt: number) => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, cur.fb)
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.useProgram(image.p)
+      gl.activeTexture(gl.TEXTURE0)
+      for (const item of items) {
+        if (!item.near || !item.tex) continue
+        const r = item.img.getBoundingClientRect()
+        if (r.bottom < 0 || r.top > h || !r.width) continue
+        const box = r.width / r.height
+        const fit = box > item.ratio ? [1, item.ratio / box] : [box / item.ratio, 1]
+        gl.bindTexture(gl.TEXTURE_2D, item.tex)
+        gl.uniform4f(image.u('rect'), r.left / w, 1 - r.bottom / h, r.width / w, r.height / h)
+        gl.uniform2f(image.u('fit'), fit[0], fit[1])
+        gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
+        gl.uniform1f(image.u('alpha'), parseFloat(getComputedStyle(item.img).opacity))
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      }
+
+      const [read, write] = flip ? [buffers[1], buffers[0]] : [buffers[0], buffers[1]]
+      gl.useProgram(mosh.p)
+      gl.uniform1i(mosh.u('cur'), 0)
+      gl.uniform1i(mosh.u('prev'), 1)
+      gl.uniform2f(mosh.u('res'), w, h)
+      gl.uniform1f(mosh.u('block'), BLOCK)
+      gl.uniform1f(mosh.u('vel'), (vel * SHIFT) / h)
+      gl.uniform1f(mosh.u('amt'), fresh ? 0 : amt)
+      gl.uniform1f(mosh.u('seed'), Math.floor(frame++ / 8) % 97)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, cur.tex)
+      gl.activeTexture(gl.TEXTURE1)
+      gl.bindTexture(gl.TEXTURE_2D, read.tex)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, write.fb)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+
+      gl.useProgram(show.p)
+      gl.uniform1i(show.u('prev'), 1)
+      gl.uniform2f(show.u('res'), w, h)
+      gl.bindTexture(gl.TEXTURE_2D, write.tex)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      flip ^= 1
+      fresh = false
+    }
+
+    resize()
+    addEventListener('resize', resize)
 
     let lastY = scrollY
     let vel = 0
@@ -177,13 +193,17 @@
       const dy = scrollY - lastY
       lastY = scrollY
       vel = vel * DECAY + dy * (1 - DECAY)
-      const amt = Math.min(1, Math.abs(vel) / RANGE)
-      if (amt < 0.02) {
-        items.forEach((m) => m.hide())
+      const speed = Math.abs(vel)
+      if (speed < 0.02) {
+        canvas.classList.add('invisible')
+        fresh = true
         running = false
         return
       }
-      items.forEach((m) => m.visible && m.draw(vel, amt))
+      // every movement gets at least FLOOR, faster scrolling adds up to full strength
+      const amt = Math.min(1, FLOOR * Math.min(1, speed / 0.5) + speed / RANGE)
+      draw(vel, amt)
+      canvas.classList.remove('invisible')
       requestAnimationFrame(tick)
     }
     addEventListener(

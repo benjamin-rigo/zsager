@@ -5,11 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "npm run covers",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sync": "tsx scripts/sync/run.ts"
+    "sync": "tsx scripts/sync/run.ts",
+    "covers": "tsx scripts/covers.ts"
   },
   "dependencies": {
     "@fontsource/raleway": "^5.3.0",
