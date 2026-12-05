@@ -89,11 +89,19 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 ## Kártya (videó)
 
-Kép 16:9, a cím (`body`) a képen bal felül (döntés 2026-12-05), `related` (md-től `gutter`) belső térrel, felülről sötétedő átmenet fölött (`background` 100% → 70% a kép negyedénél → átlátszó a 60%-nál), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Kép 16:9, a cím (`body`) a képen bal felül (döntés 2026-12-05), `related` (md-től `gutter`) belső térrel, felülről sötétedő átmenet fölött (`shade-top`, lásd Sötétítő átmenet), így a legvilágosabb háttéren is kb. 5,7:1 (döntés 2026-12-05). Lejátszáskor a cím csak képernyőolvasónak marad. Áttűnéssel jelenik meg, mozgás nélkül (`data-reveal-from="none"`). Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 6 videó (2 sor), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
 ## Free Sequence szakasz
 
-A főoldalon az Events után (döntés 2026-12-05). A nyitórész mintája: md-től 12 hasáb, bal oldalt a szöveg (`lead`, 6, lg-től 5 hasáb) a „Check releases” gombbal (a kiadó Bandcamp-oldala), jobbra a fekvő kép (5:4, 6 hasáb, a 7.-től), függőlegesen középre igazítva. Mobilon szöveg, gomb, alatta a kép. Sötét felület, zaj nélkül. A kép jobbról csúszik be, és része a görgetéses hatásnak. Tartalma: `site.json` → `label`.
+A főoldalon az Events után (döntés 2026-12-05). Teljes szélességű kép (mobilon 4:5, md-től 16:9, `object-cover`), rajta bal alul a cím, a szöveg (`lead`, legfeljebb `max-w-prose`) és a „Check releases” gomb (a kiadó Bandcamp-oldala), `page` oldalsó és `section` alsó-felső belső térrel. Alulról sötétedő átmenet (`shade-bottom`) a magas lépcsőkkel (`--shade-mid-tall`, `--shade-end-tall`), mert a szöveg mobilon a kép kétharmadáig ér. A kép része a görgetéses hatásnak, az átmenetet a hatás alatt a vászon rajzolja (`data-mosh-shade="bottom"`). Tartalma: `site.json` → `label`.
+
+### Sötétítő átmenet
+
+| Token | Érték | Mire |
+|---|---|---|
+| `shade-top`, `shade-bottom` | `background` 100% a szélen → 70% a `--shade-mid`-nél → átlátszó a `--shade-end`-nél | szöveg képen; a görgetéses hatás ugyanezeket a tokeneket olvassa |
+| `--shade-mid` / `--shade-end` | 25% / 60% | videókártya címe (egy-két sor) |
+| `--shade-mid-tall` / `--shade-end-tall` | 50% / 100% | Free Sequence szakasz (cím, két bekezdés, gomb) |
 
 ## Diszkográfia-táblázat és About
 

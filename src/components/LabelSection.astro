@@ -1,27 +1,29 @@
 ---
-import Section from './Section.astro'
 import Button from './Button.astro'
 import site from '../content/site.json'
 import { withBase } from '../lib/link'
 
 const { label } = site
 ---
-<Section title={label.title}>
-  <div class="grid items-center gap-x-gutter gap-y-group md:grid-cols-12">
-    <div data-reveal class="flex flex-col items-start gap-related md:col-span-6 lg:col-span-5">
-      {label.text.map((p) => <p class="max-w-prose text-lead">{p}</p>)}
+<section data-surface="dark" class="grid grid-cols-1 bg-background text-foreground [--shade-end:var(--shade-end-tall)] [--shade-mid:var(--shade-mid-tall)]">
+  <img
+    data-mosh
+    data-mosh-shade="bottom"
+    src={withBase(label.image.src)}
+    alt={label.image.alt}
+    width="1600"
+    height="900"
+    loading="lazy"
+    class="col-start-1 row-start-1 h-full w-full object-cover"
+  />
+  <div
+    data-mosh-overlay
+    class="z-20 col-start-1 row-start-1 flex aspect-portrait flex-col justify-end shade-bottom px-page pb-section pt-section md:aspect-video"
+  >
+    <div data-reveal class="flex max-w-prose flex-col items-start gap-related">
+      <h2 class="font-display text-title">{label.title}</h2>
+      {label.text.map((p) => <p class="text-lead">{p}</p>)}
       <Button href={label.href}>{site.copy.checkReleases}</Button>
     </div>
-    <img
-      data-mosh
-      data-reveal
-      data-reveal-from="right"
-      src={withBase(label.image.src)}
-      alt={label.image.alt}
-      width="1600"
-      height="900"
-      loading="lazy"
-      class="aspect-landscape w-full object-cover md:col-span-6 md:col-start-7 lg:col-span-6 lg:col-start-7"
-    />
   </div>
-</Section>
+</section>
