@@ -152,10 +152,6 @@
     animation: none;
   }
 
-  ::view-transition-group(header) {
-    animation: none;
-  }
-
   @keyframes page-out {
     to {
       opacity: 0;
@@ -182,7 +178,7 @@
 
   .intro-seen main > section:first-child [data-reveal] {
     transition-duration: var(--duration-reveal);
-    transition-delay: 0s;
+    transition-delay: var(--duration-page-out);
   }
 
   @supports (animation-timeline: view()) {
