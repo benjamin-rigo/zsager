@@ -6,6 +6,7 @@ export interface DiscographyRow {
   title: string
   label: string
   format: string
+  role: string
   url?: string
 }
 
@@ -25,6 +26,7 @@ export function buildDiscography(releases: Release[], extra: DiscographyRow[], a
       title: stripArtist(r.title, r.artist),
       label: 'Free Sequence',
       format: releaseFormats(r),
+      role: 'Composer, producer',
       url: r.url,
     }))
   return [...fromBandcamp, ...extra].sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))

@@ -4,8 +4,8 @@ import { buildDiscography, type DiscographyRow } from './discography'
 import type { Release } from './types'
 
 const extra: DiscographyRow[] = [
-  { year: 2019, artist: 'Žagar', title: 'Woods, Spirits & Sorcery', label: 'Zagarmusic', format: 'Album' },
-  { year: null, artist: 'Žagar', title: 'Undated', label: '', format: 'Album' },
+  { year: 2019, artist: 'Žagar', title: 'Woods, Spirits & Sorcery', label: 'Zagarmusic', format: 'Album', role: 'Composer, producer' },
+  { year: null, artist: 'Žagar', title: 'Undated', label: '', format: 'Album', role: '' },
 ]
 const rows = buildDiscography(releases as Release[], extra, /Zs[aá]ger/i)
 
@@ -21,6 +21,7 @@ test('bandcamp row has year, label, formats, link and title without artist prefi
     artist: 'Zságer Balázs',
     label: 'Free Sequence',
     format: 'Cassette, Vinyl, Digital',
+    role: 'Composer, producer',
     url: 'https://freesequence.bandcamp.com/album/zs-ger-bal-zs-aqua-obscura',
   })
 })

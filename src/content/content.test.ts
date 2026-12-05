@@ -26,7 +26,7 @@ describe('discography-extra.json', () => {
   it.each(discography.map((r, i) => [i, r] as const))('record %i is complete', (_, r) => {
     expect(year(r.year), 'year').toBe(true)
     expect(text(r.artist) && text(r.title), 'artist and title').toBe(true)
-    expect(typeof r.label === 'string' && typeof r.format === 'string').toBe(true)
+    expect(typeof r.label === 'string' && typeof r.format === 'string' && typeof r.role === 'string').toBe(true)
   })
 })
 

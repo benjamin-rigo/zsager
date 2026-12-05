@@ -36,7 +36,8 @@ Az oldal „Videos” része egy YouTube-lejátszási listából frissül magát
 - **Fotók:** a főoldali portré eredeti, nagy felbontású fájlja, és mindkét fotó (portré, About oldal képe) fotósának neve. Az About oldal képét a Bandcampről eredeti méretben megtaláltuk.
 - **Fellépésfotók (About oldal alja):** most a netről vannak: a Telekom Spots oldaláról (Infinite Resonance, 2026), a Várkert Bazár oldaláról (2023) és négy kocka a saját élő videóidból (Ozora, Trafó, Inota, Kráter Session). Ha vannak friss fellépésfotóid, küldd el őket a fotósok nevével, és lecseréljük; a netes képek fotósaitól engedélyt kérni is jó lenne.
 - **Események:** a „Transcendent Waves · ambisonic ambient night” (Turbina, 2026) dátuma hiányzik, ezért egyelőre kimaradt; két 2025-ös és egy 2024-es eseménynél a helyszín hiányzik.
-- **Diszkográfia:** az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a vázlatban még hiányzik (a Bandcampről ki tudjuk tölteni, ha jó onnan).
+- **Diszkográfia:** a lista a magyar Wikipédia-szócikkből bővült, új „Role” oszloppal. A saját és Žagar-lemezeknél „Composer, producer” áll; nézd át, hogy jó-e. Ezeknél nincs szerep, írd meg, mi volt: Sena – New Morning, Trevira Modern, Yonderboi – Pabadam, Future Sound of Budapest Vol. 2, Garderobe – Golden Age. Ahol a formátum hiányzik (pl. Early Works, Ghost Orchid), azt is pótold, ha tudod. Az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a Bandcampről jön.
+- **Bemutatkozás:** a Wikipédia-cikk állításai mellett „[forrás?]” áll; az oldalon ezekből a kiadók (2019), a Transcendent Waves (2022) és a fesztiválok (Róma, Krakkó, London, Berlin, Szöul, Peking) szerepelnek. Nézd át, hogy pontosak-e.
 
 ## 6. Frissítés ChatGPT-vel (Codex)
 

@@ -92,7 +92,7 @@ Kép 16:9, alatta a cím (`body`, `related` távolságra; döntés 2026-12-04: a
 
 ## Diszkográfia-táblázat és About
 
-Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 3, cím 4 (Bandcamp-link, ha van), kiadó 2, formátum 2. Mobilon három sor: év és előadó; cím; kiadó és formátum (üres kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
+Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: vonal, `row` tér). md-től 12 hasáb: év 1, előadó 2, cím 3 (Bandcamp-link, ha van), szerep 2, kiadó 2, formátum 2 (döntés 2026-12-05: a szerep mutatja, mit csinált Balázs a lemezen; saját és Žagar-lemezeknél „Composer, producer”). Mobilon négy sor: év és előadó; cím; szerep; kiadó és formátum (üres szerep vagy kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
 
 About oldal (döntés 2026-12-05): md-től két egyenlő fél. Balra fehér alapon a bio első mondata nagyban (`title`), alatta `group` távolságra a többi bekezdés (`body`, `row` köz); felül `header-offset` (fejléc + `group`), alul `section`. Jobbra a fotó kifut a kijelző jobb széléig, a lap tetejéig (a fejléc alá) és a szekció aljáig. A fejléc ezen az oldalon md-től átlátszó, a menü a képen ül, világos szöveggel (`dark-foreground`); alatta a kép teteje sötétítve (`background` 80% → átlátszó a kép 35%-áig), így a menü kontrasztja a legvilágosabb pixelen is 6,3:1. Mobilon egymás alatt: cím, bekezdések, fotó (`page` margóval). A kép a Bandcamp eredetijéből, 2000 px, `public/images/about.jpg`. Albumcím dőlt (`<em>`). Alatta a sötét „Discography”, majd a „Filmography” szakasz, legalul fellépésfotók rácsa: teljes szélesség, térköz nélkül, 1:1 fekete-fehér képek (CSS `grayscale`), md-től 3×2, mobilon 2×3 (döntés 2026-12-04).
 
