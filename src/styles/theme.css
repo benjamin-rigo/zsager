@@ -91,6 +91,7 @@
   --mosh-floor: 0.5;
   --mosh-shift: 1;
   --mosh-ease: 0.05;
+  --mosh-opacity: 0.7;
 
   --header-height: calc(2 * var(--gutter) + 1.5rem);
   --header-offset: calc(var(--header-height) + var(--group));

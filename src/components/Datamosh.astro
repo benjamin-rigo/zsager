@@ -39,9 +39,14 @@
     }`
   const SHOW = `
     precision highp float;
-    uniform sampler2D prev;
+    uniform sampler2D prev, cur;
     uniform vec2 res;
-    void main() { gl_FragColor = texture2D(prev, gl_FragCoord.xy / res); }`
+    uniform float opacity;
+    // only the displayed frame is faded; the feedback buffer keeps full strength, so the tail length stays
+    void main() {
+      vec2 uv = gl_FragCoord.xy / res;
+      gl_FragColor = mix(texture2D(cur, uv), texture2D(prev, uv), opacity);
+    }`
 
   const canvas = document.createElement('canvas')
   const gl = !matchMedia('(prefers-reduced-motion: reduce)').matches && canvas.getContext('webgl')
@@ -54,6 +59,7 @@
     const FLOOR = parseFloat(root.getPropertyValue('--mosh-floor'))
     const SHIFT = parseFloat(root.getPropertyValue('--mosh-shift'))
     const EASE = parseFloat(root.getPropertyValue('--mosh-ease'))
+    const OPACITY = parseFloat(root.getPropertyValue('--mosh-opacity'))
 
     canvas.setAttribute('aria-hidden', 'true')
     // z-0: above section backgrounds, below the z-20 section content, so text stays on top while the images
@@ -178,8 +184,10 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
 
       gl.useProgram(show.p)
+      gl.uniform1i(show.u('cur'), 0)
       gl.uniform1i(show.u('prev'), 1)
       gl.uniform2f(show.u('res'), w, h)
+      gl.uniform1f(show.u('opacity'), OPACITY)
       gl.bindTexture(gl.TEXTURE_2D, write.tex)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
