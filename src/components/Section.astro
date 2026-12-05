@@ -9,10 +9,8 @@ interface Props {
   id?: string
   noise?: boolean
   bleed?: boolean
-  // the title introduces one paragraph rather than a block of cards, so the content sits closer
-  close?: boolean
 }
-const { title, surface = 'dark', action, id, noise = false, bleed = false, close = false } = Astro.props
+const { title, surface = 'dark', action, id, noise = false, bleed = false } = Astro.props
 ---
 <section id={id} data-surface={surface} class="grid bg-background text-foreground">
   {noise && <NoiseBackground />}
@@ -21,7 +19,7 @@ const { title, surface = 'dark', action, id, noise = false, bleed = false, close
       <h2 class="font-display text-title">{title}</h2>
       {action && <Button href={action.href}>{action.label}</Button>}
     </div>
-    <div class:list={[close ? 'mt-related' : 'mt-group']}>
+    <div class="mt-group">
       <slot />
     </div>
   </div>

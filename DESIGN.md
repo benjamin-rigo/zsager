@@ -93,7 +93,7 @@ Felépítése a kiadványkártyáé: kép 16:9, alatta `related` távolságra a 
 
 ## Free Sequence szakasz
 
-A főoldalon az Events után (döntés 2026-12-05). Szakaszcím, jobbra a „Check releases” gomb (a kiadó Bandcamp-oldala), mint a többi szakasz „See all” gombja; a cím alatt `related` távolságra (`Section close`: egy bekezdést vezet be, nem kártyarácsot) a szöveg (`lead`, legfeljebb `max-w-prose`), utána `group` távolságra a teljes szélességű, fekete-fehér kép (16:9) szöveg és sötétítés nélkül, a kijelző széléig, mint a videóké. A kép egy Free Sequence label nightról készült (a YouTube-felvétel kockája, szürkeárnyalatosra alakítva), hogy a görgetéses hatást ne zavarja semmi. Tartalma: `site.json` → `label`.
+A főoldalon az Events után (döntés 2026-12-05). Teljes szélességű, fekete-fehér kép a kijelző széléig (mobilon 9:10 `portrait-short`, `md`-től 16:9), sötétítés nélkül. A kép aljára kerül a tartalom (`px-page`, alul `group`): balra a szakaszcím (`title`) és alatta `related` távolságra a szöveg (`lead`, legfeljebb `max-w-prose`), jobbra, az alsó vonalhoz igazítva a „Check releases” gomb (a kiadó Bandcamp-oldala). Mobilon a gomb a szöveg alá kerül, `group` távolságra. Kontraszt a kép aljának világos pontjain (95. percentilis) mérve: cím ≥ 3,5:1 (nagy szöveg, 3:1 kell), szöveg ≥ 4,5:1, mindegyik szélességen. A kép egy Free Sequence label nightról készült (a YouTube-felvétel kockája, szürkeárnyalatosra alakítva). Tartalma: `site.json` → `label`.
 
 ## Diszkográfia-táblázat és About
 

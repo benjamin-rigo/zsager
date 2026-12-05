@@ -24,7 +24,7 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 - **Görgetéses képhatás (datamosh):** görgetéskor a képek finoman, a görgetés irányába szétcsúsznak és kifolynak a keretből, megállva lassan kitisztulnak (2026-12-05). Kapcsoló: `site.json` → `datamosh`. Részletek: `DESIGN.md`.
 - **Videókártya:** olyan, mint a kiadványkártya: kép, alatta a cím `body` méretben; ugyanaz a rács és hézag. Képen nincs szöveg és sötétítés, mert zavarja a görgetéses hatást (2026-12-05).
 - **Latest Releases:** a főoldalon csak Zságer kiadványai (ahol az előadó mezőben szerepel a neve, a közös kiadványokkal együtt), ugyanazzal a szabállyal, mint a diszkográfia (`OWN_ARTIST`), a 4 legújabb 2×2-es rácsban (2026-12-05).
-- **Free Sequence szakasz:** a főoldalon az Events után: pár mondat a kiadóról, kép, „Check releases” gomb a kiadó Bandcamp-oldalára (2026-12-05). Szöveg a kép fölött, a kép teljes szélességű, fekete-fehér, szöveg és sötétítés nélkül (a sötétítés zavarta a görgetéses hatást). A szöveg a bio tényeiből készült; a kép a Free Sequence label night YouTube-felvételének kockája.
+- **Free Sequence szakasz:** a főoldalon az Events után: pár mondat a kiadóról, kép, „Check releases” gomb a kiadó Bandcamp-oldalára (2026-12-05). A kép teljes szélességű, fekete-fehér, sötétítés nélkül (a sötétítés zavarta a görgetéses hatást); a cím és a szöveg balra, a gomb jobbra a kép aljára kerül, a kép sötét alja adja a kontrasztot. A szöveg a bio tényeiből készült; a kép a Free Sequence label night YouTube-felvételének kockája.
 
 ## Nyitott
 

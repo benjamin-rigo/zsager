@@ -1,14 +1,11 @@
 ---
-import Section from './Section.astro'
+import Button from './Button.astro'
 import site from '../content/site.json'
 import { withBase } from '../lib/link'
 
 const { label } = site
 ---
-<Section title={label.title} action={{ href: label.href, label: site.copy.checkReleases }} bleed close>
-  <div data-reveal class="flex max-w-prose flex-col gap-related px-page">
-    {label.text.map((p) => <p class="text-lead">{p}</p>)}
-  </div>
+<section data-surface="dark" class="grid grid-cols-1 bg-background text-foreground">
   <img
     data-mosh
     data-reveal
@@ -18,6 +15,13 @@ const { label } = site
     width="1280"
     height="720"
     loading="lazy"
-    class="mt-group aspect-video w-full object-cover"
+    class="col-start-1 row-start-1 aspect-portrait-short w-full object-cover md:aspect-video"
   />
-</Section>
+  <div data-reveal class="z-20 col-start-1 row-start-1 flex flex-col items-start gap-group self-end px-page pb-group md:flex-row md:items-end md:justify-between">
+    <div class="flex max-w-prose flex-col gap-related">
+      <h2 class="font-display text-title">{label.title}</h2>
+      {label.text.map((p) => <p class="text-lead">{p}</p>)}
+    </div>
+    <Button href={label.href}>{site.copy.checkReleases}</Button>
+  </div>
+</section>
