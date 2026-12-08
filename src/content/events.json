@@ -1,15 +1,492 @@
 [
-  { "date": "2026-11-28", "city": "Budapest", "venue": "Atno", "title": "Free Sequence club night", "note": "special guest Adam Pits · live" },
-  { "date": "2026-11-14", "city": "Veszprém", "venue": "CODE Digital Experience Centre", "title": "Transcendent Waves (A/V), Infinite Resonance series", "note": "modular live set, visuals by Szanima and Réka Polena" },
-  { "date": "2026-07-18", "city": "Budapest", "venue": "Atno", "title": "Free Sequence Label Night #02", "note": "Zságer Balázs x Utero, live" },
-  { "date": "2026-06-26", "city": "Budapest", "venue": "yes! gallery", "title": "Fading Remanence closing ambient session", "note": "live" },
-  { "date": "2026-04-30", "city": "Budapest", "venue": "House of Music Hungary", "title": "Sound/man #6: Cosmic Corridors of Sound", "note": "talk and live" },
-  { "date": "2026-04-23", "city": "Budapest", "venue": "Permanens Palazzo", "title": "Free Sequence 5th anniversary label night", "note": "Zságer Balázs x Sabw x Kalumet x Disandat, live" },
-  { "date": "2025-12-21", "city": "Budapest", "venue": "", "title": "Transcendent Waves: Contemporary Ambient Ritual", "note": "live" },
-  { "date": "2025-11-06", "city": "Budapest", "venue": "House of Music Hungary, Sound Dome", "title": "Transcendent Waves AV Edition", "note": "with Sabw and Aiwa · live, visuals by Szanima" },
-  { "date": "2025-10-11", "city": "Budapest", "venue": "National Dance Theatre", "title": "Autumn Margó Literary Festival / Liszt Fest", "note": "with Дeva and Dom Beats · live" },
-  { "date": "2025-03-19", "city": "Budapest", "venue": "Turbina", "title": "Transcendent Waves 360°", "note": "live" },
-  { "date": "2024-12-22", "city": "Budapest", "venue": "Turbina", "title": "Transcendent Waves", "note": "with Rozi Mákó · live" },
-  { "date": "2024-04-18", "city": "Budapest", "venue": "Trafó", "title": "Transcendent Waves", "note": "Aqua Obscura album premiere, with Abul Mogard · live" },
-  { "date": "2024-02-07", "city": "Budapest", "venue": "", "title": "Transcendent Waves", "note": "with Garpo, Coloboma, Natalie Szende · live" }
+  {
+    "date": "2026-11-28",
+    "title": "Live w/ Coloboma",
+    "venue": "ATNO Budapest"
+  },
+  {
+    "date": "2026-11-21",
+    "title": "AV performance",
+    "venue": "NFG, Dunaszerdahely"
+  },
+  {
+    "date": "2026-11-14",
+    "title": "AV performance",
+    "venue": "CODE Veszprém"
+  },
+  {
+    "date": "2026-10-21",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2026-09-25",
+    "title": "Live soundtrack for Metropolis",
+    "venue": "Puskin Cinema, Budapest"
+  },
+  {
+    "date": "2026-07-29",
+    "title": "Live performance",
+    "venue": "Fekete Zaj"
+  },
+  {
+    "date": "2026-07-24",
+    "title": "Free Sequence Label Night",
+    "venue": "ATNO Budapest"
+  },
+  {
+    "date": "2026-07-08",
+    "title": "Live act",
+    "venue": "Manas Festival"
+  },
+  {
+    "date": "2026-06-10",
+    "title": "AV performance at Vasarely Foundation",
+    "venue": "Aix-en-Provence Biennale"
+  },
+  {
+    "date": "2026-06-05",
+    "title": "Free Sequence at Tilos Maraton",
+    "venue": "Tilos Maraton, Dürer Kert"
+  },
+  {
+    "date": "2026-04-30",
+    "title": "Live act and talk at Hangember MZH",
+    "venue": "Magyar Zene Háza Budapest"
+  },
+  {
+    "date": "2026-04-23",
+    "title": "Free Sequence Label Night",
+    "venue": "Permanens Palazzo Budapest"
+  },
+  {
+    "date": "2026-03-29",
+    "title": "Transcendent Waves",
+    "venue": "Turbina, Budapest"
+  },
+  {
+    "date": "2026-01-30",
+    "title": "Live act",
+    "venue": "Transition Festival, Dürer Kert"
+  },
+  {
+    "date": "2025-12-21",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2025-11-06",
+    "title": "TW AV Edition @ MZH",
+    "venue": "Magyar Zene Háza"
+  },
+  {
+    "date": "2025-10-11",
+    "title": "Live act w/ Deva and Dombeats",
+    "venue": "Millenáris Budapest"
+  },
+  {
+    "date": "2025-10-05",
+    "title": "AV performance at Binálé",
+    "venue": "Merlin Budapest"
+  },
+  {
+    "date": "2025-08-29",
+    "title": "Live act w/ Deva",
+    "venue": "INOTA Fesztivál"
+  },
+  {
+    "date": "2025-08-23",
+    "title": "Live act",
+    "venue": "Kráter Festival"
+  },
+  {
+    "date": "2025-08-22",
+    "title": "DJ set",
+    "venue": "Nomád Festival"
+  },
+  {
+    "date": "2025-07-31",
+    "title": "Live act",
+    "venue": "O.Z.O.R.A. Festival – Ambyss"
+  },
+  {
+    "date": "2025-07-05",
+    "title": "Live act",
+    "venue": "Zsolnay Fényfesztivál"
+  },
+  {
+    "date": "2025-06-28",
+    "title": "Live act",
+    "venue": "Everness Festival"
+  },
+  {
+    "date": "2025-06-26",
+    "title": "Live act",
+    "venue": "Alkotótábor"
+  },
+  {
+    "date": "2025-06-08",
+    "title": "Transcendent Waves",
+    "venue": "Tilos Maraton, Dürer Kert"
+  },
+  {
+    "date": "2025-03-19",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2025-03-08",
+    "title": "DJ set at Deep Currents",
+    "venue": "Tigullio, San Ġiljan, Malta"
+  },
+  {
+    "date": "2024-12-22",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2024-10-21",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2024-09-27",
+    "title": "AV performance",
+    "venue": "MODEM"
+  },
+  {
+    "date": "2024-08-31",
+    "title": "Transcendent Waves",
+    "venue": "INOTA Fesztivál"
+  },
+  {
+    "date": "2024-08-17",
+    "title": "Live act",
+    "venue": "ZAM, Zamárdi"
+  },
+  {
+    "date": "2024-07-29",
+    "title": "Live act",
+    "venue": "O.Z.O.R.A. Festival – The Dome"
+  },
+  {
+    "date": "2024-07-07",
+    "title": "AV performance",
+    "venue": "Cinema Mystica, Budapest"
+  },
+  {
+    "date": "2024-06-26",
+    "title": "Transcendent Waves",
+    "venue": "Alkotótábor"
+  },
+  {
+    "date": "2024-06-01",
+    "title": "AV performance",
+    "venue": "Hangszínhely Fesztivál, Miskolc"
+  },
+  {
+    "date": "2024-04-18",
+    "title": "Aqua Obscura release w/ Deva",
+    "venue": "Trafó Budapest"
+  },
+  {
+    "date": "2024-03-23",
+    "title": "AV performance – Mass Syndrome",
+    "venue": "Ludwig Museum"
+  },
+  {
+    "date": "2024-03-19",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2024-02-07",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2023-12-02",
+    "title": "Transcendent Waves",
+    "venue": "MOMkult"
+  },
+  {
+    "date": "2023-10-12",
+    "title": "Live act",
+    "venue": "Umbrella"
+  },
+  {
+    "date": "2023-09-23",
+    "title": "Live at Természetre hangolva",
+    "venue": "Zalahalápi kőkráter"
+  },
+  {
+    "date": "2023-09-01",
+    "title": "AV performance",
+    "venue": "INOTA Festival"
+  },
+  {
+    "date": "2023-08-25",
+    "title": "Live act at Electric Lounge",
+    "venue": "Várkert Bazár"
+  },
+  {
+    "date": "2023-08-03",
+    "title": "Live act",
+    "venue": "O.Z.O.R.A. Festival – Ambyss"
+  },
+  {
+    "date": "2023-07-15",
+    "title": "Live w/ Garpo",
+    "venue": "Gombaszögi Nyári Tábor"
+  },
+  {
+    "date": "2023-07-14",
+    "title": "Live w/ Garpo",
+    "venue": "Katlan"
+  },
+  {
+    "date": "2023-07-08",
+    "title": "AV performance",
+    "venue": "Fényfeszt Pécs"
+  },
+  {
+    "date": "2023-07-06",
+    "title": "Live act",
+    "venue": "Glasshouse"
+  },
+  {
+    "date": "2023-07-01",
+    "title": "Transcendent Waves",
+    "venue": "Kolorado Festival"
+  },
+  {
+    "date": "2023-06-24",
+    "title": "Live act at Tilos Radio Party",
+    "venue": "Balatonboglár"
+  },
+  {
+    "date": "2023-06-09",
+    "title": "DJ set",
+    "venue": "Moonee, Beijing"
+  },
+  {
+    "date": "2023-06-08",
+    "title": "AV performance",
+    "venue": "DeFacto, Beijing"
+  },
+  {
+    "date": "2023-06-05",
+    "title": "AV performance",
+    "venue": "Melt, Busan"
+  },
+  {
+    "date": "2023-06-03",
+    "title": "AV performance",
+    "venue": "S Factory, Seoul"
+  },
+  {
+    "date": "2023-05-19",
+    "title": "Transcendent Waves",
+    "venue": "MOMkult"
+  },
+  {
+    "date": "2023-04-05",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2023-01-27",
+    "title": "Transcendent Waves",
+    "venue": "Magyar Zene Háza"
+  },
+  {
+    "date": "2022-12-16",
+    "title": "Transcendent Waves",
+    "venue": "MOMkult"
+  },
+  {
+    "date": "2022-11-19",
+    "title": "Live act – James Holden support",
+    "venue": "A38 Boat"
+  },
+  {
+    "date": "2022-10-08",
+    "title": "Live act at Cruel",
+    "venue": "Flashback Studio, Budapest"
+  },
+  {
+    "date": "2022-10-07",
+    "title": "AV performance",
+    "venue": "Palác Akropolis, Prague"
+  },
+  {
+    "date": "2022-09-02",
+    "title": "Transcendent Waves",
+    "venue": "Nehru part, Budapest"
+  },
+  {
+    "date": "2022-08-20",
+    "title": "Live act",
+    "venue": "Bálna – Művészkert"
+  },
+  {
+    "date": "2022-08-19",
+    "title": "Live act",
+    "venue": "Zugoly"
+  },
+  {
+    "date": "2022-08-11",
+    "title": "Live at Electric Lounge",
+    "venue": "Várkert Bazár, Budapest"
+  },
+  {
+    "date": "2022-07-23",
+    "title": "Transcendent Waves",
+    "venue": "MOMkult"
+  },
+  {
+    "date": "2022-07-16",
+    "title": "AV performance – INOTA [re]opening",
+    "venue": "INOTA Festival"
+  },
+  {
+    "date": "2022-07-09",
+    "title": "AV performance – Zsolnay Fényfesztivál",
+    "venue": "Szabadkikötő, Pécs"
+  },
+  {
+    "date": "2022-05-28",
+    "title": "Free Sequence",
+    "venue": "Toldi Club"
+  },
+  {
+    "date": "2022-05-13",
+    "title": "AV performance – Cinema Mystica",
+    "venue": "Kristály, Budapest"
+  },
+  {
+    "date": "2022-05-11",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2022-05-05",
+    "title": "AV performance",
+    "venue": "Kernen, Stuttgart"
+  },
+  {
+    "date": "2022-03-18",
+    "title": "Free Sequence Night",
+    "venue": "Szabadkikötő, Pécs"
+  },
+  {
+    "date": "2022-03-09",
+    "title": "Transcendent Waves",
+    "venue": "Turbina"
+  },
+  {
+    "date": "2021-12-30",
+    "title": "Live act",
+    "venue": "Kassa"
+  },
+  {
+    "date": "2021-12-11",
+    "title": "Free Sequence Night",
+    "venue": "Szabadkikötő, Pécs"
+  },
+  {
+    "date": "2021-11-26",
+    "title": "AV performance – Electronica: Vision of Sound III",
+    "venue": "Rich Mix, London"
+  },
+  {
+    "date": "2021-11-05",
+    "title": "AV performance – Synästhesie",
+    "venue": "Collegium Hungaricum Berlin"
+  },
+  {
+    "date": "2021-10-29",
+    "title": "Free Sequence Night",
+    "venue": "Toldi Club"
+  },
+  {
+    "date": "2021-10-08",
+    "title": "AV performance",
+    "venue": "Patchlab Digital Art Festival, Kraków"
+  },
+  {
+    "date": "2021-10-02",
+    "title": "AV performance",
+    "venue": "Zsolnay Fényfeszt / Apolló Cinema Pécs"
+  },
+  {
+    "date": "2021-08-28",
+    "title": "Live act",
+    "venue": "Ubikelektik Festival"
+  },
+  {
+    "date": "2021-07-30",
+    "title": "Free Sequence",
+    "venue": "Művészetek Völgye"
+  },
+  {
+    "date": "2021-07-17",
+    "title": "Totim Origins + Free Sequence",
+    "venue": "Art Quarter Budapest"
+  },
+  {
+    "date": "2021-07-03",
+    "title": "Live w/ Siblicity",
+    "venue": "WaldorfFestival"
+  },
+  {
+    "date": "2021-06-26",
+    "title": "AV set w/ Gábor Szűcs",
+    "venue": "Somorja"
+  },
+  {
+    "date": "2021-06-18",
+    "title": "Free Sequence Night",
+    "venue": "Toldi Club"
+  },
+  {
+    "date": "2021-03-06",
+    "title": "Free Sequence Night",
+    "venue": "A38 Hajó"
+  },
+  {
+    "date": "2020-12-19",
+    "title": "Bernathy & Zsager",
+    "venue": "Ambient Budapest"
+  },
+  {
+    "date": "2020-10-15",
+    "title": "AV performance – Live Cinema Festival",
+    "venue": "Casa dell'Architettura Roma"
+  },
+  {
+    "date": "2020-10-03",
+    "title": "Free Sequence Night",
+    "venue": "Toldi Club"
+  },
+  {
+    "date": "2020-09-19",
+    "title": "Bernathy & Zsager",
+    "venue": "Banzai, Arzenal"
+  },
+  {
+    "date": "2020-08-19",
+    "title": "Live act at Potent",
+    "venue": "Flashback Photo Studio, Budapest"
+  },
+  {
+    "date": "2020-07-25",
+    "title": "Totim Origins + Free Sequence",
+    "venue": "Art Quarter Budapest"
+  },
+  {
+    "date": "2020-02-15",
+    "title": "Free Sequence Night",
+    "venue": "Toldi Club"
+  }
 ]

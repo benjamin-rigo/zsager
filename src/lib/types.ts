@@ -27,3 +27,45 @@ export interface Video {
   published: string
   thumb: string
 }
+
+export type ReleaseType = 'LP' | 'EP' | 'Single' | 'Live'
+
+export interface Credit {
+  role: string
+  name: string
+}
+
+export interface Press {
+  quote: string
+  source: string
+  url?: string
+}
+
+export interface ReleaseExtra {
+  type: ReleaseType
+  description?: string[]
+  credits: Credit[]
+  press: Press[]
+  mockups: { physical: string; image: string; alt: string }[]
+  copies?: Record<string, number>
+}
+
+export type ReleaseView = Omit<Release, 'description'> & ReleaseExtra & { description: string[] }
+
+export interface VideoGroups {
+  live: string[]
+  audiovisual: string[]
+  hidden: string[]
+  lowres: string[]
+}
+
+export interface AvWork {
+  title: string
+  year: number
+  venue: string
+  with?: string
+  image?: string
+  video?: string
+}
+
+export type ReleaseExtras = Record<string, ReleaseExtra>

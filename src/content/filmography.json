@@ -1,11 +1,137 @@
 [
-  { "title": "Sötét Víz", "years": [2024], "type": "Music video", "role": "Director" },
-  { "title": "Az éjszakám a nappalod / My Night Is Your Day", "years": [2015], "type": "Feature film", "role": "Original score" },
-  { "title": "Mission London", "years": [2010], "type": "Feature film", "role": "Music", "by": "dir. Dimitar Mitovski" },
-  { "title": "They Came From…", "years": [2010], "type": "Documentary", "role": "Music", "by": "Factor Films" },
-  { "title": "Adrenaline and Turbulence", "years": [2009], "type": "Documentary", "role": "Music" },
-  { "title": "CSI: NY", "years": [2007], "type": "TV series", "role": "Featured music" },
-  { "title": "CSI: Crime Scene Investigation", "years": [2004, 2007], "type": "TV series", "role": "Featured music" },
-  { "title": "Szezon / Eastern Sugar", "years": [2004], "type": "Feature film", "role": "Original score", "by": "dir. Ferenc Török" },
-  { "title": "Tower", "years": [2004], "type": "Short film", "role": "Music", "by": "dir. Fabricius" }
+  {
+    "title": "In Lumine",
+    "years": [
+      2022
+    ],
+    "type": "Short film",
+    "role": "Sound design",
+    "by": "dir. Marcell Bajor"
+  },
+  {
+    "title": "Erasing Frank",
+    "years": [
+      2021
+    ],
+    "type": "Feature film",
+    "role": "Score",
+    "by": "dir. Gábor Fabricius"
+  },
+  {
+    "title": "Wow Hungary: Wellspring of Wonders",
+    "years": [
+      2018
+    ],
+    "type": "Image film",
+    "role": "Score",
+    "by": "dir. Andrea Horváth"
+  },
+  {
+    "title": "Kádár",
+    "years": [
+      2017
+    ],
+    "type": "Documentary series",
+    "role": "Score",
+    "by": "dir. Ferenc Török"
+  },
+  {
+    "title": "My Night Your Day",
+    "years": [
+      2016
+    ],
+    "type": "Feature film",
+    "role": "Score",
+    "by": "dir. András György Dési, Gábor Móray"
+  },
+  {
+    "title": "Mission London",
+    "years": [
+      2010
+    ],
+    "type": "Feature film",
+    "role": "Score",
+    "by": "dir. Dimitar Mitovski"
+  },
+  {
+    "title": "Apaches",
+    "years": [
+      2010
+    ],
+    "type": "TV film",
+    "role": "Score",
+    "by": "dir. Ferenc Török"
+  },
+  {
+    "title": "Adrenaline & Turbulence",
+    "years": [
+      2009
+    ],
+    "type": "Documentary",
+    "role": "Score",
+    "by": "dir. András Kollmann"
+  },
+  {
+    "title": "CSI: NY – Commuted Sentences",
+    "years": [
+      2008
+    ],
+    "type": "TV series",
+    "role": "Soundtrack licence",
+    "by": "dir. Oz Scott"
+  },
+  {
+    "title": "Off Hollywood",
+    "years": [
+      2007
+    ],
+    "type": "Feature film",
+    "role": "Score",
+    "by": "dir. Szabolcs Hajdu"
+  },
+  {
+    "title": "CSI – Go to Hell",
+    "years": [
+      2006
+    ],
+    "type": "TV series",
+    "role": "Soundtrack licence",
+    "by": "dir. Jeffrey Hunt"
+  },
+  {
+    "title": "Live Sziget Festival",
+    "years": [
+      2006
+    ],
+    "type": "Image film",
+    "role": "Score",
+    "by": "dir. Gábor Fabricius"
+  },
+  {
+    "title": "Wonderful Beasts",
+    "years": [
+      2005
+    ],
+    "type": "TV film",
+    "role": "Score",
+    "by": "dir. Ferenc Török"
+  },
+  {
+    "title": "Eastern Sugar",
+    "years": [
+      2005
+    ],
+    "type": "Feature film",
+    "role": "Score",
+    "by": "dir. Ferenc Török"
+  },
+  {
+    "title": "I Love Budapest",
+    "years": [
+      2001
+    ],
+    "type": "Feature film",
+    "role": "Score",
+    "by": "dir. Ágnes Incze"
+  }
 ]

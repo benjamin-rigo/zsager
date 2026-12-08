@@ -1,6 +1,6 @@
 export interface Event {
   date: string
-  city: string
+  city?: string
   venue: string
   title: string
   note?: string

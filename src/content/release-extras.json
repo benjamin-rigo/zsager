@@ -1,0 +1,224 @@
+{
+  "aqua-obscura": {
+    "type": "LP",
+    "description": [
+      "The concept of Zságer's debut album is based on the mystical fables and rituals about water. Water plays a central role in many folk legends and myths. The songs of Aqua Obscura are inspired by ancient Hungarian folklore and by Nordic and Pagan mythology.",
+      "Zságer leads his listeners through the seven seas and hazy forest lakes with the help of mythical creatures, occult rituals and otherworldly phenomena. Dorina Takács (Дeva) also contributes to one of the album's tracks."
+    ],
+    "credits": [
+      {
+        "role": "Written and produced by",
+        "name": "Zságer Balázs"
+      },
+      {
+        "role": "Co-writing and vocals (05)",
+        "name": "Dorina Takács / Дeva"
+      },
+      {
+        "role": "Mixed by",
+        "name": "Gábor Halász & Zságer Balázs"
+      },
+      {
+        "role": "Mastered by",
+        "name": "Isabel Schröer, Scape Mastering Berlin"
+      },
+      {
+        "role": "Artwork",
+        "name": "Szandra Zságer-Mészáros"
+      }
+    ],
+    "press": [
+      {
+        "quote": "Each track serves as a vessel, guiding listeners through the seven seas and hazy forest lakes, where the boundaries between reality and imagination blur. […] rich tapestry of classic analogue synthesizers, painting a modern cinematic journey of occult ceremonies and otherworldly myths.",
+        "source": "Headphone Commute"
+      },
+      {
+        "quote": "It is a masterpiece of electronic music … each of the 8 tracks stands out with its own individual musical character.",
+        "source": "Berlin on Air"
+      },
+      {
+        "quote": "Aqua Obscura impresses with its consistently engaging soundscapes. The dynamic tonal presentation is befitting of an album inspired by water …",
+        "source": "Obscure Sound"
+      },
+      {
+        "quote": "Incredibly hazy, textural and dark, the album guides the listeners on a complex and poignant metaphorical journey evoking self-reflection and artistic catharsis.",
+        "source": "Mesmerised"
+      },
+      {
+        "quote": "… a profound debut solo album that stands out in the electronic music genre for its ambitious thematic exploration and sonic depth.",
+        "source": "TJPL News"
+      },
+      {
+        "quote": "… mysterious and unexplored abysses, using layers of synth and deep bass to evoke the feeling of submersion in the ocean depths.",
+        "source": "Extrava"
+      },
+      {
+        "quote": "… each track on the album transports the listener across mythical seas and enchanted lakes, blurring the lines between the real and the imagined.",
+        "source": "Broken8 Records"
+      }
+    ],
+    "mockups": [],
+    "copies": {
+      "Limited edition 12\" vinyl (transparent marble)": 100,
+      "Limited edition compact cassette": 50
+    }
+  },
+  "kr-ter-session": {
+    "type": "Live",
+    "description": [
+      "A live performance recorded and filmed in the Zalahaláp basalt crater. The Haláp basalt witness mountain rises above the Tapolca basin like a guard bastion, watching over it from the north."
+    ],
+    "credits": [
+      {
+        "role": "Written and performed by",
+        "name": "Zságer Balázs"
+      },
+      {
+        "role": "Mastered by",
+        "name": "István Tanka"
+      }
+    ],
+    "press": [],
+    "mockups": []
+  },
+  "sacral-design": {
+    "type": "EP",
+    "description": [
+      "Sacral Design explores the tension between light and darkness, technology and spirituality. It imagines a future where AI can tailor spiritual experiences and invent religions of its own, a prospect both alluring and unsettling.",
+      "Zságer provides a contrast: a sacred space where the particles of the universe suggest a cosmic order, a glimpse of perfection. The closing track, “Holy Algorythm”, brings a moment of calm and hints at a new form of divinity written in 0 and 1 bits."
+    ],
+    "credits": [
+      {
+        "role": "Written and produced by",
+        "name": "Zságer Balázs"
+      },
+      {
+        "role": "Mastered by",
+        "name": "Fausto Mercier"
+      },
+      {
+        "role": "Artwork",
+        "name": "Szandra Zságer-Mészáros"
+      }
+    ],
+    "press": [
+      {
+        "quote": "I’m not sure anyone has caught the essence of our digital age in sonic form so well.",
+        "source": "York Calling · Graeme Smith"
+      },
+      {
+        "quote": "Zságer Balázs’ Sacral Design EP represents one of the most consuming ambient releases so far this year.",
+        "source": "Obscure Sound · Mike Mineo"
+      },
+      {
+        "quote": "The EP is a profound meditation on the intersection of technology and spirituality, questioning how artificial intelligence might influence belief systems in the future.",
+        "source": "Parkett Channel"
+      },
+      {
+        "quote": "A strange, dense, and almost mystical electronic liturgy in four acts.",
+        "source": "Extrava French"
+      },
+      {
+        "quote": "I was immediately hooked by the stunning synth riffs, creating a vast and soothing, yet sometimes dark and suspenseful atmosphere.",
+        "source": "IndieTapes"
+      },
+      {
+        "quote": "Zságer Balázs’s latest release is an allegory for the ongoing struggle between light and darkness, good and evil, and technology and spirituality.",
+        "source": "Phenom"
+      }
+    ],
+    "mockups": []
+  },
+  "exuvia": {
+    "type": "Single",
+    "description": [
+      "The single was composed for Exuvia, an immersive installation by Eszter Metzing and Szanima, an experiment in sensory and intermedial bodily experience. The title refers to shed skin, the outer layer leaving the body: at once something abandoned and something new taking shape. The installation was presented at the 2025 Inota Festival."
+    ],
+    "credits": [
+      {
+        "role": "Written and produced by",
+        "name": "Zságer Balázs"
+      },
+      {
+        "role": "Mastered by",
+        "name": "István Tanka"
+      },
+      {
+        "role": "Artwork",
+        "name": "Szandra Zságer-Mészáros, based on the installation"
+      }
+    ],
+    "press": [],
+    "mockups": []
+  },
+  "transcendent-waves-at-inota": {
+    "type": "Live",
+    "description": [
+      "Recorded at Inota Festival in 2025, this improvised live set brought Ábris Gryllus, Aiwa and Balázs Zságer together for a special audiovisual edition of Transcendent Waves. Analog, modular and granular synthesis carry the set from meditative ambience into hypnotic trance."
+    ],
+    "credits": [
+      {
+        "role": "Written and performed by",
+        "name": "Ábris Gryllus, Balázs Zságer, Lajos Nádházi"
+      },
+      {
+        "role": "Mastered by",
+        "name": "István Tanka"
+      }
+    ],
+    "press": [],
+    "mockups": []
+  },
+  "eternal-beta-mode": {
+    "type": "LP",
+    "description": [
+      "Eternal Beta Mode places Buddhist ideas of emptiness, impermanence and transformation into a cybernetic sound world. The album opens like a boot sequence, with an excerpt from László Krasznahorkai reflecting on infinite emptiness.",
+      "Glitches, fragmented rhythms and weightless textures sketch an identity in perpetual revision. The closing moments remain suspended, leaving uncertainty as a source of change."
+    ],
+    "credits": [
+      {
+        "role": "Written and produced by",
+        "name": "Zságer Balázs"
+      },
+      {
+        "role": "Track 08 mixed by",
+        "name": "Gábor Halász"
+      },
+      {
+        "role": "Mastered by",
+        "name": "Áron Lőrinczi"
+      },
+      {
+        "role": "Artwork",
+        "name": "Szandra Mészáros"
+      }
+    ],
+    "press": [
+      {
+        "quote": "A recurring tension between human fragility and cybernetic precision gives the record much of its emotional weight.",
+        "source": "Parkett"
+      },
+      {
+        "quote": "The self as code that never stops rewriting itself. Rooted in Buddhist emptiness and Alan Watts, Eternal Beta Mode turns philosophical flux into a concise, shape-shifting electronic work.",
+        "source": "Rombo Magazine"
+      },
+      {
+        "quote": "It feels as if you enter a completely new environment full of psychedelic and surreal influences.",
+        "source": "IndieTapes"
+      },
+      {
+        "quote": "Eternal Beta Mode is a thoroughly consuming album from Zságer Balázs, expertly blending heady themes within absorbing electronic soundscapes.",
+        "source": "Obscure Sound · Mike Mineo"
+      },
+      {
+        "quote": "Zságer Balázs’s album is about identity being continually rewritten, and its musical form keeps reinventing itself without descending into chaos.",
+        "source": "Recorder"
+      },
+      {
+        "quote": "With my eyes closed and my attention on the sounds, each track builds another part of an abstract landscape. The sounds are objects, and the time between them stretches into a space that feels like home.",
+        "source": "Kulter.hu"
+      }
+    ],
+    "mockups": []
+  }
+}

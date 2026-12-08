@@ -2,38 +2,12 @@
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
-import Section from '../components/Section.astro'
-import ReleaseCard from '../components/ReleaseCard.astro'
-import VideoCard from '../components/VideoCard.astro'
-import EventsTable from '../components/EventsTable.astro'
-import LabelSection from '../components/LabelSection.astro'
 import Footer from '../components/Footer.astro'
-import site from '../content/site.json'
-import releases from '../content/releases.json'
-import videos from '../content/videos.json'
-import type { Release } from '../lib/types'
-import { ownReleases } from '../lib/discography'
-
-const link = (label: string) => site.links.find((l) => l.label === label)!.href
 ---
 <Base>
   <Header overlay />
   <main>
     <Hero />
-    <Section title={site.copy.latestReleases} action={{ href: link('Bandcamp'), label: site.copy.seeAll }}>
-      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2">
-        {ownReleases(releases as Release[]).slice(0, 4).map((r) => <ReleaseCard release={r} />)}
-      </div>
-    </Section>
-    <Section id="events" title={site.copy.events} noise>
-      <EventsTable />
-    </Section>
-    <LabelSection />
-    <Section title={site.copy.videos} action={{ href: link('YouTube'), label: site.copy.seeAll }}>
-      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2">
-        {videos.slice(0, 4).map((v) => <VideoCard video={v} />)}
-      </div>
-    </Section>
   </main>
   <Footer />
 </Base>
