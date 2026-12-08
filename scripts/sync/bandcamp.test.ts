@@ -8,7 +8,7 @@ const TERN_URL = 'https://freesequence.bandcamp.com/album/planctophob-tern'
 
 describe('parseCatalog', () => {
   test('lists every album once as an absolute url', () => {
-    const urls = parseCatalog(fixture('music.html'))
+    const urls = parseCatalog(fixture('music.html'), 'https://freesequence.bandcamp.com')
     expect(new Set(urls).size).toBe(urls.length)
     expect(urls.length).toBeGreaterThan(30)
     expect(urls).toContain(AQUA_URL)
@@ -16,7 +16,23 @@ describe('parseCatalog', () => {
   })
 })
 
+describe('parseCatalog on an artist page', () => {
+  test('keeps single-track releases and uses the given origin', () => {
+    const html = '<a href="/album/aqua-obscura">a</a><a href="/track/exuvia?from=x">b</a><a href="/album/aqua-obscura">c</a>'
+    expect(parseCatalog(html, 'https://zsagerbalazs.bandcamp.com')).toEqual([
+      'https://zsagerbalazs.bandcamp.com/album/aqua-obscura',
+      'https://zsagerbalazs.bandcamp.com/track/exuvia',
+    ])
+  })
+})
+
 describe('parseAlbum', () => {
+  test('a single-track page lists its own title as the track', () => {
+    const ld = { name: 'Exuvia', byArtist: { name: 'Zságer Balázs' }, datePublished: '10 Oct 2025 00:00:00 GMT', image: 'https://f4.bcbits.com/img/a1_10.jpg' }
+    const html = `<script type="application/ld+json">${JSON.stringify(ld)}</script>`
+    expect(parseAlbum(html, 'https://zsagerbalazs.bandcamp.com/track/exuvia').tracks).toEqual(['Exuvia'])
+  })
+
   test('album with vinyl and cassette', () => {
     const r = parseAlbum(fixture('album-aqua-obscura.html'), AQUA_URL)
     expect(r.artist).toBe('Zságer Balázs')

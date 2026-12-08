@@ -9,13 +9,12 @@ const FORMATS: Record<string, PhysicalFormat> = {
 const decode = (s: string) =>
   s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
 
-export function parseCatalog(html: string): string[] {
-  const origin = 'https://freesequence.bandcamp.com'
-  const paths = [...html.matchAll(/href="(\/album\/[^"?#]+)"/g)].map((m) => m[1])
+export function parseCatalog(html: string, origin: string): string[] {
+  const paths = [...html.matchAll(/href="(\/(?:album|track)\/[^"?#]+)/g)].map((m) => m[1])
   const items = html.match(/data-client-items="([^"]*)"/)
   if (items) {
     for (const item of JSON.parse(decode(items[1])) as { page_url: string }[]) {
-      if (item.page_url.startsWith('/album/')) paths.push(item.page_url)
+      if (/^\/(album|track)\//.test(item.page_url)) paths.push(item.page_url)
     }
   }
   return [...new Set(paths.map((p) => origin + p))]
@@ -45,7 +44,7 @@ export function parseAlbum(html: string, url: string): Release {
     date: new Date(j.datePublished).toISOString().slice(0, 10),
     cover: Array.isArray(j.image) ? j.image[0] : j.image,
     description: j.description ?? '',
-    tracks: (j.track?.itemListElement ?? []).map((t: any) => t.item.name),
+    tracks: j.track ? j.track.itemListElement.map((t: any) => t.item.name) : [j.name],
     physical,
   }
 }
