@@ -57,7 +57,18 @@
         "source": "Broken8 Records"
       }
     ],
-    "mockups": [],
+    "mockups": [
+      {
+        "physical": "Limited edition 12\" vinyl (transparent marble)",
+        "image": "/images/mockups/aqua-obscura-vinyl-1.jpg",
+        "alt": "Aqua Obscura 12-inch sleeve with a green and black marbled transparent vinyl half pulled out"
+      },
+      {
+        "physical": "Limited edition compact cassette",
+        "image": "/images/mockups/aqua-obscura-cassette-1.jpg",
+        "alt": "Aqua Obscura cassette in a clear case next to a transparent turquoise tape, on dark stones"
+      }
+    ],
     "copies": {
       "Limited edition 12\" vinyl (transparent marble)": 100,
       "Limited edition compact cassette": 50
@@ -219,6 +230,17 @@
         "source": "Kulter.hu"
       }
     ],
-    "mockups": []
+    "mockups": [
+      {
+        "physical": "Digipack",
+        "image": "/images/mockups/eternal-beta-mode-cd.jpg",
+        "alt": "Eternal Beta Mode digipack with a silver CD printed with the title"
+      },
+      {
+        "physical": "smokey-grey transparent casstette with on-body print",
+        "image": "/images/mockups/eternal-beta-mode-cassette.jpg",
+        "alt": "Smoky grey transparent Eternal Beta Mode cassette above its chrome-toned case"
+      }
+    ]
   }
 }

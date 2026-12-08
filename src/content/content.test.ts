@@ -1,5 +1,6 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { Release, ReleaseExtras } from '../lib/types'
+import type { AvWork, Release, ReleaseExtras } from '../lib/types'
 import events from './events.json'
 import discography from './discography.json'
 import filmography from './filmography.json'
@@ -79,6 +80,11 @@ describe('release-extras.json', () => {
     for (const c of x.credits) expect(text(c.role) && text(c.name), JSON.stringify(c)).toBe(true)
     const names = (releases as Release[]).filter((r) => r.slug === slug).flatMap((r) => r.physical.map((p) => p.name))
     for (const m of x.mockups) expect(names).toContain(m.physical)
+  })
+
+  it('points every mockup and audiovisual image at a file in public', () => {
+    const images = [...Object.values(extras as ReleaseExtras).flatMap((x) => x.mockups.map((m) => m.image)), ...(av as AvWork[]).flatMap((w) => (w.image ? [w.image] : []))]
+    for (const path of images) expect(existsSync('public' + path), path).toBe(true)
   })
 })
 
