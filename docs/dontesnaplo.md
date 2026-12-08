@@ -39,6 +39,8 @@ Balázs visszajelzése alapján. Terv: `docs/specs/2026-12-08-oldalak-atalakitas
 - **Videók:** két csoport (Music Videos, Live Videos), éles előnézettel; a datamosh hatás az előnézeteken nincs.
 - **Dates:** a közelgő fellépések felül, a korábbiak évenként, a koncerttáblázat „Események” lapjáról; az „Ellenőrizendő” lap nem kerül ki.
 - **Lábléc:** Instagram, Facebook, TikTok, Bandcamp, Spotify, YouTube, ebben a sorrendben.
+- **E-mail:** zsagerbalazs@gmail.com (a zsager@freeseq.com helyett).
+- **Bandcamp-link:** Zságer saját oldala (zsagerbalazs.bandcamp.com), nem a Free Sequence-é.
 
 ## Nyitott
 

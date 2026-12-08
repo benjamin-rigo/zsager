@@ -108,7 +108,7 @@ Mockup csak az Aqua Obscurához és az Eternal Beta Mode-hoz van; a Transcendent
 
 **Eltérések, amiket Balázzsal tisztázni kell:**
 
-- E-mail: a Facebook és a Linktree a zsagerbalazs@gmail.com címet adja, az oldalon most a zsager@freeseq.com szerepel.
+- E-mail: eldöntve (2026-12-08): az oldalon a zsagerbalazs@gmail.com szerepel (a Facebook és a Linktree is ezt adja), a zsager@freeseq.com helyett.
 - Zságer saját Bandcamp-oldalán az Aqua Obscura kazettája tévesen CD-ként szerepel.
 
 ## Megközelítések
