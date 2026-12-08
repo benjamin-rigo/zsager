@@ -53,7 +53,7 @@ Balázs nem szeretne folytonos, végiggörgetős főoldalt. Minden menüpont mö
 ## Közös elemek
 
 - **Menü:** About · Releases · Videos · Audiovisual · Dates. A név (bal felső sarok) az Opening oldalra visz. A Contact menüpont kikerül.
-- **Lábléc:** linkek ebben a sorrendben: Instagram, Facebook, TikTok, Bandcamp, Spotify, YouTube. Mellettük az e-mail cím.
+- **Lábléc:** linkek ebben a sorrendben: Instagram, Facebook, TikTok, Bandcamp, Spotify, YouTube (címek: „Összegyűjtött adatok”). Mellettük az e-mail cím.
 - **Képméret:** az Opening és az About képe marad kifutó. Minden más kép a margón belül, legfeljebb egy hasáb széles, körülötte sok üres felület.
 - **Datamosh:** marad a nagy képeken. A videó-előnézeteken nincs.
 - **Tartalom:** minden szöveg és link a `src/content` alatt, minden méret a `DESIGN.md` → `theme.css` tokenekből.
@@ -68,11 +68,48 @@ Az eredetik a `~/Documents/Code/zsager-drive/PICS` mappában vannak (20 JPEG, 10
 - **Hiányzik:** az AV-munkák képei. Ezek az Audiovisual.docx-ben vannak, onnan kell kiszedni őket.
 - **Fotós:** az AO-fotókat Földi Ádám készítette, a „Zságer by Nemerov” képet Nemerov. A fotós nevét a kép alatt kell feltüntetni.
 
-## Ami hiányzik Balázstól
+## Összegyűjtött adatok (2026-12-08)
 
-- Facebook-, TikTok- és Spotify-link.
-- A videók YouTube-linkjei, ha a csatornáról cím alapján nem egyértelmű a párosítás.
-- Kiadványonként a fizikai kiadások adatai (formátum, vásárlási link), ha van ilyen.
+**Linkek a láblécbe** (a Facebook- és a TikTok-profil leírása egyezik a bióval: „explorer of inner landscapes”; a Linktree is ezeket sorolja fel):
+
+- Instagram: https://www.instagram.com/zsagerbalazs/
+- Facebook: https://www.facebook.com/zsgrpage
+- TikTok: https://www.tiktok.com/@zsagerbalazs
+- Bandcamp: https://zsagerbalazs.bandcamp.com (Zságer saját oldala, mind a 6 kiadvány fent van; a mostani link a Free Sequence oldalára mutat)
+- Spotify: https://open.spotify.com/artist/2RvfJGJt3iaNfLQZssJkD1
+- YouTube: a mostani csatornalink (a videók a zagarmusic csatornán vannak)
+
+**Videók (YouTube-azonosító):**
+
+| Csoport | Cím | Azonosító |
+|---|---|---|
+| Music | Endless White feat. Fanni Zahár (2022) | `-PZRxB7GIms` |
+| Music | Solar Body (2023) | `OrrwtmcxdRI` |
+| Music | Sötét Víz (2024) | `YJSlVBa7N6Y` |
+| Music | Esik Eső feat. Дeva (2025) | `PYgud52iwPI` |
+| Music | God is Granular (2025) | `JMrWNW7l_7E` |
+| Music | Alaktalan (2026) | `GC8LXsPRLHY` |
+| Live | Studio Session I. (2020) | `ckIEIB9EG0w` |
+| Live | Kráter Session (2023) | `np4Mvksg70g` |
+| Live | Aqua Obscura live feat. Дeva at Trafó (2024) | `YmUquAq-Ns0` |
+| Live | Zságer Balázs live at Ozora (2025) | `CEicgibB8fU` |
+| Live | Transcendent Waves at Inota (2025) | `cB60gkANNsE` |
+
+Az Audiovisual oldalhoz is van videó: Zságer Balázs & Katona Kati at INOTA 2023 (`E4NzM4kJsNQ`), Vasarely Foundation (`FLsB2WV3qgI`).
+
+**Fizikai kiadások (Bandcamp, Free Sequence oldal, 2026-12-08, egyik sincs elfogyva):**
+
+- Aqua Obscura: limitált 12" vinyl, átlátszó márvány, 100 db, 25 €; limitált kazetta, négyoldalas színes füzettel, 50 db, 8 €. A Zagarmusic webshopban is: https://webshop.zagarmusic.com/product/zsger-balzs-aqua-obscura-marble-12 és https://webshop.zagarmusic.com/product/zsger-balzs-aqua-obscura-compact-cassette
+- Eternal Beta Mode: limitált digipack CD, 10 €; limitált átlátszó füstszürke kazetta, 8 €.
+- Transcendent Waves at Inota: limitált átlátszó fekete kazetta, két részben, 8 €.
+- Sacral Design, Exuvia, Kráter Session: csak digitális.
+
+Mockup csak az Aqua Obscurához és az Eternal Beta Mode-hoz van; a Transcendent Waves at Inota kazettájáról nincs kép.
+
+**Eltérések, amiket Balázzsal tisztázni kell:**
+
+- E-mail: a Facebook és a Linktree a zsagerbalazs@gmail.com címet adja, az oldalon most a zsager@freeseq.com szerepel.
+- Zságer saját Bandcamp-oldalán az Aqua Obscura kazettája tévesen CD-ként szerepel.
 
 ## Megközelítések
 
