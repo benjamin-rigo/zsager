@@ -42,6 +42,22 @@ Balázs visszajelzése alapján. Terv: `docs/specs/2026-12-08-oldalak-atalakitas
 - **E-mail:** zsagerbalazs@gmail.com (a zsager@freeseq.com helyett).
 - **Bandcamp-link:** Zságer saját oldala (zsagerbalazs.bandcamp.com), nem a Free Sequence-é.
 
+## 2026-12-09
+
+A 2026-12-08-as terv megvalósítása közben.
+
+- **Kiadvány-aloldal:** cím 3 · tartalom 5 · borító 4 hasáb (A változat), a felhasználó választása.
+- **Audiovisual:** a 6 munka kártyarácsban, Balázs Audiovisual.docx-ének képeivel; ahol van videó, a kép helyben elindítja.
+- **Szinkron két rétegben:** a generált fájlokat (`releases.json`, `videos.json`) a szinkron írja, a kézi réteget (`release-extras.json`, `video-groups.json`) soha. A YouTube-hírcsatorna csak az utolsó 15 videót adja, ezért a régieket megtartjuk.
+- **Videók csak besorolva:** csak a `music` és `live` listán szereplő videó jelenik meg; az új feltöltést kézzel kell besorolni. Ezzel a nem odaillő videók (például a Žagar-előzetes) nem kerülnek ki maguktól.
+- **Mockup és példányszám:** a Bandcamp-csomagazonosítóhoz kötve (a vásárlási link `#p…` része), nem a kiadás nevéhez, mert a név Bandcampen átírható.
+- **Deploy:** a napi szinkron után lefutnak a tesztek; ha a szinkron hibás adatot hoz, a deploy leáll, és a korábbi oldal marad kint.
+- **YouTube-link a láblécben:** a zagarmusic csatorna (Zságer sajátja), nem a Free Sequence-é.
+- **Táblázatok:** a sorok között sincs vonal.
+- **Fejléc mobilon:** az öt menüpont a név alatt, mert egy sorban 390 px-en nem fér el.
+- **Filmográfia:** 15 film, ahogy a Filmography.docx-ben.
+- **Címsorok:** minden oldalnak egy `h1` a címe; ahol nincs látható cím (nyitóoldal, About, Videos), ott csak képernyőolvasónak.
+
 ## Nyitott
 
 - A lejátszási lista vagy a névszűrés a videókhoz.
