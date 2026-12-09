@@ -198,13 +198,13 @@
     translate: 0 0;
   }
 
-  .intro-seen main > section:first-child [data-reveal] {
+  .intro-seen [data-reveal].reveal-intro {
     transition-duration: var(--duration-reveal);
     transition-delay: var(--duration-page-out);
   }
 
   @supports (animation-timeline: view()) {
-    .js main > section:not(:first-child) [data-reveal]:not(.in-view) {
+    .js [data-reveal].reveal-scroll {
       opacity: 1;
       translate: 0 0;
       transition: none;
@@ -216,7 +216,7 @@
       animation-range: entry var(--reveal-start) entry calc(var(--reveal-start) + var(--reveal-range));
     }
 
-    .js main > section:not(:first-child) [data-reveal].is-revealed {
+    .js [data-reveal].reveal-scroll.is-revealed {
       animation: none;
       transition-property: opacity, translate;
       transition-duration: var(--duration-reveal);

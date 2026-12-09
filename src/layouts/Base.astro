@@ -41,19 +41,24 @@ const { title, surface = 'dark' } = Astro.props
       }
       const io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -10% 0px' })
       const ioAtLoad = new IntersectionObserver(reveal)
-      const first = document.querySelector('main > section')
+      // the block holding the first revealed element is the intro, whatever the page's markup
+      const first = document.querySelector('main [data-reveal]')?.closest('main > *')
       const all = [...document.querySelectorAll('[data-reveal]')]
       const inView = (el: Element) => el.getBoundingClientRect().top < innerHeight
       const atLoad = all.filter((el) => first?.contains(el) || inView(el))
       const later = all.filter((el) => !atLoad.includes(el))
       atLoad.forEach((el) => {
-        if (first?.contains(el)) return io.observe(el)
+        if (first?.contains(el)) {
+          el.classList.add('reveal-intro')
+          return io.observe(el)
+        }
         el.classList.add('in-view')
         ioAtLoad.observe(el)
       })
       sessionStorage.setItem('intro', '1')
       const observeLater = () => later.forEach((el) => io.observe(el))
       const scrollLinked = CSS.supports('animation-timeline: view()')
+      if (scrollLinked) later.forEach((el) => el.classList.add('reveal-scroll'))
       if (!scrollLinked && scrollY > 0) observeLater()
       else if (!scrollLinked) addEventListener('scroll', observeLater, { once: true, passive: true })
       const pending = new Set(scrollLinked ? later : [])
