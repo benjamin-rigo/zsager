@@ -1,0 +1,97 @@
+---
+import Button from './Button.astro'
+import site from '../content/site.json'
+import { releaseSections } from '../lib/release'
+import { withBase } from '../lib/link'
+import type { ReleaseView } from '../lib/types'
+
+interface Props {
+  release: ReleaseView
+  layout?: 'a' | 'b'
+}
+const { release: r, layout = 'a' } = Astro.props
+const sections = releaseSections(r)
+const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(r.date))
+const price = (value: number, currency: string) =>
+  new Intl.NumberFormat('en', { style: 'currency', currency, minimumFractionDigits: 0 }).format(value)
+const mockup = (name: string) => r.mockups.find((m) => m.physical === name)
+const col = layout === 'a'
+  ? { title: 'lg:col-span-3', content: 'lg:col-span-5 lg:col-start-4', cover: 'md:col-span-6 lg:col-span-4 lg:col-start-9' }
+  : { title: 'lg:col-span-4', content: 'lg:col-span-4 lg:col-start-5', cover: 'md:col-span-6 lg:col-span-4 lg:col-start-9' }
+---
+<article class="grid gap-x-gutter gap-y-group px-page py-section md:grid-cols-12">
+  <header data-reveal class:list={['flex flex-col gap-row md:col-span-12 lg:row-start-1', col.title]}>
+    <h1 class="font-display text-title">{r.title}</h1>
+    <p class="font-display text-heading">{r.type}</p>
+  </header>
+  <div data-reveal class:list={['lg:row-start-1', col.cover]}>
+    <img src={withBase(`/covers/${r.slug}.jpg`)} alt={`${r.title} cover`} width="1200" height="1200" class="aspect-square w-full object-cover" />
+  </div>
+  <div class:list={['flex flex-col gap-group md:col-span-12 lg:row-start-1', col.content]}>
+    <div data-reveal class="flex flex-col gap-row">
+      {r.description.map((p) => <p class="text-lead">{p}</p>)}
+    </div>
+    <div data-reveal class="flex flex-col items-start gap-related">
+      <p>{site.copy.released} {date}</p>
+      <Button href={r.url}>{site.copy.listen}</Button>
+    </div>
+    {sections.map((s) => (
+      <section data-reveal class="flex flex-col gap-related">
+        {s === 'credits' && (
+          <>
+            <h2 class="font-display text-heading">{site.copy.credits}</h2>
+            <dl class="flex flex-col gap-tight">
+              {r.credits.map((c) => (
+                <div><dt class="text-muted-foreground">{c.role}</dt><dd>{c.name}</dd></div>
+              ))}
+            </dl>
+          </>
+        )}
+        {s === 'tracklist' && (
+          <>
+            <h2 class="font-display text-heading">{site.copy.tracklist}</h2>
+            <ol class="list-inside list-decimal">
+              {r.tracks.map((t) => <li>{t}</li>)}
+            </ol>
+          </>
+        )}
+        {s === 'editions' && (
+          <>
+            <h2 class="font-display text-heading">{site.copy.editions}</h2>
+            <ul class="grid gap-x-gutter gap-y-group sm:grid-cols-2">
+              {r.physical.map((p) => {
+                const m = mockup(p.name)
+                const copies = r.copies?.[p.name]
+                return (
+                  <li class="flex flex-col items-start gap-related">
+                    {m && <img src={withBase(m.image)} alt={m.alt} width="1600" height="1600" loading="lazy" class="aspect-square w-full object-cover" />}
+                    <div class="flex flex-col gap-tight">
+                      <p class="first-letter:uppercase">{p.name}</p>
+                      <p class="text-muted-foreground">{[copies && `${copies} ${site.copy.copies}`, price(p.price, p.currency)].filter(Boolean).join(' · ')}</p>
+                    </div>
+                    <Button href={p.buyUrl} disabled={p.inStock ? undefined : site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
+                  </li>
+                )
+              })}
+            </ul>
+          </>
+        )}
+        {s === 'press' && (
+          <>
+            <h2 class="font-display text-heading">{site.copy.press}</h2>
+            <ul class="flex flex-col gap-group">
+              {r.press.map((q) => (
+                <li>
+                  <figure class="flex flex-col gap-tight">
+                    <blockquote><p>“{q.quote}”</p></blockquote>
+                    <figcaption class="text-muted-foreground">{q.url ? <a href={q.url} class="hover:underline">{q.source}</a> : q.source}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    ))}
+  </div>
+</article>

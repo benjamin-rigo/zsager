@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { mergeRelease } from './release'
+import { mergeRelease, releaseSections } from './release'
 import type { Release } from './types'
 
 const base: Release = {
@@ -13,4 +13,16 @@ test('without an extra it falls back to LP, empty lists and the Bandcamp descrip
 
 test('the extra description wins over Bandcamp', () => {
   expect(mergeRelease(base, { type: 'EP', description: ['Ours.'], credits: [], press: [], mockups: [] }).description).toEqual(['Ours.'])
+})
+
+const view = mergeRelease(base)
+const physical = { format: 'vinyl' as const, name: 'LP', price: 25, currency: 'EUR', inStock: true, buyUrl: 'https://x' }
+
+test('omits empty sections', () => {
+  expect(releaseSections(view)).toEqual(['tracklist'])
+})
+
+test('keeps the order credits, tracklist, editions, press', () => {
+  const full = { ...view, credits: [{ role: 'Mastered by', name: 'X' }], physical: [physical], press: [{ quote: 'Q', source: 'S' }] }
+  expect(releaseSections(full)).toEqual(['credits', 'tracklist', 'editions', 'press'])
 })

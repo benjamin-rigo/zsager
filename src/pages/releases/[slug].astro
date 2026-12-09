@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro'
+import Header from '../../components/Header.astro'
+import ReleaseDetail from '../../components/ReleaseDetail.astro'
+import Footer from '../../components/Footer.astro'
+import { releaseViews } from '../../lib/releases-data'
+import type { ReleaseView } from '../../lib/types'
+
+export const getStaticPaths = () => releaseViews.map((release) => ({ params: { slug: release.slug }, props: { release } }))
+
+const { release } = Astro.props as { release: ReleaseView }
+---
+<Base title={release.title}>
+  <Header />
+  <main>
+    <ReleaseDetail release={release} />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import ReleaseDetail from '../components/ReleaseDetail.astro'
+import Footer from '../components/Footer.astro'
+import { releaseViews } from '../lib/releases-data'
+---
+<Base title="Release layout B">
+  <Header />
+  <main><ReleaseDetail release={releaseViews.find((r) => r.slug === 'aqua-obscura')!} layout="b" /></main>
+  <Footer />
+</Base>

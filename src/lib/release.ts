@@ -11,3 +11,17 @@ export const mergeRelease = (r: Release, extra?: ReleaseExtra): ReleaseView => (
   ...extra,
   description: extra?.description ?? paragraphs(r.description),
 })
+
+export type ReleaseSection = 'credits' | 'tracklist' | 'editions' | 'press'
+
+export const releaseSections = (r: ReleaseView): ReleaseSection[] =>
+  (
+    [
+      ['credits', r.credits],
+      ['tracklist', r.tracks],
+      ['editions', r.physical],
+      ['press', r.press],
+    ] as const
+  )
+    .filter(([, items]) => items.length > 0)
+    .map(([name]) => name)
