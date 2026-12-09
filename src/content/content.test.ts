@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { groupVideos } from '../lib/videos'
 import type { AvWork, Release, ReleaseExtras } from '../lib/types'
 import events from './events.json'
 import discography from './discography.json'
@@ -102,7 +103,14 @@ describe('videos', () => {
 
   it('groups only ids that exist in videos.json', () => {
     const ids = videos.map((v) => v.id)
-    for (const id of [...groups.live, ...groups.audiovisual, ...groups.hidden, ...groups.lowres]) expect(ids).toContain(id)
+    for (const id of [...groups.live, ...groups.audiovisual, ...groups.hidden, ...groups.lowres, ...Object.keys(groups.titles)]) expect(ids).toContain(id)
+  })
+
+  it('shows the 6 music and 5 live videos of Videos.docx', () => {
+    const g = groupVideos(videos, groups)
+    expect(g.music).toHaveLength(6)
+    expect(g.live).toHaveLength(5)
+    for (const v of [...g.music, ...g.live, ...g.audiovisual]) expect(text(groups.titles[v.id as keyof typeof groups.titles]), v.id).toBe(true)
   })
 })
 

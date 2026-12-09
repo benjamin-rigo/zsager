@@ -57,6 +57,7 @@ export interface VideoGroups {
   audiovisual: string[]
   hidden: string[]
   lowres: string[]
+  titles: Record<string, string>
 }
 
 export interface AvWork {

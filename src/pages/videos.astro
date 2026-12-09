@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Section from '../components/Section.astro'
+import VideoGrid from '../components/VideoGrid.astro'
+import Footer from '../components/Footer.astro'
+import site from '../content/site.json'
+import videos from '../content/videos.json'
+import groups from '../content/video-groups.json'
+import { groupVideos } from '../lib/videos'
+
+const { music, live } = groupVideos(videos, groups)
+---
+<Base title={site.copy.videos}>
+  <Header />
+  <main>
+    <Section title={site.copy.musicVideos}>
+      <VideoGrid videos={music} />
+    </Section>
+    <Section title={site.copy.liveVideos}>
+      <VideoGrid videos={live} />
+    </Section>
+  </main>
+  <Footer />
+</Base>

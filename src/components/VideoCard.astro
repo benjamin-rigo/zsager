@@ -1,32 +1,34 @@
 ---
-import { linkAttrs } from '../lib/link'
+import { linkAttrs, thumbUrl } from '../lib/link'
 import type { Video } from '../lib/types'
 
 interface Props {
   video: Video
+  title?: string
+  lowres?: boolean
 }
-const { video } = Astro.props
+const { video, lowres = false } = Astro.props
+const title = Astro.props.title ?? video.title
 ---
 <article data-reveal class="flex flex-col gap-related">
   <a
     href={`https://www.youtube.com/watch?v=${video.id}`}
     {...linkAttrs(`https://www.youtube.com/watch?v=${video.id}`)}
     data-video={video.id}
-    data-title={video.title}
-    aria-label={video.title}
+    data-title={title}
+    aria-label={title}
     class="group overflow-hidden"
   >
     <img
-      data-mosh
-      src={video.thumb}
+      src={thumbUrl(video.id, lowres ? 'hqdefault' : 'maxresdefault')}
       alt=""
-      width="480"
-      height="360"
+      width={lowres ? 480 : 1280}
+      height={lowres ? 360 : 720}
       loading="lazy"
       class="aspect-video w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102"
     />
   </a>
-  <h3 class="text-body">{video.title}</h3>
+  <h3 class="text-body">{title}</h3>
 </article>
 
 <script>

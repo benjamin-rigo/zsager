@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linkAttrs, withBase } from './link'
+import { linkAttrs, thumbUrl, withBase } from './link'
 
 describe('linkAttrs', () => {
   it('opens http and https links in a new tab', () => {
@@ -26,4 +26,9 @@ describe('withBase', () => {
     expect(withBase('#contact', '/zsager/')).toBe('#contact')
     expect(withBase('mailto:a@b.c', '/zsager/')).toBe('mailto:a@b.c')
   })
+})
+
+it('thumbUrl builds the YouTube preview address in the asked size', () => {
+  expect(thumbUrl('-PZRxB7GIms', 'maxresdefault')).toBe('https://i.ytimg.com/vi/-PZRxB7GIms/maxresdefault.jpg')
+  expect(thumbUrl('-PZRxB7GIms', 'hqdefault')).toBe('https://i.ytimg.com/vi/-PZRxB7GIms/hqdefault.jpg')
 })
