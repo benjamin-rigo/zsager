@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Section from '../components/Section.astro'
+import VideoGrid from '../components/VideoGrid.astro'
+import Footer from '../components/Footer.astro'
+import site from '../content/site.json'
+import works from '../content/audiovisual.json'
+import videos from '../content/videos.json'
+import groups from '../content/video-groups.json'
+import { groupVideos } from '../lib/videos'
+import { tableRow } from '../lib/table'
+import type { AvWork } from '../lib/types'
+
+const { audiovisual } = groupVideos(videos, groups)
+---
+<Base title={site.copy.audiovisual}>
+  <Header />
+  <main>
+    <Section title={site.copy.audiovisual}>
+      <div class="flex flex-col gap-group">
+        <VideoGrid videos={audiovisual} />
+        <ul data-reveal class="flex flex-col">
+          {(works as AvWork[]).map((w) => (
+            <li class:list={[tableRow, 'md:grid-cols-12']}>
+              <span class="md:col-span-1">{w.year}</span>
+              <span class="md:col-span-5">{w.title}</span>
+              <span class="empty:hidden md:col-span-3 md:empty:block">{w.with && `${site.copy.with} ${w.with}`}</span>
+              <span class="md:col-span-3">{w.venue}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  </main>
+  <Footer />
+</Base>
