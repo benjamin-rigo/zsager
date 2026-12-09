@@ -9,14 +9,16 @@ interface Props {
   id?: string
   noise?: boolean
   bleed?: boolean
+  level?: 1 | 2
 }
-const { title, surface = 'dark', action, id, noise = false, bleed = false } = Astro.props
+const { title, surface = 'dark', action, id, noise = false, bleed = false, level = 2 } = Astro.props
+const Heading = level === 1 ? 'h1' : 'h2'
 ---
 <section id={id} data-surface={surface} class="grid bg-background text-foreground">
   {noise && <NoiseBackground />}
   <div class:list={['z-20 col-start-1 row-start-1 pt-section', !bleed && 'px-page pb-section']}>
     <div data-reveal class:list={['flex items-center justify-between gap-related', bleed && 'px-page']}>
-      <h2 class="font-display text-title">{title}</h2>
+      <Heading class="font-display text-title">{title}</Heading>
       {action && <Button href={action.href}>{action.label}</Button>}
     </div>
     <div class="mt-group">

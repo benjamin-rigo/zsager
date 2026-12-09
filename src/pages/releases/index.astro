@@ -10,7 +10,7 @@ import { releaseViews } from '../../lib/releases-data'
 <Base title={site.copy.releases}>
   <Header />
   <main>
-    <Section title={site.copy.releases}>
+    <Section title={site.copy.releases} level={1}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
         {releaseViews.map((r) => <ReleaseCard release={r} />)}
       </div>

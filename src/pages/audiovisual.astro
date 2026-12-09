@@ -16,18 +16,18 @@ const video = (id?: string) => videos.find((v) => v.id === id)
 <Base title={site.copy.audiovisual}>
   <Header />
   <main>
-    <Section title={site.copy.audiovisual}>
+    <Section title={site.copy.audiovisual} level={1}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
         {(works as AvWork[]).map((w) => {
           const v = video(w.video)
           const image = w.image ? { src: w.image, alt: w.alt ?? '' } : undefined
           return v ? (
-            <VideoCard video={v} title={w.title} image={image}><p class="text-muted-foreground">{meta(w)}</p></VideoCard>
+            <VideoCard video={v} title={w.title} image={image} heading="h2"><p class="text-muted-foreground">{meta(w)}</p></VideoCard>
           ) : (
             <article data-reveal class="flex flex-col gap-related">
               {image && <img src={withBase(image.src)} alt={image.alt} width="1280" height="720" loading="lazy" class="aspect-video w-full object-cover" />}
               <div class="flex flex-col gap-tight">
-                <h3 class="text-body">{w.title}</h3>
+                <h2 class="text-body">{w.title}</h2>
                 <p class="text-muted-foreground">{meta(w)}</p>
               </div>
             </article>

@@ -14,6 +14,7 @@ const { music, live } = groupVideos(videos, groups)
 <Base title={site.copy.videos}>
   <Header />
   <main>
+    <h1 class="sr-only">{site.copy.videos}</h1>
     <Section title={site.copy.musicVideos}>
       <VideoGrid videos={music} />
     </Section>
