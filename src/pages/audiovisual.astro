@@ -2,34 +2,37 @@
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
 import Section from '../components/Section.astro'
-import VideoGrid from '../components/VideoGrid.astro'
+import VideoCard from '../components/VideoCard.astro'
 import Footer from '../components/Footer.astro'
 import site from '../content/site.json'
 import works from '../content/audiovisual.json'
 import videos from '../content/videos.json'
-import groups from '../content/video-groups.json'
-import { groupVideos } from '../lib/videos'
-import { tableRow } from '../lib/table'
+import { withBase } from '../lib/link'
 import type { AvWork } from '../lib/types'
 
-const { audiovisual } = groupVideos(videos, groups)
+const meta = (w: AvWork) => [w.with && `${site.copy.with} ${w.with}`, w.venue, w.year].filter(Boolean).join(' · ')
+const video = (id?: string) => videos.find((v) => v.id === id)
 ---
 <Base title={site.copy.audiovisual}>
   <Header />
   <main>
     <Section title={site.copy.audiovisual}>
-      <div class="flex flex-col gap-group">
-        <VideoGrid videos={audiovisual} />
-        <ul data-reveal class="flex flex-col">
-          {(works as AvWork[]).map((w) => (
-            <li class:list={[tableRow, 'md:grid-cols-12']}>
-              <span class="md:col-span-1">{w.year}</span>
-              <span class="md:col-span-5">{w.title}</span>
-              <span class="empty:hidden md:col-span-3 md:empty:block">{w.with && `${site.copy.with} ${w.with}`}</span>
-              <span class="md:col-span-3">{w.venue}</span>
-            </li>
-          ))}
-        </ul>
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+        {(works as AvWork[]).map((w) => {
+          const v = video(w.video)
+          const image = w.image ? { src: w.image, alt: w.alt ?? '' } : undefined
+          return v ? (
+            <VideoCard video={v} title={w.title} image={image}><p class="text-muted-foreground">{meta(w)}</p></VideoCard>
+          ) : (
+            <article data-reveal class="flex flex-col gap-related">
+              {image && <img src={withBase(image.src)} alt={image.alt} width="1280" height="720" loading="lazy" class="aspect-video w-full object-cover" />}
+              <div class="flex flex-col gap-tight">
+                <h3 class="text-body">{w.title}</h3>
+                <p class="text-muted-foreground">{meta(w)}</p>
+              </div>
+            </article>
+          )
+        })}
       </div>
     </Section>
   </main>

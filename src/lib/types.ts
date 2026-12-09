@@ -66,6 +66,7 @@ export interface AvWork {
   venue: string
   with?: string
   image?: string
+  alt?: string
   video?: string
 }
 

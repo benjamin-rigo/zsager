@@ -1,13 +1,14 @@
 ---
-import { linkAttrs, thumbUrl } from '../lib/link'
+import { linkAttrs, thumbUrl, withBase } from '../lib/link'
 import type { Video } from '../lib/types'
 
 interface Props {
   video: Video
   title?: string
   lowres?: boolean
+  image?: { src: string; alt: string }
 }
-const { video, lowres = false } = Astro.props
+const { video, lowres = false, image } = Astro.props
 const title = Astro.props.title ?? video.title
 ---
 <article data-reveal class="flex flex-col gap-related">
@@ -20,15 +21,18 @@ const title = Astro.props.title ?? video.title
     class="group overflow-hidden"
   >
     <img
-      src={thumbUrl(video.id, lowres ? 'hqdefault' : 'maxresdefault')}
-      alt=""
+      src={image ? withBase(image.src) : thumbUrl(video.id, lowres ? 'hqdefault' : 'maxresdefault')}
+      alt={image?.alt ?? ''}
       width={lowres ? 480 : 1280}
       height={lowres ? 360 : 720}
       loading="lazy"
       class="aspect-video w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102"
     />
   </a>
-  <h3 class="text-body">{title}</h3>
+  <div class="flex flex-col gap-tight">
+    <h3 class="text-body">{title}</h3>
+    <slot />
+  </div>
 </article>
 
 <script>
