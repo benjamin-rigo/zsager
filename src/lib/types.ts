@@ -53,9 +53,9 @@ export interface ReleaseExtra {
 export type ReleaseView = Omit<Release, 'description'> & ReleaseExtra & { description: string[] }
 
 export interface VideoGroups {
+  music: string[]
   live: string[]
   audiovisual: string[]
-  hidden: string[]
   lowres: string[]
   titles: Record<string, string>
 }

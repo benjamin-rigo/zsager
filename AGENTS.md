@@ -22,7 +22,7 @@ Statikus Astro oldal, GitHub Pages. A `main` ágra került változás kb. 2 perc
 | Film, színház, tévé | `src/content/filmography.json` | `{ "title": "…", "years": [2024], "type": "Feature film", "role": "Score", "by": "dir. …" }` |
 | Kiadvány aloldalának szövege | `src/content/release-extras.json` → a kiadvány slugja | `type` (LP, EP, Single, Live), `description` (bekezdések), `credits`, `press` (`quote`, `source`), `mockups` (`physical` = a Bandcamp-kiadás neve, `image`, `alt`), `copies` |
 | Új kiadvány | `src/content/releases.json` | a Bandcamp-szinkron írja; amíg a Bandcamp tilt, kézzel, a `Release` típus szerint (`src/lib/types.ts`). Mellé egy bejegyzés a `release-extras.json`-ba |
-| Videó csoportja, címe | `src/content/video-groups.json` | `live`, `audiovisual`, `hidden`: videóazonosítók; ami egyikben sincs, a Music Videos közé kerül. `titles`: a kiírt cím azonosító szerint |
+| Videó csoportja, címe | `src/content/video-groups.json` | `music`, `live`, `audiovisual`: videóazonosítók; ami egyikben sincs, nem jelenik meg (az új feltöltés is csak akkor, ha valaki besorolja). `titles`: a kiírt cím azonosító szerint |
 | Audiovizuális munka | `src/content/audiovisual.json` | `{ "title": "…", "year": 2026, "venue": "…", "with": "…", "video": "YouTube-azonosító" }` |
 
 Események:

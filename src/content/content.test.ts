@@ -103,7 +103,7 @@ describe('videos', () => {
 
   it('groups only ids that exist in videos.json', () => {
     const ids = videos.map((v) => v.id)
-    for (const id of [...groups.live, ...groups.audiovisual, ...groups.hidden, ...groups.lowres, ...Object.keys(groups.titles)]) expect(ids).toContain(id)
+    for (const id of [...groups.music, ...groups.live, ...groups.audiovisual, ...groups.lowres, ...Object.keys(groups.titles)]) expect(ids).toContain(id)
   })
 
   it('shows the 6 music and 5 live videos of Videos.docx', () => {
