@@ -87,7 +87,8 @@
   --mosh-ease: 0.04;
   --mosh-opacity: 0.7;
 
-  --header-height: calc(2 * var(--gutter) + 1.5rem);
+  /* mobile: the menu sits under the name */
+  --header-height: calc(2 * var(--gutter) + 1.5rem + var(--spacing-row) + var(--body-leading));
   --header-offset: calc(var(--header-height) + var(--group));
   --hero-image-max: max(2 * var(--section), 100svh - var(--header-height) - 2 * var(--group) - var(--section) - 2rem - var(--gutter));
   --hero-height: calc(var(--header-height) + 2 * var(--group) + var(--hero-image-max));
@@ -104,6 +105,7 @@
 
 @media (width >= 48rem) {
   :root {
+    --header-height: calc(2 * var(--gutter) + 1.5rem);
     --gutter: 24px;
     --group: 48px;
     --section: 96px;
