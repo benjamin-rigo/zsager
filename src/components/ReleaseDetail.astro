@@ -1,7 +1,7 @@
 ---
 import Button from './Button.astro'
 import site from '../content/site.json'
-import { releaseSections } from '../lib/release'
+import { editionExtras, releaseSections } from '../lib/release'
 import { withBase } from '../lib/link'
 import type { ReleaseView } from '../lib/types'
 
@@ -13,7 +13,6 @@ const sections = releaseSections(r)
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(r.date))
 const price = (value: number, currency: string) =>
   new Intl.NumberFormat('en', { style: 'currency', currency, minimumFractionDigits: 0 }).format(value)
-const mockup = (name: string) => r.mockups.find((m) => m.physical === name)
 ---
 <article class="grid gap-x-gutter gap-y-group px-page py-section md:grid-cols-12">
   <header data-reveal class="flex flex-col gap-row md:col-span-12 lg:col-span-3 lg:row-start-1">
@@ -56,8 +55,7 @@ const mockup = (name: string) => r.mockups.find((m) => m.physical === name)
             <h2 class="font-display text-heading">{site.copy.editions}</h2>
             <ul class="grid gap-x-gutter gap-y-group sm:grid-cols-2">
               {r.physical.map((p) => {
-                const m = mockup(p.name)
-                const copies = r.copies?.[p.name]
+                const { mockup: m, copies } = editionExtras(r, p)
                 return (
                   <li class="flex flex-col items-start gap-related">
                     {m && <img src={withBase(m.image)} alt={m.alt} width="1600" height="1600" loading="lazy" class="aspect-square w-full object-cover" />}

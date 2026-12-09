@@ -46,7 +46,7 @@ export interface ReleaseExtra {
   description?: string[]
   credits: Credit[]
   press: Press[]
-  mockups: { physical: string; image: string; alt: string }[]
+  mockups: { package: string; image: string; alt: string }[]
   copies?: Record<string, number>
 }
 

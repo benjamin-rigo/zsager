@@ -1,4 +1,4 @@
-import type { Release, ReleaseExtra, ReleaseView } from './types'
+import type { Physical, Release, ReleaseExtra, ReleaseView } from './types'
 
 const paragraphs = (s: string) => s.split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean)
 
@@ -25,3 +25,11 @@ export const releaseSections = (r: ReleaseView): ReleaseSection[] =>
   )
     .filter(([, items]) => items.length > 0)
     .map(([name]) => name)
+
+// the package id in the buy link stays the same when Bandcamp renames an edition
+export const packageId = (buyUrl: string) => buyUrl.match(/#(p\d+)/)?.[1] ?? ''
+
+export const editionExtras = (r: ReleaseView, p: Physical) => {
+  const id = packageId(p.buyUrl)
+  return { mockup: r.mockups.find((m) => m.package === id), copies: r.copies?.[id] }
+}

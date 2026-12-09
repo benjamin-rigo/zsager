@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { packageId } from '../lib/release'
 import { groupVideos } from '../lib/videos'
 import type { AvWork, Release, ReleaseExtras } from '../lib/types'
 import events from './events.json'
@@ -79,8 +80,9 @@ describe('release-extras.json', () => {
     expect(['LP', 'EP', 'Single', 'Live']).toContain(x.type)
     for (const p of x.press) expect(text(p.quote) && text(p.source), JSON.stringify(p)).toBe(true)
     for (const c of x.credits) expect(text(c.role) && text(c.name), JSON.stringify(c)).toBe(true)
-    const names = (releases as Release[]).filter((r) => r.slug === slug).flatMap((r) => r.physical.map((p) => p.name))
-    for (const m of x.mockups) expect(names).toContain(m.physical)
+    const ids = (releases as Release[]).filter((r) => r.slug === slug).flatMap((r) => r.physical.map((p) => packageId(p.buyUrl)))
+    for (const m of x.mockups) expect(ids).toContain(m.package)
+    for (const id of Object.keys(x.copies ?? {})) expect(ids).toContain(id)
   })
 
   it('points every mockup and audiovisual image at a file in public', () => {

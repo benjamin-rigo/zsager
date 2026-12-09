@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { mergeRelease, releaseSections } from './release'
+import { editionExtras, mergeRelease, packageId, releaseSections } from './release'
 import type { Release } from './types'
 
 const base: Release = {
@@ -25,4 +25,17 @@ test('omits empty sections', () => {
 test('keeps the order credits, tracklist, editions, press', () => {
   const full = { ...view, credits: [{ role: 'Mastered by', name: 'X' }], physical: [physical], press: [{ quote: 'Q', source: 'S' }] }
   expect(releaseSections(full)).toEqual(['credits', 'tracklist', 'editions', 'press'])
+})
+
+test('packageId reads the Bandcamp package id from the buy link', () => {
+  expect(packageId('https://zsagerbalazs.bandcamp.com/album/aqua-obscura#p533817789-buy')).toBe('p533817789')
+  expect(packageId('https://x')).toBe('')
+})
+
+test('an edition finds its mockup and copies by package id, even after Bandcamp renames it', () => {
+  const renamed = { ...physical, name: 'Renamed on Bandcamp', buyUrl: 'https://zsagerbalazs.bandcamp.com/album/x#p42-buy' }
+  const r = mergeRelease({ ...base, physical: [renamed] }, {
+    type: 'LP', credits: [], press: [], mockups: [{ package: 'p42', image: '/m.jpg', alt: 'M' }], copies: { p42: 100 },
+  })
+  expect(editionExtras(r, renamed)).toEqual({ mockup: { package: 'p42', image: '/m.jpg', alt: 'M' }, copies: 100 })
 })

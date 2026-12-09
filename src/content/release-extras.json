@@ -59,19 +59,19 @@
     ],
     "mockups": [
       {
-        "physical": "Limited edition 12\" vinyl (transparent marble)",
+        "package": "p1126485459",
         "image": "/images/mockups/aqua-obscura-vinyl-1.jpg",
         "alt": "Aqua Obscura 12-inch sleeve with a green and black marbled transparent vinyl half pulled out"
       },
       {
-        "physical": "Limited edition compact cassette",
+        "package": "p533817789",
         "image": "/images/mockups/aqua-obscura-cassette-1.jpg",
         "alt": "Aqua Obscura cassette in a clear case next to a transparent turquoise tape, on dark stones"
       }
     ],
     "copies": {
-      "Limited edition 12\" vinyl (transparent marble)": 100,
-      "Limited edition compact cassette": 50
+      "p1126485459": 100,
+      "p533817789": 50
     }
   },
   "kr-ter-session": {
@@ -232,12 +232,12 @@
     ],
     "mockups": [
       {
-        "physical": "Digipack",
+        "package": "p1017993408",
         "image": "/images/mockups/eternal-beta-mode-cd.jpg",
         "alt": "Eternal Beta Mode digipack with a silver CD printed with the title"
       },
       {
-        "physical": "smokey-grey transparent casstette with on-body print",
+        "package": "p3856108730",
         "image": "/images/mockups/eternal-beta-mode-cassette.jpg",
         "alt": "Smoky grey transparent Eternal Beta Mode cassette above its chrome-toned case"
       }
