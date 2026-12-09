@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Section from '../components/Section.astro'
+import EventsTable from '../components/EventsTable.astro'
+import Footer from '../components/Footer.astro'
+import site from '../content/site.json'
+---
+<Base title={site.copy.dates}>
+  <Header />
+  <main>
+    <Section title={site.copy.dates} level={1}>
+      <EventsTable />
+    </Section>
+  </main>
+  <Footer />
+</Base>

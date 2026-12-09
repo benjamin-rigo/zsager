@@ -1,12 +1,9 @@
 ---
-import { linkAttrs } from '../lib/link'
-import { buildDiscography, OWN_ARTIST, type DiscographyRow } from '../lib/discography'
+import { sortDiscography } from '../lib/discography'
 import { tableRow } from '../lib/table'
-import releases from '../content/releases.json'
-import extra from '../content/discography-extra.json'
-import type { Release } from '../lib/types'
+import discography from '../content/discography.json'
 
-const rows = buildDiscography(releases as Release[], extra as DiscographyRow[], OWN_ARTIST)
+const rows = sortDiscography(discography)
 ---
 <ul data-reveal class="flex flex-col">
   {rows.map((r) => (
@@ -16,7 +13,7 @@ const rows = buildDiscography(releases as Release[], extra as DiscographyRow[], 
         <span class="md:col-span-2">{r.artist}</span>
       </span>
       <span class="md:col-span-3">
-        {r.url ? <a href={r.url} {...linkAttrs(r.url)} class="hover:underline">{r.title}</a> : r.title}
+        {r.title}
       </span>
       <span class="empty:hidden md:col-span-2 md:empty:block">{r.role}</span>
       <span class="flex gap-tight md:contents">

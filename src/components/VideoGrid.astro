@@ -1,0 +1,15 @@
+---
+import VideoCard from './VideoCard.astro'
+import groups from '../content/video-groups.json'
+import type { Video } from '../lib/types'
+
+interface Props {
+  videos: Video[]
+}
+const { videos } = Astro.props
+const titles: Record<string, string> = groups.titles
+const lowres: string[] = groups.lowres
+---
+<div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+  {videos.map((v) => <VideoCard video={v} title={titles[v.id]} lowres={lowres.includes(v.id)} />)}
+</div>

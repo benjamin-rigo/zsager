@@ -5,12 +5,12 @@ import site from '../content/site.json'
 const links = site.links.filter((l) => l.href)
 const year = new Date().getFullYear()
 ---
-<footer id="contact" data-surface="dark" class="flex flex-col gap-related bg-background px-page py-group text-foreground md:flex-row md:items-center md:justify-between">
+<footer data-surface="dark" class="flex flex-col gap-related bg-background px-page py-group text-foreground md:flex-row md:items-center md:justify-between">
   <div class="flex flex-wrap gap-x-gutter gap-y-tight font-display">
     <a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a>
     <p>© {year} {site.title}</p>
   </div>
-  <ul class="flex gap-gutter">
+  <ul class="flex flex-wrap gap-x-gutter gap-y-tight">
     {links.map((l) => (
       <li><a href={l.href} {...linkAttrs(l.href)} class="font-display hover:underline">{l.label}</a></li>
     ))}

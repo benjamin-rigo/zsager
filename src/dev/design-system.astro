@@ -7,7 +7,9 @@ import VideoCard from '../components/VideoCard.astro'
 import site from '../content/site.json'
 import releases from '../content/releases.json'
 import videos from '../content/videos.json'
-import type { Release } from '../lib/types'
+import extras from '../content/release-extras.json'
+import { mergeRelease } from '../lib/release'
+import type { Release, ReleaseExtras } from '../lib/types'
 
 const roles = [
   { cls: 'font-display text-title', name: 'title', spec: '32 / 32 · Space Grotesk 500', sample: site.copy.latestReleases },
@@ -17,8 +19,7 @@ const roles = [
 ]
 const scale = [2, 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128]
 const rhythm = ['tight 8', 'row 12', 'related 16', 'gutter 16 / 24 / 32', 'group 32 / 48 / 64', 'section 64 / 96 / 128', 'page 16 / 24 / 64']
-const shown = (releases as Release[]).filter((r) => r.physical.length).concat(releases as Release[]).slice(0, 4)
-const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => ({ ...p, inStock: false })) }
+const shown = (releases as Release[]).slice(0, 4).map((r) => mergeRelease(r, (extras as ReleaseExtras)[r.slug]))
 ---
 <Base title="Design system">
   <main>
@@ -73,7 +74,6 @@ const soldOut: Release = { ...shown[0], physical: shown[0].physical.map((p) => (
 
     <Section title="States">
       <div class="grid gap-gutter md:grid-cols-2 lg:grid-cols-4">
-        <ReleaseCard release={soldOut} />
         <div class="flex flex-col items-start gap-related">
           <Button href="#">{site.copy.learnMore}</Button>
           <Button href="#" disabled={site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>

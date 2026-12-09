@@ -7,7 +7,7 @@ import { parseFeed } from './youtube'
 
 export interface SyncConfig {
   bandcampUrl: string
-  youtube: { playlistId: string; channels: { id: string; titleFilter?: string }[]; max: number }
+  youtube: { playlistId: string; channels: { id: string; titleFilter?: string }[] }
 }
 type Fetcher = (url: string) => Promise<string>
 type Outcome = 'written' | 'unchanged' | 'kept'
@@ -16,7 +16,7 @@ const FEED = 'https://www.youtube.com/feeds/videos.xml'
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function fetchReleases(fetcher: Fetcher, config: SyncConfig, delayMs: number): Promise<Release[]> {
-  const urls = parseCatalog(await fetcher(config.bandcampUrl))
+  const urls = parseCatalog(await fetcher(config.bandcampUrl), new URL(config.bandcampUrl).origin)
   const releases: Release[] = []
   for (const url of urls) {
     releases.push(parseAlbum(await fetcher(url), url))
@@ -25,16 +25,21 @@ async function fetchReleases(fetcher: Fetcher, config: SyncConfig, delayMs: numb
   return releases.sort((a, b) => b.date.localeCompare(a.date))
 }
 
+const newestFirst = (videos: Video[]) => videos.sort((a, b) => b.published.localeCompare(a.published))
+
+// the feed only returns the latest 15 videos, so older ones are kept from the existing file
+export const mergeVideos = (old: Video[], fresh: Video[]) =>
+  newestFirst([...new Map([...old, ...fresh].map((v) => [v.id, v])).values()])
+
 async function fetchVideos(fetcher: Fetcher, config: SyncConfig): Promise<Video[]> {
-  const { playlistId, channels, max } = config.youtube
-  if (playlistId) return parseFeed(await fetcher(`${FEED}?playlist_id=${playlistId}`)).slice(0, max)
+  const { playlistId, channels } = config.youtube
+  if (playlistId) return parseFeed(await fetcher(`${FEED}?playlist_id=${playlistId}`))
   const all: Video[] = []
   for (const channel of channels) {
     const filter = channel.titleFilter ? new RegExp(channel.titleFilter, 'i') : null
     all.push(...parseFeed(await fetcher(`${FEED}?channel_id=${channel.id}`)).filter((v) => !filter || filter.test(v.title)))
   }
-  const unique = [...new Map(all.map((v) => [v.id, v])).values()]
-  return unique.sort((a, b) => b.published.localeCompare(a.published)).slice(0, max)
+  return mergeVideos([], all)
 }
 
 async function update(file: string, load: () => Promise<unknown[]>): Promise<Outcome> {
@@ -55,7 +60,11 @@ async function update(file: string, load: () => Promise<unknown[]>): Promise<Out
 export async function sync(fetcher: Fetcher, outDir: string, config: SyncConfig, delayMs = 500) {
   return {
     releases: await update(join(outDir, 'releases.json'), () => fetchReleases(fetcher, config, delayMs)),
-    videos: await update(join(outDir, 'videos.json'), () => fetchVideos(fetcher, config)),
+    videos: await update(join(outDir, 'videos.json'), async () => {
+      const fresh = await fetchVideos(fetcher, config)
+      const file = join(outDir, 'videos.json')
+      return fresh.length && existsSync(file) ? mergeVideos(JSON.parse(readFileSync(file, 'utf8')), fresh) : fresh
+    }),
   }
 }
 

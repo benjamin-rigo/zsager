@@ -9,10 +9,12 @@ import site from '../content/site.json'
 import { withBase } from '../lib/link'
 
 const [lead, ...rest] = site.bio
+const about = site.nav.find((n) => n.href === '/about')!.label
 ---
-<Base title="About">
+<Base title={about}>
   <Header overlay />
   <main>
+    <h1 class="sr-only">{about}</h1>
     <section data-surface="light" class="grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
       <div class="flex flex-col gap-group px-page pb-section md:pt-(--header-offset) md:pr-0">
         <div class="flex w-fit flex-col gap-group">
@@ -39,11 +41,6 @@ const [lead, ...rest] = site.bio
     <Section title={site.copy.filmography} noise>
       <FilmographyTable />
     </Section>
-    <section data-surface="dark" class="grid bg-background md:grid-cols-2">
-      {site.livePhotos.slice(0, 4).map((photo) => (
-        <img data-mosh data-reveal data-reveal-from="none" src={withBase(photo.src)} alt={photo.alt} width="1080" height="1080" loading="lazy" class="aspect-square w-full object-cover" />
-      ))}
-    </section>
   </main>
   <Footer />
 </Base>

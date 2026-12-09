@@ -1,0 +1,52 @@
+[
+  {
+    "title": "AV performance at Vasarely Foundation",
+    "year": 2026,
+    "venue": "Aix-en-Provence Biennale",
+    "with": "Szanima",
+    "video": "FLsB2WV3qgI",
+    "image": "/images/av/vasarely.jpg",
+    "alt": "Two performers at a red-lit table on a stage over water, in front of a building facade covered with black-and-white circle projections"
+  },
+  {
+    "title": "360° Fulldome performance",
+    "year": 2025,
+    "venue": "Magyar Zene Háza, Budapest",
+    "with": "Szanima",
+    "image": "/images/av/fulldome-mzh.jpg",
+    "alt": "White organic patterns projected across the inside of a dark dome above the audience"
+  },
+  {
+    "title": "AV performance at INOTA Festival",
+    "year": 2023,
+    "venue": "Inota",
+    "with": "Kati Katona",
+    "video": "E4NzM4kJsNQ",
+    "image": "/images/av/inota.jpg",
+    "alt": "Two performers at a table under white light beams, in front of a large black-and-white particle projection"
+  },
+  {
+    "title": "AV performance at Patchlab Digital Art Festival",
+    "year": 2021,
+    "venue": "Kraków",
+    "with": "Kati Katona",
+    "image": "/images/av/patchlab.jpg",
+    "alt": "Dark room with black-and-white projections of moving bodies on three walls"
+  },
+  {
+    "title": "AV performance at Live Cinema Festival",
+    "year": 2020,
+    "venue": "Casa dell'Architettura, Rome",
+    "with": "Kati Katona",
+    "image": "/images/av/live-cinema-festival.jpg",
+    "alt": "Balázs Zságer at his synthesizers and Kati Katona at her controller, in front of a black-and-white projection"
+  },
+  {
+    "title": "Mass Syndrome",
+    "year": 2020,
+    "venue": "Ludwig Museum, Budapest",
+    "with": "Kati Katona",
+    "image": "/images/av/mass-syndrome.jpg",
+    "alt": "Two performers at tables on a dark stage, a large black-and-white swirling projection behind them"
+  }
+]

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro'
+import Header from '../../components/Header.astro'
+import Section from '../../components/Section.astro'
+import ReleaseCard from '../../components/ReleaseCard.astro'
+import Footer from '../../components/Footer.astro'
+import site from '../../content/site.json'
+import { releaseViews } from '../../lib/releases-data'
+---
+<Base title={site.copy.releases}>
+  <Header />
+  <main>
+    <Section title={site.copy.releases} level={1}>
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+        {releaseViews.map((r) => <ReleaseCard release={r} />)}
+      </div>
+    </Section>
+  </main>
+  <Footer />
+</Base>

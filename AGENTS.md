@@ -13,25 +13,26 @@ Statikus Astro oldal, GitHub Pages. A `main` ágra került változás kb. 2 perc
 
 | Mit kér | Fájl | Formátum |
 |---|---|---|
-| Új vagy módosított esemény | `src/content/events.json` | `{ "date": "2027-01-15", "city": "Budapest", "venue": "Turbina", "title": "Transcendent Waves", "note": "live" }` |
+| Új vagy módosított esemény | `src/content/events.json` | `{ "date": "2027-01-15", "title": "Transcendent Waves", "venue": "Turbina", "city": "Budapest" }`; a `city` és a `note` elhagyható |
 | Bemutatkozó szöveg | `src/content/site.json` → `bio` | szöveglista; az első elem a nagy betűs bevezető mondat, a többi egy-egy bekezdés; dőlt cím: `<em>…</em>` |
 | Főoldali rövid szöveg | `src/content/site.json` → `intro` | egy mondat vagy kettő |
-| E-mail, közösségi linkek | `src/content/site.json` → `email`, `links` | `{ "label": "Instagram", "href": "https://…" }`; üres `href` = nem jelenik meg |
-| Free Sequence szakasz (főoldal) | `src/content/site.json` → `label` | `title`, `text` (bekezdések listája), `image` (`src` a `public/` alatt, `alt`), `href` (a „Check releases” gomb célja) |
+| E-mail, közösségi linkek | `src/content/site.json` → `email`, `links` | `{ "label": "Instagram", "href": "https://…" }`; a sorrend a láblécé |
 | Görgetéses képhatás (datamosh) | `src/content/site.json` → `datamosh` | `true` = bekapcsolva, `false` = kikapcsolva |
-| Régi lemez a diszkográfiába | `src/content/discography-extra.json` | `{ "year": 2013, "artist": "Žagar", "title": "…", "label": "", "format": "Album" }` |
-| Film, színház, tévé | `src/content/filmography.json` | `{ "title": "…", "years": [2024], "type": "Feature film", "role": "Original score" }` |
-| Új kiadvány | `src/content/releases.json` | a `Release` típus, `src/lib/types.ts`; a legújabb legyen elöl |
-| Fellépésfotók | `public/images/live/` + `site.json` → `livePhotos` | 6 kép, négyzetes, `alt` szöveggel |
+| Diszkográfia | `src/content/discography.json` | `{ "year": 2013, "artist": "Žagar", "title": "…", "label": "Zagarmusic", "format": "LP", "role": "" }` |
+| Film, színház, tévé | `src/content/filmography.json` | `{ "title": "…", "years": [2024], "type": "Feature film", "role": "Score", "by": "dir. …" }` |
+| Kiadvány aloldalának szövege | `src/content/release-extras.json` → a kiadvány slugja | `type` (LP, EP, Single, Live), `description` (bekezdések), `credits`, `press` (`quote`, `source`), `mockups` (`physical` = a Bandcamp-kiadás neve, `image`, `alt`), `copies` |
+| Új kiadvány | `src/content/releases.json` | a Bandcamp-szinkron írja; amíg a Bandcamp tilt, kézzel, a `Release` típus szerint (`src/lib/types.ts`). Mellé egy bejegyzés a `release-extras.json`-ba |
+| Videó csoportja, címe | `src/content/video-groups.json` | `music`, `live`, `audiovisual`: videóazonosítók; ami egyikben sincs, nem jelenik meg (az új feltöltés is csak akkor, ha valaki besorolja). `titles`: a kiírt cím azonosító szerint |
+| Audiovizuális munka | `src/content/audiovisual.json` | `{ "title": "…", "year": 2026, "venue": "…", "with": "…", "video": "YouTube-azonosító" }` |
 
 Események:
 - `date` mindig `ÉÉÉÉ-HH-NN` (pl. `2027-01-15`).
-- `venue` lehet üres (`""`), ha nem ismert; `note` elhagyható.
+- `venue` kötelező; `city` és `note` elhagyható.
 - A sorrend mindegy, az oldal maga rendezi (közelgő, majd évenként). Múltbeli eseményt nem kell törölni.
 
 ## Amihez ne nyúlj
 
-- `src/content/videos.json`: generált, a napi frissítés írja felül.
+- `src/content/videos.json`: generált, a napi szinkron írja (a régi videók megmaradnak). Csoportot és címet a `video-groups.json`-ban adj.
 - `src/components/`, `src/pages/`, `src/styles/`, `DESIGN.md`: a kinézet. Ha Balázs kinézetet kér, írd le a PR-ban, mit szeretne, és ne változtass.
 - `.github/`, `package.json`, `astro.config.mjs`.
 - Ne adj hozzá új csomagot, és ne írj át meglévő szöveget, amit nem kértek.

@@ -1,28 +1,20 @@
 ---
-import { linkAttrs, withBase } from '../lib/link'
-import Button from './Button.astro'
-import { releaseFormats } from '../lib/discography'
-import site from '../content/site.json'
-import type { Release } from '../lib/types'
+import { withBase } from '../lib/link'
+import type { ReleaseView } from '../lib/types'
 
 interface Props {
-  release: Release
+  release: ReleaseView
 }
 const { release } = Astro.props
-const buy = release.physical.find((p) => p.inStock) ?? release.physical[0]
 ---
-<article data-reveal class="flex flex-col">
-  <a href={release.url} {...linkAttrs(release.url)} class="group flex flex-col gap-related">
+<article data-reveal>
+  <a href={withBase(`/releases/${release.slug}/`)} class="group flex flex-col gap-related">
     <div class="overflow-hidden">
-      <img data-mosh data-mosh-src={withBase(`/covers/${release.slug}.jpg`)} src={release.cover} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102" />
+      <img src={withBase(`/covers/${release.slug}.jpg`)} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102" />
     </div>
-    <h3 class="font-display text-heading">{release.title}</h3>
+    <span class="flex flex-col gap-tight">
+      <span class="font-display text-heading">{release.title}</span>
+      <span>{release.date.slice(0, 4)} · {release.type}</span>
+    </span>
   </a>
-  <p class="mt-tight line-clamp-4">{release.description}</p>
-  <p class="mt-row text-body">{release.date.slice(0, 4)} · {releaseFormats(release)}</p>
-  {buy && (
-    <div class="mt-related">
-      <Button href={buy.buyUrl} disabled={buy.inStock ? undefined : site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
-    </div>
-  )}
 </article>

@@ -18,9 +18,9 @@ Zságer Balázs oldala. Astro, statikus, GitHub Pages. Az oldalt átadjuk Baláz
 ## Semmi nincs beégetve
 
 - Szövegek és linkek: `src/content/site.json`.
-- Videók: `src/content/videos.json` (generált, `npm run sync`, kézzel ne írd).
-- Kiadványok: `src/content/releases.json`. A Bandcamp botszűrő miatt a szinkron nem éri el; amíg nincs hivatalos API, a böngészőből, kézzel frissítjük (a formátum a `Release` típus, `src/lib/types.ts`). A szinkron ilyenkor nem írja felül.
-- Események: `src/content/events.json` (kézi). Régi diszkográfia: `src/content/discography-extra.json`.
+- Videók: `src/content/videos.json` (generált, `npm run sync`: a zagarmusic csatorna és a Free Sequence „Zságer” videói, összefésülve; kézzel ne írd). Csoport és kiírt cím: `src/content/video-groups.json` (kézi).
+- Kiadványok: `src/content/releases.json`, Zságer Bandcampjéről (zsagerbalazs.bandcamp.com). A Bandcamp botszűrő miatt a szinkron nem éri el; amíg nincs hivatalos API, a böngészőből, kézzel frissítjük (a formátum a `Release` típus, `src/lib/types.ts`). A szinkron ilyenkor nem írja felül. Ami csak nálunk van (típus, leírás, sajtó, mockup): `src/content/release-extras.json`.
+- Események: `src/content/events.json` (kézi). Diszkográfia: `src/content/discography.json`. AV-munkák: `src/content/audiovisual.json`.
 - Kinézet: `DESIGN.md` → `src/styles/theme.css`. Új szín, méret, térköz előbb a `DESIGN.md`-be, mérve. Komponensben nyers px, szín vagy `text-[…]` nincs.
 
 ## Ellenőrzés

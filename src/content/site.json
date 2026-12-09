@@ -1,15 +1,14 @@
 {
   "name": "zsagerbalazs",
   "title": "Balázs Zságer",
-  "description": "Balázs Zságer is a Budapest-based producer, live performer and founder of the label Free Sequence.",
+  "description": "Balázs Zságer is a Budapest-based producer, live performer and label founder, an explorer of inner landscapes.",
   "datamosh": true,
   "intro": "Balázs Zságer is a Budapest-based producer, live performer and founder of the label Free Sequence. His work moves between techno, ambient and film music.",
   "bio": [
     "Balázs Zságer is a Budapest-based producer,<br class=\"max-2xl:hidden\"> live performer and label founder.",
-    "Born in Kaposvár in 1972, Zságer works between ambient, techno and film music. His live sets are built from synthesizer textures and slowly shifting processes, using long-form structure, repetition and chance to hold the listener in a hypnotic flow.",
-    "He began as keyboardist and co-writer on Yonderboi's <em>Shallow and Profound</em> (2000), then founded Žagar in 2001 and led it for two decades. Žagar released records across Europe, supported Depeche Mode in Budapest and was remixed by Vakula, Deadbeat, Moonbootica and Minilogue. In parallel he wrote for film, television and theatre: his music has been heard on the BBC, CNN and <em>CSI</em>, and his score for <em>Szezon</em> received the Hungarian film critics' award in 2005.",
-    "In recent years he has turned to ambient and experimental music, with a solo and audiovisual practice developed together with visual artist Kati Katona. His first solo album, <em>Aqua Obscura</em>, was released on Free Sequence in 2024, followed by <em>Sacral Design</em> (2025) and <em>Eternal Beta Mode</em> (2026).",
-    "Alongside Zagarmusic, he founded two labels in 2019: Move Gently Records, focused on emerging Eastern European artists, and Free Sequence, for experimental electronics and ambient, which he runs with Csaba Bognár (Sabw). Since 2022 he has hosted Transcendent Waves, a concert series for ambient and deep-listening music. He has performed at Live Cinema Festival in Rome, Patchlab in Krakow, Vision of Sound in London and Synästhesie in Berlin, as well as in Seoul and Beijing."
+    "Zságer has been pushing the boundaries of music since the early 2000s. As the mastermind behind Žagar he has produced many studio albums and soundtracks, and he co-wrote Yonderboi’s cult album <em>Shallow and Profound</em>. As a solo artist he produces and performs ambient and experimental electronica, often drawing on mystical and metaphysical themes. He released his debut solo LP, <em>Aqua Obscura</em>, in 2024, followed by the <em>Sacral Design</em> EP in 2025 and <em>Eternal Beta Mode</em> in 2026.",
+    "In recent years Zságer has become one of the most active artists in Hungary’s contemporary audiovisual scene. His live sets combine modular synth-based ambient and experimental electronica with real-time generative visuals. These performances unfold like dreamlike narratives, drawing audiences into a sustained state of flow. He has appeared at various arts festivals and is a resident artist at Transcendent Waves, a Budapest-based series of ambient rituals. He has shared the stage with James Holden, Robert Henke and Abul Mogard.",
+    "Beyond his own music, Zságer helps develop Hungary’s electronic music scene as a label founder. In 2019 he launched two imprints under Zagarmusic: Move Gently Records supports emerging Eastern European artists such as Дeva, while Free Sequence is dedicated to ambient and experimental electronica."
   ],
   "portrait": {
     "src": "https://images.squarespace-cdn.com/content/v1/6af222e4303ac173f6664a5c/08b0cd8b-c5db-4567-a184-e892ad0d985c/zsagerbalazs.jpg",
@@ -19,30 +18,31 @@
     "src": "/images/about.jpg",
     "alt": "Black and white photo of Balázs Zságer in front of a wet wall, looking up"
   },
-  "label": {
-    "title": "Free Sequence",
-    "text": [
-      "Free Sequence is an independent label for experimental electronics and ambient music, founded in 2019 by Balázs Zságer and Csaba Bognár (Sabw)."
-    ],
-    "image": {
-      "src": "/images/free-sequence.jpg",
-      "alt": "Black and white photo of Balázs Zságer, Kalumet, Disandat and Aiwa playing live in silhouette in front of a projection at a Free Sequence label night, the audience in the foreground"
-    },
-    "href": "https://freesequence.bandcamp.com/music"
-  },
-  "email": "zsager@freeseq.com",
+  "email": "zsagerbalazs@gmail.com",
   "links": [
     {
       "label": "Instagram",
       "href": "https://www.instagram.com/zsagerbalazs/"
     },
     {
-      "label": "YouTube",
-      "href": "https://www.youtube.com/channel/UCTuZ2D8N-O8aft6RarjKb5g"
+      "label": "Facebook",
+      "href": "https://www.facebook.com/zsgrpage"
+    },
+    {
+      "label": "TikTok",
+      "href": "https://www.tiktok.com/@zsagerbalazs"
     },
     {
       "label": "Bandcamp",
-      "href": "https://freesequence.bandcamp.com/music"
+      "href": "https://zsagerbalazs.bandcamp.com"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/artist/2RvfJGJt3iaNfLQZssJkD1"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UC8JYXPOqu8j6JAYMg_3z_Gg"
     }
   ],
   "nav": [
@@ -51,8 +51,20 @@
       "href": "/about"
     },
     {
-      "label": "Contact",
-      "href": "#contact"
+      "label": "Releases",
+      "href": "/releases"
+    },
+    {
+      "label": "Videos",
+      "href": "/videos"
+    },
+    {
+      "label": "Audiovisual",
+      "href": "/audiovisual"
+    },
+    {
+      "label": "Dates",
+      "href": "/dates"
     }
   ],
   "copy": {
@@ -68,32 +80,21 @@
     "comingSoon": "coming soon",
     "skipToContent": "Skip to content",
     "filmography": "Filmography",
-    "checkReleases": "Check releases"
+    "checkReleases": "Check releases",
+    "releases": "Releases",
+    "listen": "Listen on Bandcamp",
+    "credits": "Credits",
+    "released": "Released",
+    "tracklist": "Tracklist",
+    "editions": "Physical editions",
+    "press": "Press",
+    "copies": "copies",
+    "musicVideos": "Music Videos",
+    "liveVideos": "Live Videos",
+    "audiovisual": "Audiovisual",
+    "dates": "Dates",
+    "past": "Past",
+    "with": "with"
   },
-  "livePhotos": [
-    {
-      "src": "/images/live/infinite-resonance.jpg",
-      "alt": "Balázs Zságer playing modular synths in front of a large projection at Transcendent Waves: Infinite Resonance"
-    },
-    {
-      "src": "/images/live/CEicgibB8fU.jpg",
-      "alt": "Balázs Zságer playing live under the Ozora Festival dome"
-    },
-    {
-      "src": "/images/live/YmUquAq-Ns0.jpg",
-      "alt": "Balázs Zságer and Deva performing at Trafó under a blue projection"
-    },
-    {
-      "src": "/images/live/varkert-bazar.jpg",
-      "alt": "Balázs Zságer playing at Várkert Bazár under coloured light projections"
-    },
-    {
-      "src": "/images/live/cB60gkANNsE.jpg",
-      "alt": "Balázs Zságer on stage at Transcendent Waves in Inota, in light beams"
-    },
-    {
-      "src": "/images/live/np4Mvksg70g.jpg",
-      "alt": "Balázs Zságer playing synthesizers outdoors at a quarry"
-    }
-  ]
+  "tagline": "explorer of inner landscapes"
 }

@@ -26,6 +26,38 @@ Csak jóváhagyott döntések. Ha a terv és a napló eltér, a napló az érvé
 - **Latest Releases:** a főoldalon csak Zságer kiadványai (ahol az előadó mezőben szerepel a neve, a közös kiadványokkal együtt), ugyanazzal a szabállyal, mint a diszkográfia (`OWN_ARTIST`), a 4 legújabb 2×2-es rácsban (2026-12-05).
 - **Free Sequence szakasz:** a főoldalon az Events után: pár mondat a kiadóról, kép, „Check releases” gomb a kiadó Bandcamp-oldalára (2026-12-05). A kép teljes szélességű, fekete-fehér, sötétítés nélkül (a sötétítés zavarta a görgetéses hatást); a cím és a szöveg balra, a gomb jobbra a kép aljára kerül, a kép sötét alja adja a kontrasztot. A szöveg a bio tényeiből készült; a kép a Free Sequence label night YouTube-felvételének kockája.
 
+## 2026-12-08
+
+Balázs visszajelzése alapján. Terv: `docs/specs/2026-12-08-oldalak-atalakitasa.md`.
+
+- **Oldalszerkezet:** a folytonos főoldal helyett menüpontonként külön oldal: Opening, About, Releases, Videos, Audiovisual, Dates. Menü: About · Releases · Videos · Audiovisual · Dates; a név az Opening oldalra visz; a Contact menüpont kikerül, az e-mail a láblécbe kerül. Ez felülírja a 2026-12-04-i oldalszerkezetet.
+- **Opening:** a mostani nyitórész, alatta nincs több tartalom.
+- **Képméret:** az Opening és az About képe kifutó marad; minden más kép kisebb, a margón belül, sok üres felülettel.
+- **Kiadvány-aloldalak:** csak a 6 saját kiadvány kap aloldalt (Aqua Obscura, Kráter Session, Sacral Design, Exuvia, Transcendent Waves at Inota, Eternal Beta Mode), Balázs mintájának elrendezésével: leírás, számlista, Listen gomb, fizikai kiadások, sajtóidézetek, mellette a borító.
+- **Elválasztó vonalak:** nincsenek, a minta vonalai sem.
+- **Kikerül:** a képgaléria (About-fotórács), a Free Sequence-szakasz (a kiadóra legfeljebb a bióban mutat link), a főoldali Latest Releases és videórács.
+- **Videók:** két csoport (Music Videos, Live Videos), éles előnézettel; a datamosh hatás az előnézeteken nincs.
+- **Dates:** a közelgő fellépések felül, a korábbiak évenként, a koncerttáblázat „Események” lapjáról; az „Ellenőrizendő” lap nem kerül ki.
+- **Lábléc:** Instagram, Facebook, TikTok, Bandcamp, Spotify, YouTube, ebben a sorrendben.
+- **E-mail:** zsagerbalazs@gmail.com (a zsager@freeseq.com helyett).
+- **Bandcamp-link:** Zságer saját oldala (zsagerbalazs.bandcamp.com), nem a Free Sequence-é.
+
+## 2026-12-09
+
+A 2026-12-08-as terv megvalósítása közben.
+
+- **Kiadvány-aloldal:** cím 3 · tartalom 5 · borító 4 hasáb (A változat), a felhasználó választása.
+- **Audiovisual:** a 6 munka kártyarácsban, Balázs Audiovisual.docx-ének képeivel; ahol van videó, a kép helyben elindítja.
+- **Szinkron két rétegben:** a generált fájlokat (`releases.json`, `videos.json`) a szinkron írja, a kézi réteget (`release-extras.json`, `video-groups.json`) soha. A YouTube-hírcsatorna csak az utolsó 15 videót adja, ezért a régieket megtartjuk.
+- **Videók csak besorolva:** csak a `music` és `live` listán szereplő videó jelenik meg; az új feltöltést kézzel kell besorolni. Ezzel a nem odaillő videók (például a Žagar-előzetes) nem kerülnek ki maguktól.
+- **Mockup és példányszám:** a Bandcamp-csomagazonosítóhoz kötve (a vásárlási link `#p…` része), nem a kiadás nevéhez, mert a név Bandcampen átírható.
+- **Deploy:** a napi szinkron után lefutnak a tesztek; ha a szinkron hibás adatot hoz, a deploy leáll, és a korábbi oldal marad kint.
+- **YouTube-link a láblécben:** a zagarmusic csatorna (Zságer sajátja), nem a Free Sequence-é.
+- **Táblázatok:** a sorok között sincs vonal.
+- **Fejléc mobilon:** az öt menüpont a név alatt, mert egy sorban 390 px-en nem fér el.
+- **Filmográfia:** 15 film, ahogy a Filmography.docx-ben.
+- **Címsorok:** minden oldalnak egy `h1` a címe; ahol nincs látható cím (nyitóoldal, About, Videos), ott csak képernyőolvasónak.
+
 ## Nyitott
 
 - A lejátszási lista vagy a névszűrés a videókhoz.

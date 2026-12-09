@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
       - run: npm run sync
         continue-on-error: true
+      # a sync that breaks the content rules stops the deploy; Pages keeps the last good site
+      - run: npm test
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm run build

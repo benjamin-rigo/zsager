@@ -7,12 +7,12 @@ import { sync, type SyncConfig } from './run'
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8')
 const config: SyncConfig = {
   bandcampUrl: 'https://freesequence.bandcamp.com/music',
-  youtube: { playlistId: '', channels: [{ id: 'A' }, { id: 'B', titleFilter: 'Alaktalan' }], max: 12 },
+  youtube: { playlistId: '', channels: [{ id: 'A' }, { id: 'B', titleFilter: 'Alaktalan' }] },
 }
 const fake = async (url: string) => {
   if (url.endsWith('/music')) return fixture('music.html')
   if (url.includes('aqua-obscura')) return fixture('album-aqua-obscura.html')
-  if (url.includes('/album/')) return fixture('album-planctophob-tern.html')
+  if (/\/(album|track)\//.test(url)) return fixture('album-planctophob-tern.html')
   if (url.includes('feeds/videos.xml')) return fixture('feed-zagarmusic.xml')
   throw new Error(`unexpected ${url}`)
 }
@@ -59,7 +59,7 @@ test('title filter applies only to its own channel, duplicates removed', async (
   await sync(fake, dir, config, 0)
   const videos = read(dir, 'videos.json')
   const all = fixture('feed-zagarmusic.xml').match(/<yt:videoId>/g)!.length
-  expect(videos).toHaveLength(Math.min(all, 12))
+  expect(videos).toHaveLength(all)
   expect(new Set(videos.map((v: { id: string }) => v.id)).size).toBe(videos.length)
 })
 
@@ -70,4 +70,18 @@ test('playlist replaces channels when set', async () => {
   await sync(spy, dir, { ...config, youtube: { ...config.youtube, playlistId: 'PL123' } }, 0)
   const feeds = urls.filter((u) => u.includes('feeds/videos.xml'))
   expect(feeds).toEqual(['https://www.youtube.com/feeds/videos.xml?playlist_id=PL123'])
+})
+
+test('videos the feed no longer returns stay, changed titles update', async () => {
+  const dir = outDir()
+  const old = { id: 'old-video-1', title: 'Old', published: '2020-06-05', thumb: 'https://i.ytimg.com/vi/old-video-1/hqdefault.jpg' }
+  await sync(fake, dir, config, 0)
+  const first = read(dir, 'videos.json')
+  const renamed = { ...first[0], title: 'Stale title' }
+  writeFileSync(join(dir, 'videos.json'), JSON.stringify([renamed, ...first.slice(1), old]))
+  await sync(fake, dir, config, 0)
+  const videos = read(dir, 'videos.json')
+  expect(videos.at(-1)).toEqual(old)
+  expect(videos[0].title).toBe(first[0].title)
+  expect(videos).toHaveLength(first.length + 1)
 })
