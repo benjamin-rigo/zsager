@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
     <a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a>
     <p>© {year} {site.title}</p>
   </div>
-  <ul class="flex gap-gutter">
+  <ul class="flex flex-wrap gap-x-gutter gap-y-tight">
     {links.map((l) => (
       <li><a href={l.href} {...linkAttrs(l.href)} class="font-display hover:underline">{l.label}</a></li>
     ))}
