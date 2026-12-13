@@ -140,12 +140,14 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 | `stagger` | 120 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
 | `reveal-start`, `reveal-range` | 0, 20vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: amint a képernyő aljára érnek, elkezdenek megjelenni, és `reveal-range` görgetés alatt érnek a helyükre (döntés 2026-12-13: a 25vh/50vh túl későn hozta be őket) (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
 | `stagger-hero` | 1600 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; ez a teljes belépés minden érkezéskor lefut, oldalváltással visszatérve is. Más oldalakon oldalváltáskor az első szakasz tartalma egyszerre úszik be |
+| `stagger-row` | 40 ms | a dátumsorok lépcsője: sok sor ér egyszerre a képernyőre, a 120 ms-os lépcsővel a 12. sor 2 s-ig várna (döntés 2026-12-13) |
 | `thumb-crop` | 1,03 | a videóbélyegkép alapnagyítása a saját keretén belül: levágja a YouTube-képek szélén futó vékony fekete csíkot; filmes képarányú videónál a `video-groups.json` `crop` mezője adja (pl. 1,125 = 2:1 kép) |
 | `thumb-hover` | 1,02 | a bélyegkép rámutatáskori nagyítása az alapnagyításhoz képest |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé; `data-reveal-from="right"` esetén jobbról balra (az About képe), `none` esetén csak áttűnés, mozgás nélkül (a hézag nélküli fotórács, különben rés látszik felette; döntés 2026-12-05) |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
 
-- **Megjelenés (`data-reveal`):** átlátszóból teljes, közben 24 px-t felfelé, egyszer. Az egyszerre képernyőre érő elemek sorban követik egymást (`stagger`). Ezt kapja: a szakaszcím sora, a kártyák, a dátumok soronként (az évcím a saját sorával együtt), a nyitórész szövege, gombja és portréja (ez utóbbi `slow`).
+- **Betöltéskor csak a képernyőn lévő elemek úsznak be időzítve; ami alatta van (egy hosszú első blokk, pl. a dátumlista vége is), görgetésre jelenik meg (döntés 2026-12-13).**
+- **Megjelenés (`data-reveal`):** átlátszóból teljes, közben 24 px-t felfelé, egyszer. Az egyszerre képernyőre érő elemek sorban követik egymást (`stagger`). Ezt kapja: a szakaszcím sora, a kártyák, a dátumok soronként (az évcím a saját sorával együtt, `stagger-row` lépcsővel), a nyitórész szövege, gombja és portréja (ez utóbbi `slow`).
 - **Rámutatás a borítón:** 2%-os nagyítás a saját keretén belül.
 - **Görgetés horgonyra:** oldalon belüli horgony sima görgetéssel (`scroll-behavior: smooth`).
 - **Oldalváltás:** a böngésző beépített áttűnése (`@view-transition`), szkript nélkül, `duration-reveal` hosszan.

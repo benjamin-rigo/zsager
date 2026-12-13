@@ -45,14 +45,11 @@ const { title, surface = 'dark' } = Astro.props
       const first = document.querySelector('main [data-reveal]')?.closest('main > *')
       const all = [...document.querySelectorAll('[data-reveal]')]
       const inView = (el: Element) => el.getBoundingClientRect().top < innerHeight
-      const atLoad = all.filter((el) => first?.contains(el) || inView(el))
+      // only what is on screen at load enters on load; the rest of a long first block (a dates list) enters with the scroll
+      const atLoad = all.filter(inView)
       const later = all.filter((el) => !atLoad.includes(el))
       atLoad.forEach((el) => {
-        if (first?.contains(el)) {
-          el.classList.add('reveal-intro')
-          return io.observe(el)
-        }
-        el.classList.add('in-view')
+        el.classList.add(first?.contains(el) ? 'reveal-intro' : 'in-view')
         ioAtLoad.observe(el)
       })
       sessionStorage.setItem('intro', '1')

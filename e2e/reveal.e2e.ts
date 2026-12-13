@@ -80,3 +80,27 @@ for (const arrival of ['load', 'navigation'] as const) {
     expect(lag).toBeGreaterThanOrEqual(1.6)
   })
 }
+
+test('the dates on screen at load are all shown within 1.5 seconds', async ({ page }) => {
+  await page.goto('/dates/')
+  await page.waitForTimeout(1500)
+  const faint = await page.$$eval('main li[data-reveal]', (els) =>
+    // rows wholly on screen; one peeking in at the bottom edge enters with the scroll
+    els.filter((e) => e.getBoundingClientRect().bottom < innerHeight && Number(getComputedStyle(e).opacity) < 1).length,
+  )
+  expect(faint).toBe(0)
+})
+
+test('after a fast scroll the dates in the upper part of the screen show at once', async ({ page }) => {
+  await page.goto('/dates/')
+  await page.waitForTimeout(1500)
+  await page.evaluate(() => scrollTo({ top: 3000, behavior: 'instant' }))
+  await page.waitForTimeout(300)
+  const faint = await page.$$eval('main li[data-reveal]', (els) =>
+    els.filter((e) => {
+      const r = e.getBoundingClientRect()
+      return r.top > 0 && r.bottom < innerHeight * 0.75 && Number(getComputedStyle(e).opacity) < 1
+    }).length,
+  )
+  expect(faint).toBe(0)
+})

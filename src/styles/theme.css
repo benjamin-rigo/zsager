@@ -78,6 +78,7 @@
   --duration-scroll: 2000ms;
   --stagger: 120ms;
   --stagger-hero: 1600ms;
+  --stagger-row: 40ms;
   --thumb-crop: 1.03;
   --thumb-hover: 1.02;
   --reveal-distance: 24px;
