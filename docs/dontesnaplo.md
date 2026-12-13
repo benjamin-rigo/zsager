@@ -64,6 +64,8 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Képhatás a borítókon (2026-12-13):** a borítók helyi másolatok, így a datamosh rajtuk is működik.
 - **Fotók (2026-12-13):** a nyitóoldali és az About-kép a Drive PICS mappájának eredetijeiből (AO-6, AO-3, fotó: Földi Ádám), ugyanazzal a kivágással.
 - **Lábléc-ikonok (2026-12-13):** a közösségi linkek Simple Icons márkajelek, 40 px-es célterülettel; az e-mail szöveg marad.
+- **Nyitóportré (2026-12-13):** az eredeti fotó teljes kivágása (4:5), felülre és az alak felé igazítva, hogy a menü a világos háttéren álljon, és 768 px-en se vágja le az arcot.
+- **Fizikai kiadások az aloldalon (2026-12-13):** asztali nézetben (lg) a leírás és a Listen gomb alatt, a borító mellett; kisebb kijelzőn a közreműködők után, mint eddig.
 
 ## Nyitott
 

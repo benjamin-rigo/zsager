@@ -1,7 +1,8 @@
 ---
 import Button from './Button.astro'
+import ReleaseEditions from './ReleaseEditions.astro'
 import site from '../content/site.json'
-import { editionExtras, releaseSections } from '../lib/release'
+import { releaseSections } from '../lib/release'
 import { linkAttrs, withBase } from '../lib/link'
 import type { ReleaseView } from '../lib/types'
 
@@ -12,8 +13,6 @@ const { release: r } = Astro.props
 const sections = releaseSections(r)
 const facts = sections.filter((s) => s === 'tracklist' || s === 'credits')
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(r.date))
-const price = (value: number, currency: string) =>
-  new Intl.NumberFormat('en', { style: 'currency', currency, minimumFractionDigits: 0 }).format(value)
 ---
 <!-- z-20: above the datamosh canvas, so its streaks run under the text -->
 <article class="z-20 grid gap-y-section px-page pt-group pb-section">
@@ -28,6 +27,8 @@ const price = (value: number, currency: string) =>
         {r.description.map((p) => <p class="text-lead">{p}</p>)}
       </div>
       <div><Button href={r.url}>{site.copy.listen}</Button></div>
+      <!-- on desktop the editions sit under the description; the copy below the facts serves smaller screens -->
+      {sections.includes('editions') && <ReleaseEditions release={r} class="hidden lg:flex" />}
     </div>
   </div>
 
@@ -54,26 +55,7 @@ const price = (value: number, currency: string) =>
     </div>
   )}
 
-  {sections.includes('editions') && (
-    <section data-reveal class="flex flex-col gap-related">
-      <h2 class="font-display text-heading">{site.copy.editions}</h2>
-      <ul class="grid gap-x-gutter gap-y-group sm:grid-cols-2 lg:grid-cols-4">
-        {r.physical.map((p) => {
-          const { mockup: m, copies } = editionExtras(r, p)
-          return (
-            <li class="flex flex-col items-start gap-related">
-              {m && <img src={withBase(m.image)} alt={m.alt} width="1600" height="1600" loading="lazy" class="aspect-square w-full object-cover" />}
-              <div class="flex flex-col gap-tight">
-                <p class="first-letter:uppercase">{p.name}</p>
-                <p class="text-muted-foreground">{[copies && `${copies} ${site.copy.copies}`, price(p.price, p.currency)].filter(Boolean).join(' · ')}</p>
-              </div>
-              <Button href={p.buyUrl} disabled={p.inStock ? undefined : site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )}
+  {sections.includes('editions') && <ReleaseEditions release={r} class="flex lg:hidden" />}
 
   {sections.includes('press') && (
     <section data-reveal class="flex flex-col gap-related">

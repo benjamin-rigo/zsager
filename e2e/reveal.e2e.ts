@@ -16,7 +16,8 @@ for (const path of pages) {
       document.getAnimations().every((a) => !(a.timeline instanceof DocumentTimeline) || a.playState === 'finished'),
     )
     const hidden = await page.$$eval('[data-reveal]', (els) =>
-      els.filter((e) => Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
+      // a copy hidden at this width (display: none) is not shown, so it does not count
+      els.filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
     )
     expect(hidden).toEqual([])
   })
@@ -41,4 +42,12 @@ test('content shown on load settles within 1.2 seconds', async ({ page }) => {
   await page.waitForTimeout(1200)
   const settling = await page.$$eval('.is-visible', (els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 1).length)
   expect(settling).toBe(0)
+})
+
+test('the editions copy shown after resizing to desktop becomes visible', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/releases/aqua-obscura/')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const editions = page.getByRole('heading', { name: 'Physical editions' }).locator('xpath=..')
+  await expect(editions).toHaveCSS('opacity', '1', { timeout: 2000 })
 })
