@@ -13,6 +13,7 @@ Zságer Balázs oldala. Astro, statikus, GitHub Pages. Az oldalt átadjuk Baláz
 - Rövid válaszok, magyarul. Egy téma egyszerre, a végén átnézés.
 - Minden munkamenet végén új sor a `docs/munkanaplo.md`-be (8 000 Ft/óra, fél órára felfelé kerekítve, az időt a munkamenet időbélyegei adják).
 - Hálózati parancs előtt mondd el, mit és miért. Push csak jóváhagyással.
+- Közvetlenül a `main`-en dolgozunk: nincs külön ág és pull request (döntés 2026-12-13). Commit a main-re, push jóváhagyás után.
 - Minden új fiók, kulcs, domain vagy külső szolgáltatás bekerül a `docs/atadas.md`-be.
 
 ## Semmi nincs beégetve
