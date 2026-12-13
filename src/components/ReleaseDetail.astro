@@ -17,7 +17,7 @@ const price = (value: number, currency: string) =>
 ---
 <!-- z-20: above the datamosh canvas, so its streaks run under the text -->
 <article class="z-20 grid gap-y-section px-page pt-group pb-section">
-  <div class="grid gap-x-gutter gap-y-group md:grid-cols-12 md:items-end">
+  <div class="grid gap-x-gutter gap-y-group md:grid-cols-12 md:items-start">
     <img data-reveal data-mosh src={withBase(`/covers/${r.slug}.jpg`)} alt={`${r.title} cover`} width="1200" height="1200" class="aspect-square w-full object-cover md:col-span-6 lg:col-span-5" />
     <div data-reveal class="flex flex-col gap-group md:col-span-6 lg:col-start-7">
       <div class="flex flex-col gap-row">

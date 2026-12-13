@@ -32,3 +32,16 @@ for (const path of ['/releases/', '/releases/aqua-obscura/', '/releases/exuvia/'
     expect(below).toBe(header)
   })
 }
+
+test('on wide screens the release title starts level with the cover', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop')
+  for (const width of [1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/releases/aqua-obscura/')
+    const [cover, title] = await page.evaluate(() => [
+      document.querySelector('article img')!.getBoundingClientRect().top,
+      document.querySelector('article h1')!.closest('[data-reveal]')!.getBoundingClientRect().top,
+    ])
+    expect(Math.round(title)).toBe(Math.round(cover))
+  }
+})
