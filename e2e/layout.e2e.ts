@@ -45,3 +45,16 @@ test('on wide screens the release title starts level with the cover', async ({ p
     expect(Math.round(title)).toBe(Math.round(cover))
   }
 })
+
+test('footer social links are named icons with a 40px target', async ({ page }) => {
+  await page.goto('/')
+  const links = page.locator('footer ul a')
+  await expect(links).toHaveCount(6)
+  for (const a of await links.all()) {
+    await expect(a).toHaveAccessibleName(/\S/)
+    await expect(a.locator('svg')).toHaveCount(1)
+    const box = (await a.boundingBox())!
+    expect(box.width).toBeGreaterThanOrEqual(40)
+    expect(box.height).toBeGreaterThanOrEqual(40)
+  }
+})

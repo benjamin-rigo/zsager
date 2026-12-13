@@ -63,6 +63,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Kiadvány-aloldal (2026-12-13):** B változat, felül borító és leírás, alatta teljes szélességű sorok; a cím a borító tetejével egy vonalban. Egyszámos kiadványnál nincs számlista.
 - **Képhatás a borítókon (2026-12-13):** a borítók helyi másolatok, így a datamosh rajtuk is működik.
 - **Fotók (2026-12-13):** a nyitóoldali és az About-kép a Drive PICS mappájának eredetijeiből (AO-6, AO-3, fotó: Földi Ádám), ugyanazzal a kivágással.
+- **Lábléc-ikonok (2026-12-13):** a közösségi linkek Simple Icons márkajelek, 40 px-es célterülettel; az e-mail szöveg marad.
 
 ## Nyitott
 

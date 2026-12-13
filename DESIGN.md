@@ -117,10 +117,11 @@ Balra a név (`heading`, a nyitóoldalra visz), jobbra a menü: About · Release
 
 ## Lábléc
 
-Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul `group` (32 / 48 / 64 px) (döntés 2026-12-05: alacsonyabb lábléc; előtte `section`); a lábléc előtti levegőt az utolsó szakasz alsó tere (`section`) adja. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg.
+Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul `group` (32 / 48 / 64 px) (döntés 2026-12-05: alacsonyabb lábléc; előtte `section`); a lábléc előtti levegőt az utolsó szakasz alsó tere (`section`) adja. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A közösségi linkek ikonok (döntés 2026-12-13): Simple Icons márkajel, `icon` (24 px) méretben, `control` (40 px) négyzetes célterületen, a nevük képernyőolvasónak `aria-label`; alapból 70% átlátszóság (#949494 a feketén, 7:1), rámutatásra teljes. A sor `tight`-tal kilóg, hogy az ikonok széle az oldalszéllel egy vonalban legyen. Az e-mail szöveg marad.
 
 ## Formák
 
+- **Ikon:** `icon` 24 px, a lábléc márkajelei.
 - **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, `label` szerep.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
