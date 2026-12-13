@@ -107,6 +107,7 @@ Balra a név (`heading`, a nyitóoldalra visz), jobbra a menü: About · Release
 
 ## Oldalak (döntés 2026-12-08)
 
+- **Felület:** ahol a fehér fejléc nem fotón ül (Releases, kiadvány-aloldal, Videos, Audiovisual, Dates), ott az egész oldal világos (`light`), hogy a fejléc és az oldal között ne legyen éles váltás. A nyitóoldal és az About marad: ott a fejléc a fotón ül. A lábléc mindenhol sötét (döntés 2026-12-13).
 - **Opening (`/`):** csak a nyitórész, alatta a lábléc.
 - **Releases:** szakaszcím, alatta a 6 borító a kiadványrácsban; kártya: borító, cím (`heading`), alatta `tight` távolságra „év · típus”. A kártya az aloldalra visz. Datamosh nincs.
 - **Kiadvány-aloldal:** mobilon egymás alatt: cím és típus, borító (md-n 6 hasáb), tartalom. lg-től egy sorban: cím 3 · tartalom 5 · borító 4 hasáb (döntés 2026-12-09: az egyenlő 4 · 4 · 4 helyett). Tartalom: leírás (`lead`, bekezdések között `row`), „Released” dátum és Listen gomb, majd a nem üres szakaszok (Credits, Tracklist, Physical editions, Press) `group` távolságra, címük `heading`. Fizikai kiadás: mockup (ha van, 1:1), név, „példányszám · ár”, vásárlás gomb; sm-től 2 oszlop. Sajtóidézet: idézet, alatta a forrás halványan.

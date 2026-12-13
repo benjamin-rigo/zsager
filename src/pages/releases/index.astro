@@ -7,10 +7,10 @@ import Footer from '../../components/Footer.astro'
 import site from '../../content/site.json'
 import { releaseViews } from '../../lib/releases-data'
 ---
-<Base title={site.copy.releases}>
+<Base title={site.copy.releases} surface="light">
   <Header />
   <main class="flex flex-1 flex-col">
-    <Section title={site.copy.releases} level={1}>
+    <Section surface="light" title={site.copy.releases} level={1}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
         {releaseViews.map((r) => <ReleaseCard release={r} />)}
       </div>
