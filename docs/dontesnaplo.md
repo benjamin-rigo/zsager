@@ -57,6 +57,12 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Fejléc mobilon:** az öt menüpont a név alatt, mert egy sorban 390 px-en nem fér el.
 - **Filmográfia:** 15 film, ahogy a Filmography.docx-ben.
 - **Címsorok:** minden oldalnak egy `h1` a címe; ahol nincs látható cím (nyitóoldal, About, Videos), ott csak képernyőolvasónak.
+- **Lábléc alatt nincs sáv (2026-12-13):** a képhatás vászna az oldal dobozába vágva, a tartalom kitölti a képernyőt, így az oldal mindig a lábléccel ér véget.
+- **Görgetéses megjelenés (2026-12-13):** a képernyő aljától indul, 20vh alatt, 0,8 s, 120 ms lépcső; a nyitóoldali hero lassú belépése marad.
+- **Fehér oldalak (2026-12-13):** ahol a fejléc fehér, az oldal is fehér (Releases, kiadvány-aloldal, Videos, Audiovisual, Dates), így nincs éles váltás.
+- **Kiadvány-aloldal (2026-12-13):** B változat, felül borító és leírás, alatta teljes szélességű sorok; a cím a borító tetejével egy vonalban. Egyszámos kiadványnál nincs számlista.
+- **Képhatás a borítókon (2026-12-13):** a borítók helyi másolatok, így a datamosh rajtuk is működik.
+- **Fotók (2026-12-13):** a nyitóoldali és az About-kép a Drive PICS mappájának eredetijeiből (AO-6, AO-3, fotó: Földi Ádám), ugyanazzal a kivágással.
 
 ## Nyitott
 
