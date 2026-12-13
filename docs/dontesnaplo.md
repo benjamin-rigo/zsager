@@ -69,6 +69,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Videóbélyegképek (2026-12-13):** a YouTube-képek szélén lévő fekete csík és filmes sáv nem látszik: a kártya kissé nagyítva vágja ki a képet, filmes képarányú videónál erősebben (`video-groups.json` → `crop`).
 - **Dátumok (2026-12-13):** soronként jelennek meg, nem évenként egy blokkban.
 - **Nyitórész mozgása (2026-12-13):** sokkal lassabb (4 s, 1,6 s lépcső), és visszatéréskor is a teljes belépés fut le.
+- **Számlista és közreműködők (2026-12-13):** asztali nézetben a borító alatt; egymás mellett a tartalmukhoz igazodva, kis közzel, nem fél-fél hasábban.
 
 ## Nyitott
 

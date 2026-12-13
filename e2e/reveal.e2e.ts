@@ -15,11 +15,13 @@ for (const path of pages) {
     await page.waitForFunction(() =>
       document.getAnimations().every((a) => !(a.timeline instanceof DocumentTimeline) || a.playState === 'finished'),
     )
-    const hidden = await page.$$eval('[data-reveal]', (els) =>
-      // a copy hidden at this width (display: none) is not shown, so it does not count
-      els.filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
-    )
-    expect(hidden).toEqual([])
+    // the home intro runs for seconds and may start after the check above, so poll until it ends
+    const hidden = () =>
+      page.$$eval('[data-reveal]', (els) =>
+        // a copy hidden at this width (display: none) is not shown, so it does not count
+        els.filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
+      )
+    await expect.poll(hidden, { timeout: 10_000 }).toEqual([])
   })
 }
 
