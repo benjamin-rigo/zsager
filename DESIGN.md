@@ -130,13 +130,13 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 
 | Token | Érték | Használat |
 |---|---|---|
-| `duration-reveal` | 1400 ms | megjelenés görgetésre |
+| `duration-reveal` | 800 ms | megjelenés görgetésre |
 | `duration-slow` | 2400 ms | a nyitórész portréja |
 | `duration-scroll` | 2000 ms | oldalon belüli ugrás lassú, lágyan induló és megálló görgetéssel |
 | `duration-page-out` | 400 ms | oldalváltás: a régi oldal ennyi alatt halványul el az új fölött; az új oldal alatta azonnal ott van, de az első szakasz tartalma még rejtve, és csak a régi oldal eltűnése után (`duration-page-out` késleltetéssel) úszik be `duration-reveal` alatt, így nincs szellemkép (két tartalom egymáson). A fejléc nem külön réteg: ahol a két oldal fejléce egyforma, ott magától állónak látszik, az About oldal átlátszó fejléce pedig nem ragad be fehérként (döntés 2026-12-05) |
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
-| `stagger` | 200 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
-| `reveal-start`, `reveal-range` | 25vh, 50vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: a képernyő aljától `reveal-start` magasságban kezdenek (betöltéskor így az első sor sem látszik), és `reveal-range` görgetés alatt érnek a helyükre (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
+| `stagger` | 120 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
+| `reveal-start`, `reveal-range` | 0, 20vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: amint a képernyő aljára érnek, elkezdenek megjelenni, és `reveal-range` görgetés alatt érnek a helyükre (döntés 2026-12-13: a 25vh/50vh túl későn hozta be őket) (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
 | `stagger-hero` | 900 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; a legelső belépéskor (böngészőfülenként) és minden újratöltéskor, oldalváltáskor viszont az első szakasz tartalma egyszerre úszik be |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé; `data-reveal-from="right"` esetén jobbról balra (az About képe), `none` esetén csak áttűnés, mozgás nélkül (a hézag nélküli fotórács, különben rés látszik felette; döntés 2026-12-05) |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |

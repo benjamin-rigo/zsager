@@ -11,10 +11,34 @@ for (const path of pages) {
       await page.waitForTimeout(150)
     }
     await page.evaluate(() => scrollTo(0, 0))
-    await page.waitForTimeout(1500)
+    // wait for every timed transition (not the scroll-linked ones) to finish
+    await page.waitForFunction(() =>
+      document.getAnimations().every((a) => !(a.timeline instanceof DocumentTimeline) || a.playState === 'finished'),
+    )
     const hidden = await page.$$eval('[data-reveal]', (els) =>
       els.filter((e) => Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
     )
     expect(hidden).toEqual([])
   })
 }
+
+test('an element is fully visible by the time it is a quarter screen above the bottom', async ({ page }) => {
+  await page.goto('/videos/')
+  const target = page.locator('.reveal-scroll').nth(1)
+  await page.waitForTimeout(500)
+  for (let i = 0; i < 40; i++) {
+    const top = await target.evaluate((e) => e.getBoundingClientRect().top / innerHeight)
+    if (top <= 0.75) break
+    await page.mouse.wheel(0, 60)
+    await page.waitForTimeout(30)
+  }
+  await page.waitForTimeout(100)
+  expect(Number(await target.evaluate((e) => getComputedStyle(e).opacity))).toBe(1)
+})
+
+test('content shown on load settles within 1.2 seconds', async ({ page }) => {
+  await page.goto('/releases/aqua-obscura/')
+  await page.waitForTimeout(1200)
+  const settling = await page.$$eval('.is-visible', (els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 1).length)
+  expect(settling).toBe(0)
+})

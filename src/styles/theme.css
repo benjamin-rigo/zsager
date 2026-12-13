@@ -68,16 +68,16 @@
   --dark-foreground: #d4d4d4;
   --dark-ring: #fafafa;
 
-  --duration-reveal: 1400ms;
+  --duration-reveal: 800ms;
   --duration-slow: 2400ms;
   --duration-hover: 700ms;
   --duration-page-out: 400ms;
   --duration-scroll: 2000ms;
-  --stagger: 200ms;
+  --stagger: 120ms;
   --stagger-hero: 900ms;
   --reveal-distance: 24px;
-  --reveal-start: 25vh;
-  --reveal-range: 50vh;
+  --reveal-start: 0px;
+  --reveal-range: 20vh;
   --grain-amount: 0.015;
   --mosh-block: 1;
   --mosh-range: 40;
