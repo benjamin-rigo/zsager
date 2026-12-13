@@ -106,3 +106,33 @@ test('the home menu sits on the light background above the portrait head', async
   const values = Object.values(shares)
   expect(Math.max(...values), JSON.stringify(shares)).toBeLessThan(Math.min(...values) * 2)
 })
+
+test('video thumbnails show no black bars at their edges', async ({ page }) => {
+  await page.goto('/videos/')
+  const sharp = (await import('sharp')).default
+  // these thumbnails carry letterbox bars or hairlines from YouTube; the card must crop them away.
+  // the brightest pixel of an edge line: 0-16 on a bar, 24+ on dark footage
+  const sides: Record<string, ('top' | 'bottom' | 'left' | 'right')[]> = {
+    'Solar Body': ['top', 'bottom'],
+    'God is Granular': ['top', 'bottom', 'left', 'right'],
+    'Live at Ozora': ['top', 'bottom'],
+    'Esik Eső feat. Дeva': ['top', 'bottom'],
+  }
+  const found: Record<string, number> = {}
+  for (const [title, edges] of Object.entries(sides)) {
+    const link = page.locator(`a[data-title="${title}"]`)
+    await link.scrollIntoViewIfNeeded()
+    await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-visible', 'is-revealed')))
+    await expect(link.locator('img')).toHaveJSProperty('complete', true)
+    await page.waitForTimeout(1200)
+    const { data, info } = await sharp(await link.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true })
+    const { width: w, height: h } = info
+    const line = (i: number, horizontal: boolean) =>
+      Math.max(...Array.from({ length: horizontal ? w : h }, (_, k) => data[horizontal ? i * w + k : k * w + i]))
+    for (const edge of edges) {
+      const i = { top: 0, bottom: h - 1, left: 0, right: w - 1 }[edge]
+      found[`${title} ${edge}`] = line(i, edge === 'top' || edge === 'bottom')
+    }
+  }
+  expect(Object.entries(found).filter(([, v]) => v <= 20), JSON.stringify(found)).toEqual([])
+})

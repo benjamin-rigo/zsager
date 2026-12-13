@@ -66,6 +66,9 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Lábléc-ikonok (2026-12-13):** a közösségi linkek Simple Icons márkajelek, 40 px-es célterülettel; az e-mail szöveg marad.
 - **Nyitóportré (2026-12-13):** az eredeti fotó teljes kivágása (4:5), felülre és az alak felé igazítva, hogy a menü a világos háttéren álljon, és 768 px-en se vágja le az arcot.
 - **Fizikai kiadások az aloldalon (2026-12-13):** asztali nézetben (lg) a leírás és a Listen gomb alatt, a borító mellett; kisebb kijelzőn a közreműködők után, mint eddig.
+- **Videóbélyegképek (2026-12-13):** a YouTube-képek szélén lévő fekete csík és filmes sáv nem látszik: a kártya kissé nagyítva vágja ki a képet, filmes képarányú videónál erősebben (`video-groups.json` → `crop`).
+- **Dátumok (2026-12-13):** soronként jelennek meg, nem évenként egy blokkban.
+- **Nyitórész mozgása (2026-12-13):** sokkal lassabb (4 s, 1,6 s lépcső), és visszatéréskor is a teljes belépés fut le.
 
 ## Nyitott
 

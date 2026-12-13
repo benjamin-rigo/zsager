@@ -6,10 +6,11 @@ interface Props {
   video: Video
   title?: string
   lowres?: boolean
+  crop?: number
   image?: { src: string; alt: string }
   heading?: 'h2' | 'h3'
 }
-const { video, lowres = false, image, heading: Heading = 'h3' } = Astro.props
+const { video, lowres = false, crop, image, heading: Heading = 'h3' } = Astro.props
 const title = Astro.props.title ?? video.title
 ---
 <article data-reveal class="flex flex-col gap-related">
@@ -27,7 +28,8 @@ const title = Astro.props.title ?? video.title
       width={lowres ? 480 : 1280}
       height={lowres ? 360 : 720}
       loading="lazy"
-      class="aspect-video w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102"
+      style={crop ? `--thumb-crop: ${crop}` : undefined}
+      class="thumb-crop aspect-video w-full object-cover transition-[scale] duration-hover ease-reveal"
     />
   </a>
   <div class="flex flex-col gap-tight">

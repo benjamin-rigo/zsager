@@ -71,12 +71,14 @@
   --dark-ring: #fafafa;
 
   --duration-reveal: 800ms;
-  --duration-slow: 2400ms;
+  --duration-slow: 4000ms;
   --duration-hover: 700ms;
   --duration-page-out: 400ms;
   --duration-scroll: 2000ms;
   --stagger: 120ms;
-  --stagger-hero: 900ms;
+  --stagger-hero: 1600ms;
+  --thumb-crop: 1.03;
+  --thumb-hover: 1.02;
   --reveal-distance: 24px;
   --reveal-start: 0px;
   --reveal-range: 20vh;
@@ -139,6 +141,14 @@
   }
 }
 
+/* YouTube thumbnails often carry hairlines or letterbox bars at their edges: the card crops them by scaling inside its clip */
+@utility thumb-crop {
+  scale: var(--thumb-crop);
+  :where(.group):hover & {
+    scale: calc(var(--thumb-crop) * var(--thumb-hover));
+  }
+}
+
 @utility duration-hover {
   transition-duration: var(--duration-hover);
 }
@@ -198,7 +208,8 @@
     translate: 0 0;
   }
 
-  .intro-seen [data-reveal].reveal-intro {
+  /* the home hero (slow) always plays its full entrance, even when coming back to the home page */
+  .intro-seen [data-reveal]:not([data-reveal="slow"]).reveal-intro {
     transition-duration: var(--duration-reveal);
     transition-delay: var(--duration-page-out);
   }
