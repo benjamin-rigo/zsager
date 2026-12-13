@@ -22,7 +22,7 @@ const rhythm = ['tight 8', 'row 12', 'related 16', 'gutter 16 / 24 / 32', 'group
 const shown = (releases as Release[]).slice(0, 4).map((r) => mergeRelease(r, (extras as ReleaseExtras)[r.slug]))
 ---
 <Base title="Design system">
-  <main>
+  <main class="flex flex-1 flex-col">
     <Section title="Typography" surface="light">
       <div class="flex flex-col gap-group">
         {roles.map((r) => (

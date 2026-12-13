@@ -13,10 +13,10 @@ import type { AvWork } from '../lib/types'
 const meta = (w: AvWork) => [w.with && `${site.copy.with} ${w.with}`, w.venue, w.year].filter(Boolean).join(' · ')
 const video = (id?: string) => videos.find((v) => v.id === id)
 ---
-<Base title={site.copy.audiovisual}>
+<Base title={site.copy.audiovisual} surface="light">
   <Header />
-  <main>
-    <Section title={site.copy.audiovisual} level={1}>
+  <main class="flex flex-1 flex-col">
+    <Section surface="light" title={site.copy.audiovisual} level={1}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
         {(works as AvWork[]).map((w) => {
           const v = video(w.video)

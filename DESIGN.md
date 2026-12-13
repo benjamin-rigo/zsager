@@ -79,7 +79,7 @@ Minden szakasz ugyanúgy épül (`Section`): fent egy sorban a cím és, ha van,
 | `section` | 64 / md 96 / lg 128 | szakasz teteje és alja (vázlat: ~137) |
 | `page` | 16 / md 24 / lg 64 | oldalszél |
 
-Nyitórész (döntés 2026-12-05): felépítése az About bemutatkozásáé. md-től két egyenlő fél, köztük `group`; balra a szöveg és a gomb függőlegesen középen (`px-page`, felül `header-offset`, alul `section`), jobbra a portré a kijelző jobb széléig, a lap tetejéig (a fejléc alá, a fejléc átlátszó, sötét szöveggel a világos képen) és a szakasz aljáig, a kép magassága `hero-height`, így a szakasz magassága a korábbi marad. Mobilon felül a portré teljes szélességben a fejléc mögött (9:10, `portrait-short`), alatta `group` távolságra a szöveg, alul `section`.
+Nyitórész (döntés 2026-12-05): felépítése az About bemutatkozásáé. md-től két egyenlő fél, köztük `group`; balra a szöveg és a gomb függőlegesen középen (`px-page`, felül `header-offset`, alul `section`), jobbra a portré a kijelző jobb széléig, a lap tetejéig (a fejléc alá, a fejléc átlátszó, sötét szöveggel a világos képen) és a szakasz aljáig, a nyitórész kitölti a fejléc és a lábléc közti teljes magasságot, a portré is ennyi magas (döntés 2026-12-13: a lábléc alá nem kerülhet üres sáv). Mobilon felül a portré teljes szélességben a fejléc mögött (9:10, `portrait-short`), alatta `group` távolságra a szöveg, alul `section`.
 
 ## Képek
 
@@ -107,19 +107,21 @@ Balra a név (`heading`, a nyitóoldalra visz), jobbra a menü: About · Release
 
 ## Oldalak (döntés 2026-12-08)
 
+- **Felület:** ahol a fehér fejléc nem fotón ül (Releases, kiadvány-aloldal, Videos, Audiovisual, Dates), ott az egész oldal világos (`light`), hogy a fejléc és az oldal között ne legyen éles váltás. A nyitóoldal és az About marad: ott a fejléc a fotón ül. A lábléc mindenhol sötét (döntés 2026-12-13).
 - **Opening (`/`):** csak a nyitórész, alatta a lábléc.
-- **Releases:** szakaszcím, alatta a 6 borító a kiadványrácsban; kártya: borító, cím (`heading`), alatta `tight` távolságra „év · típus”. A kártya az aloldalra visz. Datamosh nincs.
-- **Kiadvány-aloldal:** mobilon egymás alatt: cím és típus, borító (md-n 6 hasáb), tartalom. lg-től egy sorban: cím 3 · tartalom 5 · borító 4 hasáb (döntés 2026-12-09: az egyenlő 4 · 4 · 4 helyett). Tartalom: leírás (`lead`, bekezdések között `row`), „Released” dátum és Listen gomb, majd a nem üres szakaszok (Credits, Tracklist, Physical editions, Press) `group` távolságra, címük `heading`. Fizikai kiadás: mockup (ha van, 1:1), név, „példányszám · ár”, vásárlás gomb; sm-től 2 oszlop. Sajtóidézet: idézet, alatta a forrás halványan.
+- **Releases:** szakaszcím, alatta a 6 borító a kiadványrácsban; kártya: borító, cím (`heading`), alatta `tight` távolságra „év · típus”. A kártya az aloldalra visz. A borítón görgetéses képhatás (datamosh) van (döntés 2026-12-13, a terv szerint: a nagy képeken marad).
+- **Kiadvány-aloldal (döntés 2026-12-13, B változat):** felül a borító (md 6, lg 5 hasáb, datamosh-sal) és mellette a cím, alatta halványan „típus · dátum”, a leírás és a Listen gomb (md 6, lg a 7. hasábtól), felülre igazítva, így a cím a borító tetejével egy vonalban indul. Alatta `section` távolságra teljes szélességű sorok: számlista és közreműködők (lg 4 + 4 hasáb), fizikai kiadások (lg 4 oszlop), sajtó (lg 3 oszlop). Mobilon minden egymás alatt, a borító elöl. Ami üres, nem jelenik meg; az egyszámos kiadványnál a számlista sem, mert csak a címet ismételné. A tartalom `z-20`, a datamosh csíkjai a szöveg alatt futnak.
 - **Videos:** két szakasz (Music Videos, Live Videos) a videórácsban. Az előnézet a YouTube `maxresdefault` képe (1280×720), datamosh nélkül; ahol nincs ilyen, a `video-groups.json` `lowres` listája a kisebbet kéri (`npm run thumbs` ellenőrzi). A kiírt cím a `video-groups.json` `titles` listájából. Csak a `music` és `live` listán szereplő videó jelenik meg; az új feltöltést be kell sorolni (döntés 2026-12-09).
 - **Audiovisual:** szakaszcím, alatta a 6 munka a videórácsban: kép 16:9 (Balázs Audiovisual.docx-éből), cím, alatta `tight` távolságra halványan „with társalkotó · helyszín · év”. Ahol van videó, a kártya videókártya: a kép kattintásra helyben elindítja (döntés 2026-12-09).
 - **Dates:** az eseménytáblázat; a város a helyszín mögé kerül (a koncerttáblázatnak nincs várososzlopa), md-től: dátum 1, esemény 5, helyszín 4.
 
 ## Lábléc
 
-Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul `group` (32 / 48 / 64 px) (döntés 2026-12-05: alacsonyabb lábléc; előtte `section`); a lábléc előtti levegőt az utolsó szakasz alsó tere (`section`) adja. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg.
+Sötét felület, a fejléc párja: balra az e-mail (levélküldő link) és mellette a „© év név” sor (az év építéskor frissül), jobbra a linkek; mind Space Grotesk, `body` méret, mint a fejléc menüje (döntés 2026-12-04: az e-mail kisebb); mobilon egymás alatt, `related` távolsággal. Felül és alul `group` (32 / 48 / 64 px) (döntés 2026-12-05: alacsonyabb lábléc; előtte `section`); a lábléc előtti levegőt az utolsó szakasz alsó tere (`section`) adja. Üres linkek (pl. a még hiányzó Instagram) nem jelennek meg. A közösségi linkek ikonok (döntés 2026-12-13): Simple Icons márkajel, `icon` (24 px) méretben, `control` (40 px) négyzetes célterületen, a nevük képernyőolvasónak `aria-label`; alapból 70% átlátszóság (#949494 a feketén, 7:1), rámutatásra teljes. A sor `tight`-tal kilóg, hogy az ikonok széle az oldalszéllel egy vonalban legyen. Az e-mail szöveg marad.
 
 ## Formák
 
+- **Ikon:** `icon` 24 px, a lábléc márkajelei.
 - **Gomb (a vázlatból mérve):** szögletes, 2 px keret (`foreground`), 40 px magas (vázlat: 41), 16 px vízszintes belső tér, `label` szerep.
 - **Kép:** szögletes (a borító és a fotó tartalom, nem doboz).
 - **Konténer:** nincs keretes doboz; a csoportokat a térköz választja el.
@@ -130,15 +132,13 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 
 | Token | Érték | Használat |
 |---|---|---|
-| `duration-reveal` | 1400 ms | megjelenés görgetésre |
+| `duration-reveal` | 800 ms | megjelenés görgetésre |
 | `duration-slow` | 2400 ms | a nyitórész portréja |
 | `duration-scroll` | 2000 ms | oldalon belüli ugrás lassú, lágyan induló és megálló görgetéssel |
 | `duration-page-out` | 400 ms | oldalváltás: a régi oldal ennyi alatt halványul el az új fölött; az új oldal alatta azonnal ott van, de az első szakasz tartalma még rejtve, és csak a régi oldal eltűnése után (`duration-page-out` késleltetéssel) úszik be `duration-reveal` alatt, így nincs szellemkép (két tartalom egymáson). A fejléc nem külön réteg: ahol a két oldal fejléce egyforma, ott magától állónak látszik, az About oldal átlátszó fejléce pedig nem ragad be fehérként (döntés 2026-12-05) |
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
-| `stagger` | 200 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
-| `reveal-start`, `reveal-range` | 25vh, 50vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: a képernyő aljától `reveal-start` magasságban kezdenek (betöltéskor így az első sor sem látszik), és `reveal-range` görgetés alatt érnek a helyükre (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
-| `hero-image-max` | képernyőmagasság − fejléc − 2×`group` − `section` − cím − `gutter` (legalább 2×`section`) | md-től a nyitórész portréja legfeljebb ennyi magas (felül-alul vágva), a magassága a régi, többszakaszos főoldaléból maradt (2026-12-08 óta a nyitórész alatt csak a lábléc van); a nyitórész md-től felül-alul `group` (döntés 2026-12-04). Ami betöltéskor a képernyőn van, az betöltéskor jelenik meg, nem görgetésre |
-| `hero-height` | fejléc + 2×`group` + `hero-image-max` | md-től a nyitórész portréjának magassága (a fejléc alá is benyúlik); ugyanannyi, mint a régi nyitórész fejléccel együtt, (döntés 2026-12-05: a szekció magassága maradjon) |
+| `stagger` | 120 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
+| `reveal-start`, `reveal-range` | 0, 20vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: amint a képernyő aljára érnek, elkezdenek megjelenni, és `reveal-range` görgetés alatt érnek a helyükre (döntés 2026-12-13: a 25vh/50vh túl későn hozta be őket) (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
 | `stagger-hero` | 900 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; a legelső belépéskor (böngészőfülenként) és minden újratöltéskor, oldalváltáskor viszont az első szakasz tartalma egyszerre úszik be |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé; `data-reveal-from="right"` esetén jobbról balra (az About képe), `none` esetén csak áttűnés, mozgás nélkül (a hézag nélküli fotórács, különben rés látszik felette; döntés 2026-12-05) |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |

@@ -62,22 +62,23 @@
   --spacing-section: var(--section);
   --spacing-page: var(--page);
   --spacing-control: 40px;
+  --spacing-icon: 24px;
 }
 
 :root {
   --dark-foreground: #d4d4d4;
   --dark-ring: #fafafa;
 
-  --duration-reveal: 1400ms;
+  --duration-reveal: 800ms;
   --duration-slow: 2400ms;
   --duration-hover: 700ms;
   --duration-page-out: 400ms;
   --duration-scroll: 2000ms;
-  --stagger: 200ms;
+  --stagger: 120ms;
   --stagger-hero: 900ms;
   --reveal-distance: 24px;
-  --reveal-start: 25vh;
-  --reveal-range: 50vh;
+  --reveal-start: 0px;
+  --reveal-range: 20vh;
   --grain-amount: 0.015;
   --mosh-block: 1;
   --mosh-range: 40;
@@ -90,8 +91,6 @@
   /* mobile: the menu sits under the name */
   --header-height: calc(2 * var(--gutter) + 1.5rem + var(--spacing-row) + var(--body-leading));
   --header-offset: calc(var(--header-height) + var(--group));
-  --hero-image-max: max(2 * var(--section), 100svh - var(--header-height) - 2 * var(--group) - var(--section) - 2rem - var(--gutter));
-  --hero-height: calc(var(--header-height) + 2 * var(--group) + var(--hero-image-max));
 
   --body-size: 0.75rem;
   --lead-size: 0.875rem;

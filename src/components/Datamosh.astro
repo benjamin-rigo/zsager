@@ -70,8 +70,13 @@
     // underneath hide during the effect (`.moshing` in theme.css).
     // Not fixed: the browser scrolls the page ahead of our drawing, and a fixed canvas would lag behind the
     // images by a frame. A page-anchored canvas, a bit taller than the viewport, scrolls with them.
-    canvas.className = 'pointer-events-none invisible absolute left-0 top-0 z-0'
-    document.body.append(canvas)
+    // The clip box spans the page, not the viewport: the canvas, taller than the viewport, would otherwise
+    // hang below the footer on short pages and lengthen the page.
+    canvas.className = 'invisible absolute left-0 top-0'
+    const clip = document.createElement('div')
+    clip.className = 'pointer-events-none absolute inset-0 z-0 overflow-clip'
+    clip.append(canvas)
+    document.body.append(clip)
 
     const program = (vert: string, frag: string) => {
       const p = gl.createProgram()!

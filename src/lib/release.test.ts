@@ -22,9 +22,9 @@ test('omits empty sections', () => {
   expect(releaseSections(view)).toEqual(['tracklist'])
 })
 
-test('keeps the order credits, tracklist, editions, press', () => {
+test('keeps the order tracklist, credits, editions, press', () => {
   const full = { ...view, credits: [{ role: 'Mastered by', name: 'X' }], physical: [physical], press: [{ quote: 'Q', source: 'S' }] }
-  expect(releaseSections(full)).toEqual(['credits', 'tracklist', 'editions', 'press'])
+  expect(releaseSections(full)).toEqual(['tracklist', 'credits', 'editions', 'press'])
 })
 
 test('packageId reads the Bandcamp package id from the buy link', () => {
@@ -38,4 +38,9 @@ test('an edition finds its mockup and copies by package id, even after Bandcamp 
     type: 'LP', credits: [], press: [], mockups: [{ package: 'p42', image: '/m.jpg', alt: 'M' }], copies: { p42: 100 },
   })
   expect(editionExtras(r, renamed)).toEqual({ mockup: { package: 'p42', image: '/m.jpg', alt: 'M' }, copies: 100 })
+})
+
+test('a single whose only track is the title gets no tracklist', () => {
+  const single = { ...view, title: 'Exuvia', tracks: ['Exuvia'] }
+  expect(releaseSections(single)).not.toContain('tracklist')
 })

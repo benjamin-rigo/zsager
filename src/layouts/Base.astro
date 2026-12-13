@@ -22,7 +22,7 @@ const { title, surface = 'dark' } = Astro.props
       if (!reload && sessionStorage.getItem('intro')) document.documentElement.classList.add('intro-seen')
     </script>
   </head>
-  <body data-surface={surface}>
+  <body data-surface={surface} class="relative flex min-h-svh flex-col">
     <slot />
     {site.datamosh && <Datamosh />}
     <script>

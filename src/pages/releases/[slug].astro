@@ -10,9 +10,9 @@ export const getStaticPaths = () => releaseViews.map((release) => ({ params: { s
 
 const { release } = Astro.props as { release: ReleaseView }
 ---
-<Base title={release.title}>
+<Base title={release.title} surface="light">
   <Header />
-  <main>
+  <main class="flex flex-1 flex-col">
     <ReleaseDetail release={release} />
   </main>
   <Footer />

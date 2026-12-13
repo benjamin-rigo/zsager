@@ -14,11 +14,14 @@ export const mergeRelease = (r: Release, extra?: ReleaseExtra): ReleaseView => (
 
 export type ReleaseSection = 'credits' | 'tracklist' | 'editions' | 'press'
 
+// a single's one track only repeats the title, so it gets no tracklist
+const isTitleOnly = (r: ReleaseView) => r.tracks.length === 1 && r.tracks[0] === r.title
+
 export const releaseSections = (r: ReleaseView): ReleaseSection[] =>
   (
     [
+      ['tracklist', isTitleOnly(r) ? [] : r.tracks],
       ['credits', r.credits],
-      ['tracklist', r.tracks],
       ['editions', r.physical],
       ['press', r.press],
     ] as const

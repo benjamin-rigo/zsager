@@ -11,14 +11,14 @@ import { groupVideos } from '../lib/videos'
 
 const { music, live } = groupVideos(videos, groups)
 ---
-<Base title={site.copy.videos}>
+<Base title={site.copy.videos} surface="light">
   <Header />
-  <main>
+  <main class="flex flex-1 flex-col">
     <h1 class="sr-only">{site.copy.videos}</h1>
-    <Section title={site.copy.musicVideos}>
+    <Section surface="light" title={site.copy.musicVideos}>
       <VideoGrid videos={music} />
     </Section>
-    <Section title={site.copy.liveVideos}>
+    <Section surface="light" title={site.copy.liveVideos}>
       <VideoGrid videos={live} />
     </Section>
   </main>
