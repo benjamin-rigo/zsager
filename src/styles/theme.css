@@ -64,6 +64,7 @@
   --spacing-page: var(--page);
   --spacing-control: 40px;
   --spacing-icon: 24px;
+  --icon-stroke: 1.5px;
 }
 
 :root {

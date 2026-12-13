@@ -1,11 +1,12 @@
 ---
-import * as icons from 'simple-icons'
+import outline from '@tabler/icons/tabler-nodes-outline.json'
 import { linkAttrs } from '../lib/link'
 import site from '../content/site.json'
 
 const links = site.links.filter((l) => l.href)
 const year = new Date().getFullYear()
-const icon = (label: string) => Object.values(icons).find((i) => i.title === label)!
+const nodes: Record<string, (string | { d: string })[][]> = outline
+const paths = (label: string) => nodes[`brand-${label.toLowerCase()}`].map(([, a]) => (a as { d: string }).d)
 ---
 <footer data-surface="dark" class="flex flex-col gap-related bg-background px-page py-group text-foreground md:flex-row md:items-center md:justify-between">
   <div class="flex flex-wrap gap-x-gutter gap-y-tight font-display">
@@ -16,7 +17,9 @@ const icon = (label: string) => Object.values(icons).find((i) => i.title === lab
     {links.map((l) => (
       <li>
         <a href={l.href} {...linkAttrs(l.href)} aria-label={l.label} class="flex size-control items-center justify-center opacity-70 transition-opacity hover:opacity-100">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="size-icon fill-current"><path d={icon(l.label).path} /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" class="size-icon fill-none stroke-current stroke-(length:--icon-stroke)">
+            {paths(l.label).map((d) => <path d={d} />)}
+          </svg>
         </a>
       </li>
     ))}

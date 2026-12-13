@@ -136,3 +136,14 @@ test('video thumbnails show no black bars at their edges', async ({ page }) => {
   }
   expect(Object.entries(found).filter(([, v]) => v <= 20), JSON.stringify(found)).toEqual([])
 })
+
+test('the footer icons are outlines, not filled shapes', async ({ page }) => {
+  await page.goto('/')
+  const icons = page.locator('footer ul svg')
+  await expect(icons).toHaveCount(6)
+  const styles = await icons.evaluateAll((els) => els.map((e) => [getComputedStyle(e).fill, getComputedStyle(e).stroke]))
+  for (const [fill, stroke] of styles) {
+    expect(fill).toBe('none')
+    expect(stroke).not.toBe('none')
+  }
+})
