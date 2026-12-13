@@ -79,7 +79,7 @@ Minden szakasz ugyanúgy épül (`Section`): fent egy sorban a cím és, ha van,
 | `section` | 64 / md 96 / lg 128 | szakasz teteje és alja (vázlat: ~137) |
 | `page` | 16 / md 24 / lg 64 | oldalszél |
 
-Nyitórész (döntés 2026-12-05): felépítése az About bemutatkozásáé. md-től két egyenlő fél, köztük `group`; balra a szöveg és a gomb függőlegesen középen (`px-page`, felül `header-offset`, alul `section`), jobbra a portré a kijelző jobb széléig, a lap tetejéig (a fejléc alá, a fejléc átlátszó, sötét szöveggel a világos képen) és a szakasz aljáig, a kép magassága `hero-height`, így a szakasz magassága a korábbi marad. Mobilon felül a portré teljes szélességben a fejléc mögött (9:10, `portrait-short`), alatta `group` távolságra a szöveg, alul `section`.
+Nyitórész (döntés 2026-12-05): felépítése az About bemutatkozásáé. md-től két egyenlő fél, köztük `group`; balra a szöveg és a gomb függőlegesen középen (`px-page`, felül `header-offset`, alul `section`), jobbra a portré a kijelző jobb széléig, a lap tetejéig (a fejléc alá, a fejléc átlátszó, sötét szöveggel a világos képen) és a szakasz aljáig, a nyitórész kitölti a fejléc és a lábléc közti teljes magasságot, a portré is ennyi magas (döntés 2026-12-13: a lábléc alá nem kerülhet üres sáv). Mobilon felül a portré teljes szélességben a fejléc mögött (9:10, `portrait-short`), alatta `group` távolságra a szöveg, alul `section`.
 
 ## Képek
 
@@ -137,8 +137,6 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
 | `stagger` | 200 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
 | `reveal-start`, `reveal-range` | 25vh, 50vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: a képernyő aljától `reveal-start` magasságban kezdenek (betöltéskor így az első sor sem látszik), és `reveal-range` görgetés alatt érnek a helyükre (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
-| `hero-image-max` | képernyőmagasság − fejléc − 2×`group` − `section` − cím − `gutter` (legalább 2×`section`) | md-től a nyitórész portréja legfeljebb ennyi magas (felül-alul vágva), a magassága a régi, többszakaszos főoldaléból maradt (2026-12-08 óta a nyitórész alatt csak a lábléc van); a nyitórész md-től felül-alul `group` (döntés 2026-12-04). Ami betöltéskor a képernyőn van, az betöltéskor jelenik meg, nem görgetésre |
-| `hero-height` | fejléc + 2×`group` + `hero-image-max` | md-től a nyitórész portréjának magassága (a fejléc alá is benyúlik); ugyanannyi, mint a régi nyitórész fejléccel együtt, (döntés 2026-12-05: a szekció magassága maradjon) |
 | `stagger-hero` | 900 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; a legelső belépéskor (böngészőfülenként) és minden újratöltéskor, oldalváltáskor viszont az első szakasz tartalma egyszerre úszik be |
 | `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé; `data-reveal-from="right"` esetén jobbról balra (az About képe), `none` esetén csak áttűnés, mozgás nélkül (a hézag nélküli fotórács, különben rés látszik felette; döntés 2026-12-05) |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |

@@ -15,7 +15,7 @@ const video = (id?: string) => videos.find((v) => v.id === id)
 ---
 <Base title={site.copy.audiovisual}>
   <Header />
-  <main>
+  <main class="flex flex-1 flex-col">
     <Section title={site.copy.audiovisual} level={1}>
       <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
         {(works as AvWork[]).map((w) => {
