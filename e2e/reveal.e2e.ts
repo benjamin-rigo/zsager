@@ -15,11 +15,13 @@ for (const path of pages) {
     await page.waitForFunction(() =>
       document.getAnimations().every((a) => !(a.timeline instanceof DocumentTimeline) || a.playState === 'finished'),
     )
-    const hidden = await page.$$eval('[data-reveal]', (els) =>
-      // a copy hidden at this width (display: none) is not shown, so it does not count
-      els.filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
-    )
-    expect(hidden).toEqual([])
+    // the home intro runs for seconds and may start after the check above, so poll until it ends
+    const hidden = () =>
+      page.$$eval('[data-reveal]', (els) =>
+        // a copy hidden at this width (display: none) is not shown, so it does not count
+        els.filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1).map((e) => e.className),
+      )
+    await expect.poll(hidden, { timeout: 10_000 }).toEqual([])
   })
 }
 
@@ -51,3 +53,30 @@ test('the editions copy shown after resizing to desktop becomes visible', async 
   const editions = page.getByRole('heading', { name: 'Physical editions' }).locator('xpath=..')
   await expect(editions).toHaveCSS('opacity', '1', { timeout: 2000 })
 })
+
+test('the dates appear row by row, not as one block per year', async ({ page }) => {
+  await page.goto('/dates/')
+  await page.waitForTimeout(300)
+  const rows = page.locator('main li')
+  await expect(rows.first()).toHaveAttribute('data-reveal')
+  const delays = await rows.evaluateAll((els) =>
+    els.filter((e) => e.classList.contains('is-visible')).slice(0, 4).map((e) => parseFloat(getComputedStyle(e).transitionDelay)),
+  )
+  expect(delays.length).toBe(4)
+  for (let i = 1; i < delays.length; i++) expect(delays[i]).toBeGreaterThan(delays[i - 1])
+})
+
+for (const arrival of ['load', 'navigation'] as const) {
+  test(`the home intro enters slowly on ${arrival}`, async ({ page }) => {
+    if (arrival === 'navigation') {
+      await page.goto('/about/')
+      await page.getByRole('link', { name: 'zsagerbalazs' }).first().click()
+      await page.waitForURL(/\/$/)
+    } else await page.goto('/')
+    const portrait = page.locator('main [data-reveal="slow"]').filter({ has: page.locator('img') })
+    const text = page.locator('main p[data-reveal="slow"]')
+    expect(parseFloat(await portrait.evaluate((e) => getComputedStyle(e).transitionDuration))).toBeGreaterThanOrEqual(4)
+    const lag = await text.evaluate((e) => parseFloat(getComputedStyle(e).transitionDelay))
+    expect(lag).toBeGreaterThanOrEqual(1.6)
+  })
+}

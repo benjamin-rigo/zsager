@@ -63,9 +63,13 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Kiadvány-aloldal (2026-12-13):** B változat, felül borító és leírás, alatta teljes szélességű sorok; a cím a borító tetejével egy vonalban. Egyszámos kiadványnál nincs számlista.
 - **Képhatás a borítókon (2026-12-13):** a borítók helyi másolatok, így a datamosh rajtuk is működik.
 - **Fotók (2026-12-13):** a nyitóoldali és az About-kép a Drive PICS mappájának eredetijeiből (AO-6, AO-3, fotó: Földi Ádám), ugyanazzal a kivágással.
-- **Lábléc-ikonok (2026-12-13):** a közösségi linkek Simple Icons márkajelek, 40 px-es célterülettel; az e-mail szöveg marad.
+- **Lábléc-ikonok (2026-12-13):** a közösségi linkek körvonalas márkajelek (Tabler Icons; a kitöltött Simple Icons helyett), 40 px-es célterülettel; az e-mail szöveg marad.
 - **Nyitóportré (2026-12-13):** az eredeti fotó teljes kivágása (4:5), felülre és az alak felé igazítva, hogy a menü a világos háttéren álljon, és 768 px-en se vágja le az arcot.
 - **Fizikai kiadások az aloldalon (2026-12-13):** asztali nézetben (lg) a leírás és a Listen gomb alatt, a borító mellett; kisebb kijelzőn a közreműködők után, mint eddig.
+- **Videóbélyegképek (2026-12-13):** a YouTube-képek szélén lévő fekete csík és filmes sáv nem látszik: a kártya kissé nagyítva vágja ki a képet, filmes képarányú videónál erősebben (`video-groups.json` → `crop`).
+- **Dátumok (2026-12-13):** soronként jelennek meg, nem évenként egy blokkban.
+- **Nyitórész mozgása (2026-12-13):** sokkal lassabb (4 s, 1,6 s lépcső), és visszatéréskor is a teljes belépés fut le.
+- **Számlista és közreműködők (2026-12-13):** asztali nézetben a borító alatt; egymás mellett a tartalmukhoz igazodva, kis közzel, nem fél-fél hasábban.
 
 ## Nyitott
 

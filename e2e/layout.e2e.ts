@@ -79,8 +79,46 @@ test('on desktop the physical editions sit under the release description', async
   ])
   expect(heading!.x).toBeCloseTo(lead!.x, 0)
   expect(heading!.y).toBeGreaterThan(listen!.y + listen!.height)
-  const tracklist = await page.getByRole('heading', { name: 'Tracklist' }).boundingBox()
-  expect(heading!.y).toBeLessThan(tracklist!.y)
+})
+
+test('on desktop the tracklist and credits sit under the cover', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop')
+  await page.goto('/releases/aqua-obscura/')
+  const cover = (await page.getByRole('img', { name: /cover/ }).boundingBox())!
+  for (const name of ['Tracklist', 'Credits']) {
+    const heading = page.getByRole('heading', { name })
+    await expect(heading).toHaveCount(1)
+    const box = (await heading.boundingBox())!
+    expect(box.y, name).toBeGreaterThan(cover.y + cover.height)
+    expect(box.x + box.width, name).toBeLessThanOrEqual(cover.x + cover.width)
+  }
+})
+
+test('the credits follow the tracklist at group distance, not half a column away', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop')
+  await page.goto('/releases/aqua-obscura/')
+  const gap = await page.evaluate(() => {
+    const visible = [...document.querySelectorAll('section')].filter((s) => s.checkVisibility())
+    const tracklist = visible.find((s) => s.querySelector('h2')?.textContent === 'Tracklist')!
+    const credits = visible.find((s) => s.querySelector('h2')?.textContent === 'Credits')!
+    const textRight = Math.max(...[...tracklist.querySelectorAll('h2, li')].map((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return range.getBoundingClientRect().right
+    }))
+    const group = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--group'))
+    return { gap: credits.getBoundingClientRect().left - textRight, group }
+  })
+  expect(gap.gap).toBeLessThanOrEqual(gap.group + 1)
+})
+
+test('on mobile the tracklist follows the listen button', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile')
+  await page.goto('/releases/aqua-obscura/')
+  const tracklist = page.getByRole('heading', { name: 'Tracklist' })
+  await expect(tracklist).toHaveCount(1)
+  const listen = (await page.getByRole('link', { name: /listen on bandcamp/i }).boundingBox())!
+  expect((await tracklist.boundingBox())!.y).toBeGreaterThan(listen.y + listen.height)
 })
 
 test('on mobile the physical editions follow the credits', async ({ page }, info) => {
@@ -105,4 +143,45 @@ test('the home menu sits on the light background above the portrait head', async
   }
   const values = Object.values(shares)
   expect(Math.max(...values), JSON.stringify(shares)).toBeLessThan(Math.min(...values) * 2)
+})
+
+test('video thumbnails show no black bars at their edges', async ({ page }) => {
+  await page.goto('/videos/')
+  const sharp = (await import('sharp')).default
+  // these thumbnails carry letterbox bars or hairlines from YouTube; the card must crop them away.
+  // the brightest pixel of an edge line: 0-16 on a bar, 24+ on dark footage
+  const sides: Record<string, ('top' | 'bottom' | 'left' | 'right')[]> = {
+    'Solar Body': ['top', 'bottom'],
+    'God is Granular': ['top', 'bottom', 'left', 'right'],
+    'Live at Ozora': ['top', 'bottom'],
+    'Esik Eső feat. Дeva': ['top', 'bottom'],
+  }
+  const found: Record<string, number> = {}
+  for (const [title, edges] of Object.entries(sides)) {
+    const link = page.locator(`a[data-title="${title}"]`)
+    await link.scrollIntoViewIfNeeded()
+    await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-visible', 'is-revealed')))
+    await expect(link.locator('img')).toHaveJSProperty('complete', true)
+    await page.waitForTimeout(1200)
+    const { data, info } = await sharp(await link.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true })
+    const { width: w, height: h } = info
+    const line = (i: number, horizontal: boolean) =>
+      Math.max(...Array.from({ length: horizontal ? w : h }, (_, k) => data[horizontal ? i * w + k : k * w + i]))
+    for (const edge of edges) {
+      const i = { top: 0, bottom: h - 1, left: 0, right: w - 1 }[edge]
+      found[`${title} ${edge}`] = line(i, edge === 'top' || edge === 'bottom')
+    }
+  }
+  expect(Object.entries(found).filter(([, v]) => v <= 20), JSON.stringify(found)).toEqual([])
+})
+
+test('the footer icons are outlines, not filled shapes', async ({ page }) => {
+  await page.goto('/')
+  const icons = page.locator('footer ul svg')
+  await expect(icons).toHaveCount(6)
+  const styles = await icons.evaluateAll((els) => els.map((e) => [getComputedStyle(e).fill, getComputedStyle(e).stroke]))
+  for (const [fill, stroke] of styles) {
+    expect(fill).toBe('none')
+    expect(stroke).not.toBe('none')
+  }
 })

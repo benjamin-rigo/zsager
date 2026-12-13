@@ -57,6 +57,7 @@ export interface VideoGroups {
   live: string[]
   audiovisual: string[]
   lowres: string[]
+  crop: Record<string, number>
   titles: Record<string, string>
 }
 
