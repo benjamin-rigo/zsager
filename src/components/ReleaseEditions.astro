@@ -1,0 +1,33 @@
+---
+import Button from './Button.astro'
+import site from '../content/site.json'
+import { editionExtras } from '../lib/release'
+import { withBase } from '../lib/link'
+import type { ReleaseView } from '../lib/types'
+
+interface Props {
+  release: ReleaseView
+  class?: string
+}
+const { release: r, class: className } = Astro.props
+const price = (value: number, currency: string) =>
+  new Intl.NumberFormat('en', { style: 'currency', currency, minimumFractionDigits: 0 }).format(value)
+---
+<section data-reveal class:list={['flex-col gap-related', className]}>
+  <h2 class="font-display text-heading">{site.copy.editions}</h2>
+  <ul class="grid gap-x-gutter gap-y-group sm:grid-cols-2">
+    {r.physical.map((p) => {
+      const { mockup: m, copies } = editionExtras(r, p)
+      return (
+        <li class="flex flex-col items-start gap-related">
+          {m && <img src={withBase(m.image)} alt={m.alt} width="1600" height="1600" loading="lazy" class="aspect-square w-full object-cover" />}
+          <div class="flex flex-col gap-tight">
+            <p class="first-letter:uppercase">{p.name}</p>
+            <p class="text-muted-foreground">{[copies && `${copies} ${site.copy.copies}`, price(p.price, p.currency)].filter(Boolean).join(' · ')}</p>
+          </div>
+          <Button href={p.buyUrl} disabled={p.inStock ? undefined : site.copy.soldOut}>{site.copy.buyOnBandcamp}</Button>
+        </li>
+      )
+    })}
+  </ul>
+</section>

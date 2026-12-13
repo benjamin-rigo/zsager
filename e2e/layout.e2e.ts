@@ -58,3 +58,51 @@ test('footer social links are named icons with a 40px target', async ({ page }) 
     expect(box.height).toBeGreaterThanOrEqual(40)
   }
 })
+
+test('the home portrait keeps the original photo framing', async ({ page }) => {
+  await page.goto('/')
+  const img = page.locator('main img[data-mosh]')
+  await expect(img).toHaveJSProperty('complete', true)
+  const ratio = await img.evaluate((i: HTMLImageElement) => i.naturalWidth / i.naturalHeight)
+  expect(ratio).toBeCloseTo(5504 / 6847, 2)
+})
+
+test('on desktop the physical editions sit under the release description', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop')
+  await page.goto('/releases/aqua-obscura/')
+  const editions = page.getByRole('heading', { name: 'Physical editions' })
+  await expect(editions).toHaveCount(1)
+  const [lead, listen, heading] = await Promise.all([
+    page.locator('article .text-lead').first().boundingBox(),
+    page.getByRole('link', { name: /listen on bandcamp/i }).boundingBox(),
+    editions.boundingBox(),
+  ])
+  expect(heading!.x).toBeCloseTo(lead!.x, 0)
+  expect(heading!.y).toBeGreaterThan(listen!.y + listen!.height)
+  const tracklist = await page.getByRole('heading', { name: 'Tracklist' }).boundingBox()
+  expect(heading!.y).toBeLessThan(tracklist!.y)
+})
+
+test('on mobile the physical editions follow the credits', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile')
+  await page.goto('/releases/aqua-obscura/')
+  const editions = page.getByRole('heading', { name: 'Physical editions' })
+  await expect(editions).toHaveCount(1)
+  const credits = await page.getByRole('heading', { name: 'Credits' }).boundingBox()
+  expect((await editions.boundingBox())!.y).toBeGreaterThan(credits!.y)
+})
+
+test('the home menu sits on the light background above the portrait head', async ({ page }) => {
+  await page.goto('/')
+  await page.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' })
+  await page.waitForTimeout(4000)
+  const sharp = (await import('sharp')).default
+  // share of dark pixels in each menu link's box: the text alone gives about the same for every link, dark hair behind one raises it
+  const shares: Record<string, number> = {}
+  for (const link of await page.locator('header nav a').all()) {
+    const { data } = await sharp(await link.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true })
+    shares[(await link.textContent())!.trim()] = data.filter((v) => v < 80).length / data.length
+  }
+  const values = Object.values(shares)
+  expect(Math.max(...values), JSON.stringify(shares)).toBeLessThan(Math.min(...values) * 2)
+})
