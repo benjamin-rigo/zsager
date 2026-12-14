@@ -71,7 +71,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Nyitórész mozgása (2026-12-13):** sokkal lassabb (4 s, 1,6 s lépcső), és visszatéréskor is a teljes belépés fut le.
 - **Számlista és közreműködők (2026-12-13):** asztali nézetben a borító alatt; egymás mellett a tartalmukhoz igazodva, kis közzel, nem fél-fél hasábban.
 - **Dátumok betöltése (2026-12-13):** a sorok 40 ms-os lépcsővel jelennek meg (1 s alatt mind); a képernyő alatti sorok görgetésre, azonnal, nem sorban várakozva.
-- **Nyitórész szövege (2026-12-14):** a portré után 1 s-mal jön (1,6 s helyett); a lassú, 4 s-os beúszás marad.
+- **Nyitórész szövege (2026-12-14):** szinte együtt jön a portréval, 0,3 s-mal utána (előbb 1,6 s, majd 1 s volt, mindkettő késő); a lassú, 4 s-os beúszás marad.
 - **Releases (2026-12-14):** asztali nézetben 4 borító egy sorban.
 
 ## Nyitott

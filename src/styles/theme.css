@@ -77,7 +77,7 @@
   --duration-page-out: 400ms;
   --duration-scroll: 2000ms;
   --stagger: 120ms;
-  --stagger-hero: 1000ms;
+  --stagger-hero: 300ms;
   --stagger-row: 40ms;
   --thumb-crop: 1.03;
   --thumb-hover: 1.02;

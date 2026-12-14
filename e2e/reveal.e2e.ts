@@ -77,9 +77,9 @@ for (const arrival of ['load', 'navigation'] as const) {
     const text = page.locator('main p[data-reveal="slow"]')
     expect(parseFloat(await portrait.evaluate((e) => getComputedStyle(e).transitionDuration))).toBeGreaterThanOrEqual(4)
     const lag = await text.evaluate((e) => parseFloat(getComputedStyle(e).transitionDelay))
-    // the text follows the portrait soon (decision 2026-12-14: 1.6 s felt late), still as its own step
-    expect(lag).toBeGreaterThanOrEqual(0.5)
-    expect(lag).toBeLessThanOrEqual(1)
+    // the text follows the portrait almost at once (decisions 2026-12-14: 1.6 s, then 1 s felt late), still after it
+    expect(lag).toBeGreaterThan(0)
+    expect(lag).toBeLessThanOrEqual(0.3)
   })
 }
 
