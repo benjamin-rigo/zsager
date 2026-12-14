@@ -74,6 +74,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Nyitórész szövege (2026-12-14):** szinte együtt jön a portréval, 0,3 s-mal utána (előbb 1,6 s, majd 1 s volt, mindkettő késő); a lassú, 4 s-os beúszás marad.
 - **Releases (2026-12-14):** asztali nézetben 4 borító egy sorban.
 - **Világosítás a fotók tetején (2026-12-14):** kipróbáltuk (fehér, 40%, a menü mögött), de görgetéskor eltűnt, ezért levettük. A nyitó- és az About-kép a menü mögött nincs világosítva.
+- **About-kép (2026-12-14):** új fotó (`240307 ADM PHO ZAGAR30796.jpg`, Drive), bokeh-s fények mögött; négyzetes kivágás, az alak középen. A menü fátyol nélkül is jobban olvasható rajta, mint a régin.
 
 ## Nyitott
 
