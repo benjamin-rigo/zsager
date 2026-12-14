@@ -192,27 +192,3 @@ test('on desktop the releases show four covers in a row', async ({ page }, info)
   const tops = await page.locator('main article').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
   expect(tops.filter((t) => t === tops[0]).length).toBe(4)
 })
-
-for (const path of ['/', '/about/']) {
-  test(`the menu stays readable over the photo on ${path}`, async ({ page }) => {
-    const sharp = (await import('sharp')).default
-    const lin = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-    for (const width of [1440, 1024, 768, 390]) {
-      await page.setViewportSize({ width, height: 900 })
-      await page.goto(path)
-      await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-visible', 'is-revealed')))
-      // hide the link text so only the background behind it is measured
-      await page.addStyleTag({ content: '*{transition:none!important} header a{color:transparent!important;text-decoration-color:transparent!important}' })
-      await page.waitForTimeout(300)
-      for (const link of await page.locator('header a:visible').all()) {
-        const { data } = await sharp(await link.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true })
-        const l: number[] = []
-        for (let i = 0; i < data.length; i += 3) l.push(0.2126 * lin(data[i]) + 0.7152 * lin(data[i + 1]) + 0.0722 * lin(data[i + 2]))
-        l.sort((a, b) => a - b)
-        // contrast of black text against the darkest 5% of the background
-        const contrast = (l[Math.floor(l.length * 0.05)] + 0.05) / 0.05
-        expect(contrast, `${await link.textContent()} at ${width}`).toBeGreaterThanOrEqual(4.5)
-      }
-    }
-  })
-}

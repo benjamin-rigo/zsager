@@ -64,7 +64,6 @@
   --spacing-page: var(--page);
   --spacing-control: 40px;
   --spacing-icon: 24px;
-  --photo-veil: rgb(255 255 255 / 0.4);
   --icon-stroke: 1.5px;
 }
 
@@ -97,7 +96,6 @@
   /* mobile: the menu sits under the name */
   --header-height: calc(2 * var(--gutter) + 1.5rem + var(--spacing-row) + var(--body-leading));
   --header-offset: calc(var(--header-height) + var(--group));
-  --photo-veil-reach: calc(2 * var(--header-height));
 
   --body-size: 0.75rem;
   --lead-size: 0.875rem;
@@ -143,11 +141,6 @@
     outline: 3px solid var(--ring);
     outline-offset: 2px;
   }
-}
-
-/* a light veil at the top of a photo under the black menu, fading out below it */
-@utility photo-veil {
-  background-image: linear-gradient(to bottom, var(--photo-veil), transparent var(--photo-veil-reach));
 }
 
 /* YouTube thumbnails often carry hairlines or letterbox bars at their edges: the card crops them by scaling inside its clip */
