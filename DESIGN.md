@@ -143,7 +143,7 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 | `stagger-row` | 40 ms | a dátumsorok lépcsője: sok sor ér egyszerre a képernyőre, a 120 ms-os lépcsővel a 12. sor 2 s-ig várna (döntés 2026-12-13) |
 | `thumb-crop` | 1,03 | a videóbélyegkép alapnagyítása a saját keretén belül: levágja a YouTube-képek szélén futó vékony fekete csíkot; filmes képarányú videónál a `video-groups.json` `crop` mezője adja (pl. 1,125 = 2:1 kép) |
 | `thumb-hover` | 1,02 | a bélyegkép rámutatáskori nagyítása az alapnagyításhoz képest |
-| `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé; `data-reveal-from="right"` esetén jobbról balra (az About képe), `none` esetén csak áttűnés, mozgás nélkül (a hézag nélküli fotórács, különben rés látszik felette; döntés 2026-12-05) |
+| `reveal-distance` | 24 px | a megjelenéskor megtett út felfelé; `data-reveal-from="right"` esetén md-től jobbról balra (a nyitó- és az About-kép; mobilon felfelé, mert ott a kép teljes szélességű, és oldalról hibának hat; döntés 2026-12-14), `none` esetén csak áttűnés, mozgás nélkül (a hézag nélküli fotórács, különben rés látszik felette; döntés 2026-12-05) |
 | `ease-reveal` | cubic-bezier(0.16, 1, 0.3, 1) | lassuló mozgás |
 
 - **Betöltéskor csak a képernyőn lévő elemek úsznak be időzítve; ami alatta van (egy hosszú első blokk, pl. a dátumlista vége is), görgetésre jelenik meg (döntés 2026-12-13).**
@@ -157,7 +157,7 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 
 Görgetés közben a képek finoman szétcsúsznak a görgetés irányába, mint egy sérült videókocka, és a csík kifolyik a képkeretből; megállva lassan kitisztulnak (döntés 2026-12-05). Ki- és bekapcsolás: `src/content/site.json` → `datamosh` (`true`/`false`). Csökkentett mozgásnál nem fut.
 
-- **Felépítés:** egyetlen WebGL-vászon, az oldalhoz rögzítve (nem a képernyőhöz, különben egy képkockával lemarad a képek mögött, és átlátszik a háttér), negyed képernyőnyi ráhagyással felül-alul. `z-0`: a szakaszok háttere fölött, a `z-20`-as szakasztartalom (címek, szöveg) alatt. Görgetés közben a `data-mosh` képek elrejtőznek (`.moshing`), helyettük a vászon látszik; ami a képen ül, és nincs a `z-20`-as rétegben, annak a szülője kap `z-5`-öt. Képre nem kerül szöveg vagy sötétítés (döntés 2026-12-05): a sötétítés a csík elé vagy mögé kerülve mindig zavarta a hatást.
+- **Felépítés:** egyetlen WebGL-vászon, az oldalhoz rögzítve (nem a képernyőhöz, különben egy képkockával lemarad a képek mögött, és átlátszik a háttér), negyed képernyőnyi ráhagyással felül-alul. `z-0`: a szakaszok háttere fölött, a `z-20`-as szakasztartalom (címek, szöveg) alatt. Görgetés közben a `data-mosh` képek elrejtőznek (`.moshing`), helyettük a vászon látszik; ami a képen ül, és nincs a `z-20`-as rétegben, annak a szülője kap `z-5`-öt. Ahol a kép közvetlenül más felülettel érintkezik (az About-kép alatt mobilon a szöveg, asztalon a Discography), az a felület saját háttérrel `z-5`-öt kap (`Section` `aboveEffect`), így a csík a kép keretén belül marad (döntés 2026-12-14). Képre nem kerül szöveg vagy sötétítés (döntés 2026-12-05): a sötétítés a csík elé vagy mögé kerülve mindig zavarta a hatást.
 - **Képek:** minden `img[data-mosh]`. A YouTube-képek CORS-szal jönnek; a Bandcamp-borítóknak nincs CORS-a, ezért a build előtt az `npm run covers` letölti őket a `public/covers/` mappába (gitben nincs), a vászon a `data-mosh-src` címről olvas.
 
 | Token | Érték | Használat |

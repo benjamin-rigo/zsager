@@ -188,9 +188,12 @@
     transition-delay: calc(var(--i, 0) * var(--stagger));
   }
 
-  [data-reveal-from="right"] {
-    --reveal-x: var(--reveal-distance);
-    --reveal-y: 0;
+  /* from md: on a phone the photo spans the full width, and a sideways entrance looks like a glitch */
+  @media (width >= 48rem) {
+    [data-reveal-from="right"] {
+      --reveal-x: var(--reveal-distance);
+      --reveal-y: 0;
+    }
   }
 
   [data-reveal-from="none"] {

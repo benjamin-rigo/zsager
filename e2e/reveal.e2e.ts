@@ -106,3 +106,14 @@ test('after a fast scroll the dates in the upper part of the screen show at once
   )
   expect(faint).toBe(0)
 })
+
+for (const path of ['/', '/about/']) {
+  test(`the photo enters from the right only on wider screens on ${path}`, async ({ page }, info) => {
+    await page.goto(path)
+    const photo = page.locator('main [data-reveal-from="right"]')
+    const x = await photo.evaluate((e) => getComputedStyle(e).getPropertyValue('--reveal-x').trim())
+    // on a phone the photo spans the full width, so a sideways entrance reads as a glitch: it rises like the rest
+    if (info.project.name === 'mobile') expect(['', '0', '0px']).toContain(x)
+    else expect(x).not.toMatch(/^(0|0px)?$/)
+  })
+}

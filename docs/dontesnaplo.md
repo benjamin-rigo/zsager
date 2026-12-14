@@ -75,6 +75,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Releases (2026-12-14):** asztali nézetben 4 borító egy sorban.
 - **Világosítás a fotók tetején (2026-12-14):** kipróbáltuk (fehér, 40%, a menü mögött), de görgetéskor eltűnt, ezért levettük. A nyitó- és az About-kép a menü mögött nincs világosítva.
 - **About-kép (2026-12-14):** új fotó (`240307 ADM PHO ZAGAR30796.jpg`, Drive), bokeh-s fények mögött; négyzetes kivágás, az alak középen. A menü fátyol nélkül is jobban olvasható rajta, mint a régin.
+- **About-kép mobilon (2026-12-14):** alulról úszik be, nem jobbról. A képhatás a kép keretén belül marad, nem folyik bele a szövegbe és a Discographyba. A nyitórész magassága marad.
 
 ## Nyitott
 

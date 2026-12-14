@@ -15,8 +15,9 @@ const about = site.nav.find((n) => n.href === '/about')!.label
   <Header overlay />
   <main class="flex flex-1 flex-col">
     <h1 class="sr-only">{about}</h1>
-    <section data-surface="light" class="grid overflow-x-clip gap-x-group gap-y-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
-      <div class="flex flex-col gap-group px-page pb-section md:pt-(--header-offset) md:pr-0">
+    <section data-surface="light" class="grid overflow-x-clip gap-x-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
+      <!-- z-5 with its own background: the scroll effect of the photo above (on a phone) does not run over the text -->
+      <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:pt-(--header-offset) md:pr-0">
         <div class="flex w-fit flex-col gap-group">
           <p data-reveal class="font-display text-title text-pretty" set:html={lead} />
           <div data-reveal class="flex w-0 min-w-full flex-col gap-row">
@@ -35,7 +36,7 @@ const about = site.nav.find((n) => n.href === '/about')!.label
         />
       </div>
     </section>
-    <Section title={site.copy.discography}>
+    <Section title={site.copy.discography} aboveEffect>
       <DiscographyTable />
     </Section>
     <Section title={site.copy.filmography} noise>
