@@ -185,3 +185,10 @@ test('the footer icons are outlines, not filled shapes', async ({ page }) => {
     expect(stroke).not.toBe('none')
   }
 })
+
+test('on desktop the releases show four covers in a row', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop')
+  await page.goto('/releases/')
+  const tops = await page.locator('main article').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
+  expect(tops.filter((t) => t === tops[0]).length).toBe(4)
+})

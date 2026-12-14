@@ -58,7 +58,7 @@ A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és söt
 
 - 12 hasáb, hasábköz (`gutter`) 16 / md 24 / lg 32.
 - Oldalszél (`page`) 16 / md 24 / lg 64 (vázlat: 69 = a képernyő 4%-a).
-- Kiadványok és videók: 1 / md-től 2 / lg-től 3 oszlop, `gutter` / `group` hézag (döntés 2026-12-08: Balázs kisebb képeket és több üres felületet kért; a Releases oldal 6 borítója lg-n 3×2).
+- Kiadványok és videók: 1 / md-től 2 / lg-től 3 oszlop, `gutter` / `group` hézag (döntés 2026-12-08: Balázs kisebb képeket és több üres felületet kért). A Releases oldal lg-től 4 oszlop (döntés 2026-12-14).
 - Az Opening és az About képe kifutó; minden más kép a margón belül, legfeljebb egy rácshasáb széles (döntés 2026-12-08).
 - Elválasztó vonal sehol nincs, a táblázatok sorai között sem: a sorokat a `row` tér választja el (döntés 2026-12-08).
 
@@ -139,7 +139,7 @@ Visszafogott és lassú (döntés 2026-12-04: az első változat túl gyors volt
 | `duration-hover` | 700 ms | borító nagyítása rámutatáskor |
 | `stagger` | 120 ms | az egyszerre megjelenő sorok közti késés (egy sor elemei együtt jelennek meg) |
 | `reveal-start`, `reveal-range` | 0, 20vh | az első szakasz utáni elemek a görgetéshez kötve, lineárisan jelennek meg: amint a képernyő aljára érnek, elkezdenek megjelenni, és `reveal-range` görgetés alatt érnek a helyükre (döntés 2026-12-13: a 25vh/50vh túl későn hozta be őket) (CSS `animation-timeline: view()`; ahol nincs ilyen, ott az első görgetés után a régi módon). Ami egyszer teljesen megjelent, visszagörgetéskor sem halványul vissza; a lap alján a félig látszó elemek `duration-reveal` alatt teljesen megjelennek, mert oda nem lehet elég mélyre görgetni |
-| `stagger-hero` | 1600 ms | a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; ez a teljes belépés minden érkezéskor lefut, oldalváltással visszatérve is. Más oldalakon oldalváltáskor az első szakasz tartalma egyszerre úszik be |
+| `stagger-hero` | 1000 ms | (döntés 2026-12-14: 1,6 s után a szöveg későn jött) a nyitórész betöltéskor jelenik meg; előbb a portré, aztán a szöveg, végül a gomb negyed lépéssel később (`data-reveal-order` 0, 1, 1,25), mind `duration-slow`; ez a teljes belépés minden érkezéskor lefut, oldalváltással visszatérve is. Más oldalakon oldalváltáskor az első szakasz tartalma egyszerre úszik be |
 | `stagger-row` | 40 ms | a dátumsorok lépcsője: sok sor ér egyszerre a képernyőre, a 120 ms-os lépcsővel a 12. sor 2 s-ig várna (döntés 2026-12-13) |
 | `thumb-crop` | 1,03 | a videóbélyegkép alapnagyítása a saját keretén belül: levágja a YouTube-képek szélén futó vékony fekete csíkot; filmes képarányú videónál a `video-groups.json` `crop` mezője adja (pl. 1,125 = 2:1 kép) |
 | `thumb-hover` | 1,02 | a bélyegkép rámutatáskori nagyítása az alapnagyításhoz képest |
