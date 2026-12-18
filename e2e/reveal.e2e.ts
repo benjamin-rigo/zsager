@@ -60,9 +60,9 @@ test('the dates appear row by row, not as one block per year', async ({ page }) 
   const rows = page.locator('main li')
   await expect(rows.first()).toHaveAttribute('data-reveal')
   const delays = await rows.evaluateAll((els) =>
-    els.filter((e) => e.classList.contains('is-visible')).slice(0, 4).map((e) => parseFloat(getComputedStyle(e).transitionDelay)),
+    els.filter((e) => e.classList.contains('is-visible')).slice(0, 3).map((e) => parseFloat(getComputedStyle(e).transitionDelay)),
   )
-  expect(delays.length).toBe(4)
+  expect(delays.length).toBe(3)
   for (let i = 1; i < delays.length; i++) expect(delays[i]).toBeGreaterThan(delays[i - 1])
 })
 
