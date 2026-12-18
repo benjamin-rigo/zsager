@@ -12,6 +12,7 @@ import videos from './videos.json'
 import groups from './video-groups.json'
 import av from './audiovisual.json'
 import site from './site.json'
+import projects from './projects.json'
 
 const isDay = (s: unknown) =>
   typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s).toISOString().slice(0, 10) === s
@@ -173,5 +174,11 @@ describe('site.json', () => {
 
   it('has labelled links', () => {
     for (const l of [...site.nav, ...site.links]) expect(text(l.label), JSON.stringify(l)).toBe(true)
+  })
+})
+
+describe('typography', () => {
+  it('uses no italics: links are marked by their underline alone', () => {
+    expect(JSON.stringify([site, projects])).not.toMatch(/<(em|i)>/)
   })
 })
