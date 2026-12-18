@@ -201,14 +201,14 @@ test('on desktop the releases show four covers in a row', async ({ page }, info)
 })
 
 test('the header-height token matches the real header at every width', async ({ page }) => {
-  for (const width of [390, 480, 600, 700, 768, 1024, 1440]) {
+  for (const width of [360, 390, 480, 600, 700, 768, 900, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/dates/')
     const [real, token] = await page.evaluate(() => {
       const probe = document.createElement('div')
       probe.style.height = 'var(--header-height)'
       document.body.append(probe)
-      return [document.querySelector('header')!.getBoundingClientRect().height, probe.getBoundingClientRect().height]
+      return [document.querySelector('body > header')!.getBoundingClientRect().height, probe.getBoundingClientRect().height]
     })
     expect(Math.abs(real - token), `${width}px: header ${real}, token ${token}`).toBeLessThan(1)
   }

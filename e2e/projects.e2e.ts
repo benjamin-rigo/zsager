@@ -5,10 +5,10 @@ const pages = [
   { path: '/transcendent-waves/', name: 'Transcendent Waves', lead: 'Contemporary ambient ritual', videos: 4 },
 ]
 
-test('the menu lists all seven pages, and every one of them answers', async ({ page, request }) => {
+test('the menu lists all eight pages, and every one of them answers', async ({ page, request }) => {
   await page.goto('/')
   const links = page.locator('header nav a')
-  await expect(links).toHaveText(['About', 'Releases', 'Videos', 'Audiovisual', 'Collaborations', 'Transcendent Waves', 'Dates'])
+  await expect(links).toHaveText(['About', 'Releases', 'Videos', 'Audiovisual', 'Photography', 'Collaborations', 'Transcendent Waves', 'Dates'])
   for (const href of await links.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))
     expect((await request.get(href)).status(), href).toBe(200)
 })

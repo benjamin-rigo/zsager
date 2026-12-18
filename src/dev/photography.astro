@@ -1,0 +1,30 @@
+---
+// dev-only fixture: the Photography grid with sample photos, for the e2e test of the viewer
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Section from '../components/Section.astro'
+import PhotoGrid from '../components/PhotoGrid.astro'
+import Footer from '../components/Footer.astro'
+import type { Shoot } from '../lib/types'
+
+const shoots: Shoot[] = [
+  {
+    date: '2024-03-21',
+    place: 'Budapest',
+    photos: [
+      { src: '/images/collaborations.jpg', alt: 'Sample photo one', width: 2000, height: 1333 },
+      { src: '/images/transcendent-waves.jpg', alt: 'Sample photo two', width: 2000, height: 1333 },
+      { src: '/images/dates.jpg', alt: 'Sample photo three', width: 2000, height: 2000 },
+    ],
+  },
+]
+---
+<Base title="Photography fixture" surface="light">
+  <Header />
+  <main class="flex flex-1 flex-col">
+    <Section surface="light" title="Photography" level={1}>
+      <PhotoGrid shoots={shoots} />
+    </Section>
+  </main>
+  <Footer />
+</Base>

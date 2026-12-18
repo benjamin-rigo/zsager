@@ -7,6 +7,7 @@ const devOnlyPages = {
     'astro:config:setup': ({ command, injectRoute }) => {
       if (command !== 'dev') return
       injectRoute({ pattern: '/design-system', entrypoint: './src/dev/design-system.astro' })
+      injectRoute({ pattern: '/dev/photography', entrypoint: './src/dev/photography.astro' })
     },
   },
 }

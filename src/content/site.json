@@ -66,6 +66,10 @@
       "href": "/audiovisual"
     },
     {
+      "label": "Photography",
+      "href": "/photography"
+    },
+    {
       "label": "Collaborations",
       "href": "/collaborations"
     },
@@ -80,6 +84,11 @@
   ],
   "copy": {
     "learnMore": "Learn more",
+    "photography": "Photography",
+    "photosComingSoon": "Photos are coming soon.",
+    "shootingIn": "Shooting in",
+    "close": "Close",
+    "openPhoto": "Open photo",
     "readMore": "Read more",
     "latestReleases": "Latest Releases",
     "seeAll": "See all",

@@ -105,7 +105,7 @@ Filmográfia: ugyanaz a sorstílus; md-től év 1, cím 4, típus 2, szerep 2, r
 
 ## Fejléc
 
-Balra a név (`heading`, a nyitóoldalra visz), jobbra a menü: About · Releases · Videos · Audiovisual · Collaborations · Transcendent Waves · Dates (`body`, Space Grotesk), az aktuális oldal aláhúzva (`aria-current="page"`). Mobilon a menü a név alá kerül, `row` távolságra (döntés 2026-12-08); a hét pont 568 px (35.5rem) alatt két sorba törik, sorköz `row` (döntés 2026-12-18: két sor a Menu gomb helyett, hogy minden menüpont mindig látszódjon). A `header-height` ezt követi: 568 px alatt + 2 × (`row` + egy sor), fölötte + `row` + egy sor; md-től egy sorban a név mellett. Egy teszt minden szélességen összeveti a tokent a valódi fejléccel.
+Balra a név (`heading`, a nyitóoldalra visz), jobbra a menü: About · Releases · Videos · Audiovisual · Photography · Collaborations · Transcendent Waves · Dates (`body`, Space Grotesk), az aktuális oldal aláhúzva (`aria-current="page"`). lg alatt a menü a név alá kerül, `row` távolságra; a nyolc pont 372 px alatt három, 660 px alatt két sorba törik, sorköz `row` (mérve, döntés 2026-12-18; két sor a Menu gomb helyett, hogy minden menüpont mindig látszódjon). lg-től egy sorban a név mellett; a menüpontok köze lg-n `related`, xl-től `gutter`, hogy 1024 px-en is kiférjen. A `header-height` ezt követi (3 / 2 / 1 menüsor a név alatt, lg-től egy sor). Egy teszt 360 és 1440 px között tíz szélességen összeveti a tokent a valódi fejléccel.
 
 ## Oldalak (döntés 2026-12-08)
 
@@ -117,6 +117,7 @@ Balra a név (`heading`, a nyitóoldalra visz), jobbra a menü: About · Release
 - **Videos:** két szakasz (Music Videos, Live Videos) a videórácsban. Az előnézet a YouTube `maxresdefault` képe (1280×720), datamosh nélkül; ahol nincs ilyen, a `video-groups.json` `lowres` listája a kisebbet kéri (`npm run thumbs` ellenőrzi). A kiírt cím a `video-groups.json` `titles` listájából. Csak a `music` és `live` listán szereplő videó jelenik meg; az új feltöltést be kell sorolni (döntés 2026-12-09).
 - **Audiovisual:** szakaszcím, alatta a 6 munka a videórácsban: kép 16:9 (Balázs Audiovisual.docx-éből), cím, alatta `tight` távolságra halványan „with társalkotó · helyszín · év”. Ahol van videó, a kártya videókártya: a kép kattintásra helyben elindítja (döntés 2026-12-09).
 - **Lábléc:** e-mail, press kit (`site.press`; link nélkül halványan, „(coming soon)”), © `site.copyrightYear`, ikonok.
+- **Photography:** fotózásonként egy cím („March 2024 – Shooting in Budapest”, `photography.json`: dátum, hely, fotók), alatta a videókéval azonos rács (md 2, lg 3 oszlop, `gutter` / `group`), a kép 5:4 (`landscape`), hoverre ugyanaz a nagyítás, mint a videóknál. Kattintásra teljes képernyős, sötét nézet (`<dialog>`, Close gomb, Esc; bezárás után a fókusz visszakerül). Letöltés ellen csak súrlódás: nem húzható, a jobb gombos menü tiltva; képernyőkép ellen nincs védelem. Amíg nincs fotó: „Photos are coming soon.” (döntés 2026-12-18).
 - **Dates:** az eseménytáblázat; a város a helyszín mögé kerül (a koncerttáblázatnak nincs várososzlopa), md-től: dátum 1, esemény 5, helyszín 4. Az Upcoming és az archívum évei is a legkésőbbi dátummal kezdenek (döntés 2026-12-18); ami elmúlt, a napi újraépítéssel az archívumba kerül.
 
 ## Lábléc

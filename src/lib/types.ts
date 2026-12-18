@@ -76,3 +76,17 @@ export interface AvWork {
 }
 
 export type ReleaseExtras = Record<string, ReleaseExtra>
+
+export interface Photo {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+/** one photo shoot on the Photography page: when, where, and its photos */
+export interface Shoot {
+  date: string
+  place: string
+  photos: Photo[]
+}

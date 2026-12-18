@@ -6,10 +6,10 @@ const { overlay = false, surface = 'light' } = Astro.props as { overlay?: boolea
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '')
 const current = (href: string) => path === href || path.startsWith(`${href}/`)
 ---
-<header data-surface={surface} class:list={[overlay ? 'relative z-10 bg-transparent' : 'bg-background', 'flex flex-col items-start gap-row px-page py-gutter text-foreground md:flex-row md:items-center md:justify-between md:gap-related']}>
+<header data-surface={surface} class:list={[overlay ? 'relative z-10 bg-transparent' : 'bg-background', 'flex flex-col items-start gap-row px-page py-gutter text-foreground lg:flex-row lg:items-center lg:justify-between lg:gap-related']}>
   <a href={withBase('/')} class="font-display text-heading">{site.name}</a>
   <nav>
-    <ul class="flex flex-wrap gap-x-gutter gap-y-row lg:flex-nowrap">
+    <ul class="flex flex-wrap gap-x-gutter gap-y-row lg:flex-nowrap lg:gap-x-related xl:gap-x-gutter">
       {site.nav.map((item) => (
         <li><a href={withBase(item.href)} aria-current={current(item.href) ? 'page' : undefined} class="font-display text-body hover:underline aria-[current=page]:underline">{item.label}</a></li>
       ))}

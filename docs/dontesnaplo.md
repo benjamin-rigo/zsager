@@ -92,6 +92,8 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.
 - **Dates (2026-12-18):** fekete oldal, inverz (sötét) fejléc; az Upcoming a legkésőbbi dátummal kezd. Az elmúlt dátumok a napi újraépítéssel (04:00 UTC) maguktól az archívumba kerülnek.
 - **Press kit (2026-12-18):** a láblécben; amíg nincs link, halványan, „(coming soon)” felirattal (`site.press`).
+- **Photography oldal (2026-12-18):** új menüpont az Audiovisual után; fotózásonként dátum és hely, alatta rács, kattintásra nagy nézet, letöltés ellen súrlódás. A fotók még nincsenek meg.
+- **Fejléc nyolc ponttal (2026-12-18):** lg alatt a menü a név alatt (768 px-en már nem fért el mellette).
 - **Nyitóportré mobilon (2026-12-18):** a fotó tetejét tükrözve kb. 50 px-szel megtoldottuk, a kép vágás nélkül, a saját arányában látszik (a 9:10-es `portrait-short` megszűnt), így a második menüsor sem lóg a hajra. Az About képe marad, ott a menü olvasható, és a bokeh tükrözése látszana.
 
 ## Nyitott

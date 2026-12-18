@@ -1,0 +1,59 @@
+---
+import site from '../content/site.json'
+import { withBase } from '../lib/link'
+import { buttonBase } from '../lib/button'
+import type { Shoot } from '../lib/types'
+
+interface Props {
+  shoots: Shoot[]
+}
+const month = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+const heading = (s: Shoot) => `${month.format(new Date(s.date))} – ${site.copy.shootingIn} ${s.place}`
+---
+{Astro.props.shoots.length === 0 ? (
+  <p class="text-muted-foreground">{site.copy.photosComingSoon}</p>
+) : (
+  <div class="flex flex-col gap-section">
+    {Astro.props.shoots.map((s) => (
+      <div class="flex flex-col gap-group">
+        <h2 data-reveal class="font-display text-heading">{heading(s)}</h2>
+        <ul class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+          {s.photos.map((p) => (
+            <li data-reveal>
+              <button type="button" data-photo={withBase(p.src)} data-alt={p.alt} aria-label={`${site.copy.openPhoto}: ${p.alt}`} class="group block w-full cursor-zoom-in overflow-hidden">
+                <img src={withBase(p.src)} alt="" width={p.width} height={p.height} loading="lazy" draggable="false" data-protect class="thumb-crop aspect-landscape w-full object-cover transition-[scale] duration-hover ease-reveal select-none" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}
+
+<dialog data-viewer data-surface="dark" class="size-full max-h-none max-w-none bg-background p-0 text-foreground" aria-label={site.copy.photography}>
+  <div class="flex size-full flex-col items-end gap-related p-page">
+    <button type="button" data-close class:list={[buttonBase, 'border-foreground hover:bg-foreground hover:text-background']}>{site.copy.close}</button>
+    <img alt="" draggable="false" data-protect class="min-h-0 w-full flex-1 select-none object-contain" />
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('dialog[data-viewer]')!
+  const big = viewer.querySelector('img')!
+  let opener: HTMLElement | null = null
+  document.addEventListener('click', (e) => {
+    const t = (e.target as Element).closest<HTMLElement>('[data-photo]')
+    if (t) {
+      opener = t
+      big.src = t.dataset.photo!
+      big.alt = t.dataset.alt ?? ''
+      viewer.showModal()
+    } else if ((e.target as Element).closest('[data-close]') || e.target === viewer) viewer.close()
+  })
+  viewer.addEventListener('close', () => opener?.focus())
+  // not a lock, only friction: a determined visitor can still take a screenshot
+  document.addEventListener('contextmenu', (e) => {
+    if ((e.target as Element).closest('[data-protect]')) e.preventDefault()
+  })
+</script>
