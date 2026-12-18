@@ -34,13 +34,18 @@ const heading = (s: Shoot) => `${month.format(new Date(s.date))} – ${site.copy
 <dialog data-viewer data-surface="dark" class="size-full max-h-none max-w-none bg-background p-0 text-foreground" aria-label={site.copy.photography}>
   <div class="flex size-full flex-col items-end gap-related p-page">
     <button type="button" data-close class:list={[buttonBase, 'border-foreground hover:bg-foreground hover:text-background']}>{site.copy.close}</button>
-    <img alt="" draggable="false" data-protect class="min-h-0 w-full flex-1 select-none object-contain" />
+    <div data-stage class="contents"></div>
   </div>
 </dialog>
 
 <script>
   const viewer = document.querySelector<HTMLDialogElement>('dialog[data-viewer]')!
-  const big = viewer.querySelector('img')!
+  // the large image is made on first open, so the page never carries an <img> without a source
+  const big = document.createElement('img')
+  big.draggable = false
+  big.dataset.protect = ''
+  big.className = 'min-h-0 w-full flex-1 select-none object-contain'
+  viewer.querySelector('[data-stage]')!.replaceWith(big)
   let opener: HTMLElement | null = null
   document.addEventListener('click', (e) => {
     const t = (e.target as Element).closest<HTMLElement>('[data-photo]')
