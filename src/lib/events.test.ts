@@ -9,9 +9,9 @@ test('an event happening today is upcoming', () => {
   expect(past).toEqual([])
 })
 
-test('upcoming are soonest first', () => {
-  const { upcoming } = groupEvents([ev('2027-02-01'), ev('2026-12-20')], '2026-12-04')
-  expect(upcoming.map((e) => e.date)).toEqual(['2026-12-20', '2027-02-01'])
+test('upcoming are latest first', () => {
+  const { upcoming } = groupEvents([ev('2026-12-20'), ev('2027-02-01')], '2026-12-04')
+  expect(upcoming.map((e) => e.date)).toEqual(['2027-02-01', '2026-12-20'])
 })
 
 test('past events grouped by year, newest year and date first', () => {

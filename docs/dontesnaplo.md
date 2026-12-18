@@ -90,6 +90,8 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Bevezetős hero (2026-12-18, javítás):** md-től kitölti a képernyőt, csak a következő szakasz címének hagy helyet; a csak szövegmagasságú kép széles kijelzőn csíkká lapult.
 - **About alcím (2026-12-18):** a kiemelt első mondat helyett a bio alcíme, „⁓ explorer of inner landscapes ⁓”.
 - **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.
+- **Dates (2026-12-18):** fekete oldal, inverz (sötét) fejléc; az Upcoming a legkésőbbi dátummal kezd. Az elmúlt dátumok a napi újraépítéssel (04:00 UTC) maguktól az archívumba kerülnek.
+- **Press kit (2026-12-18):** a láblécben; amíg nincs link, halványan, „(coming soon)” felirattal (`site.press`).
 - **Nyitóportré mobilon (2026-12-18):** a fotó tetejét tükrözve kb. 50 px-szel megtoldottuk, a kép vágás nélkül, a saját arányában látszik (a 9:10-es `portrait-short` megszűnt), így a második menüsor sem lóg a hajra. Az About képe marad, ott a menü olvasható, és a bokeh tükrözése látszana.
 
 ## Nyitott

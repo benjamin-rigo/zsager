@@ -2,11 +2,11 @@
 import site from '../content/site.json'
 import { withBase } from '../lib/link'
 
-const { overlay = false } = Astro.props as { overlay?: boolean }
+const { overlay = false, surface = 'light' } = Astro.props as { overlay?: boolean; surface?: 'light' | 'dark' }
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '')
 const current = (href: string) => path === href || path.startsWith(`${href}/`)
 ---
-<header data-surface="light" class:list={[overlay ? 'relative z-10 bg-transparent' : 'bg-background', 'flex flex-col items-start gap-row px-page py-gutter text-foreground md:flex-row md:items-center md:justify-between md:gap-related']}>
+<header data-surface={surface} class:list={[overlay ? 'relative z-10 bg-transparent' : 'bg-background', 'flex flex-col items-start gap-row px-page py-gutter text-foreground md:flex-row md:items-center md:justify-between md:gap-related']}>
   <a href={withBase('/')} class="font-display text-heading">{site.name}</a>
   <nav>
     <ul class="flex flex-wrap gap-x-gutter gap-y-row lg:flex-nowrap">

@@ -288,3 +288,18 @@ test('the footer carries the 2027 copyright', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('footer')).toContainText('© 2027 Zságer Balázs')
 })
+
+test('the dates page is dark, with an inverted header', async ({ page }) => {
+  await page.goto('/dates/')
+  await expect(page.locator('body > header')).toHaveAttribute('data-surface', 'dark')
+  await expect(page.locator('body > header')).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+  await expect(page.locator('main section').first()).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+})
+
+test('the footer shows the press kit, unavailable until its link arrives', async ({ page }) => {
+  await page.goto('/')
+  const press = page.locator('footer').getByText('Press kit')
+  await expect(press).toBeVisible()
+  await expect(page.locator('footer a', { hasText: 'Press kit' })).toHaveCount(0)
+  await expect(page.locator('footer')).toContainText('Press kit (coming soon)')
+})

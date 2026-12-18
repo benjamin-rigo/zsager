@@ -7,7 +7,7 @@ export interface Event {
 }
 
 export function groupEvents(events: Event[], today: string) {
-  const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))
+  const upcoming = events.filter((e) => e.date >= today).sort((a, b) => b.date.localeCompare(a.date))
   const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date))
   const years = new Map<number, Event[]>()
   for (const e of past) {
