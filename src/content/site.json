@@ -12,6 +12,7 @@
   ],
   "portrait": {
     "src": "/images/portrait.jpg",
+    "mobileSrc": "/images/portrait-mobile.jpg",
     "alt": "Black and white portrait of Zságer Balázs with long hair and glasses, looking to the right"
   },
   "aboutImage": {

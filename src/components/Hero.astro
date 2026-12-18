@@ -8,14 +8,15 @@ import { withBase } from '../lib/link'
     <p data-reveal="slow" data-reveal-order="1" class="max-w-prose text-lead">{site.intro}</p>
     <div data-reveal="slow" data-reveal-order="1.25"><Button href="/about">{site.copy.learnMore}</Button></div>
   </div>
-  <div data-reveal="slow" data-reveal-order="0" data-reveal-from="right" class="order-first grid md:order-none">
+  <picture data-reveal="slow" data-reveal-order="0" data-reveal-from="right" class="order-first grid md:order-none">
+    <source class="hidden" media="(width < 48rem)" srcset={withBase(site.portrait.mobileSrc)} width="1600" height="2190" />
     <img
       data-mosh
       src={withBase(site.portrait.src)}
       alt={site.portrait.alt}
       width="1600"
       height="1990"
-      class="col-start-1 row-start-1 aspect-portrait-short w-full object-cover object-(--portrait-focus) md:aspect-auto md:h-0 md:min-h-full"
+      class="col-start-1 row-start-1 w-full object-cover object-(--portrait-focus) md:aspect-auto md:h-0 md:min-h-full"
     />
-  </div>
+  </picture>
 </section>

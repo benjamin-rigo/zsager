@@ -59,12 +59,19 @@ test('footer social links are named icons with a 40px target', async ({ page }) 
   }
 })
 
-test('the home portrait keeps the original photo framing', async ({ page }) => {
+test('the home portrait keeps the original photo framing', async ({ page }, info) => {
   await page.goto('/')
   const img = page.locator('main img[data-mosh]')
   await expect(img).toHaveJSProperty('complete', true)
   const ratio = await img.evaluate((i: HTMLImageElement) => i.naturalWidth / i.naturalHeight)
-  expect(ratio).toBeCloseTo(5504 / 6847, 2)
+  if (info.project.name !== 'mobile') {
+    expect(ratio).toBeCloseTo(5504 / 6847, 2)
+    return
+  }
+  // mobile: the photo extended upwards, shown whole so the two-row menu stays on the light background
+  expect(ratio).toBeCloseTo(1600 / 2190, 2)
+  const box = (await img.boundingBox())!
+  expect(box.width / box.height).toBeCloseTo(ratio, 2)
 })
 
 test('on desktop the physical editions sit under the release description', async ({ page }, info) => {
