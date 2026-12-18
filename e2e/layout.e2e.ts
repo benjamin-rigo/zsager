@@ -251,3 +251,32 @@ test('the home intro is balanced, and from 1440 px each sentence starts a new li
     'His work moves between electronica, ambient and soundtrack.',
   ])
 })
+
+test('from md up, the intro pages show the next section title on the first screen', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'the rule applies from md up')
+  for (const [width, height] of [[1440, 900], [1280, 800], [1024, 768], [768, 1024]]) {
+    await page.setViewportSize({ width, height })
+    for (const path of ['/about/', '/collaborations/', '/transcendent-waves/']) {
+      await page.goto(path)
+      const box = (await page.locator('main section').nth(1).locator('h2').boundingBox())!
+      expect(box.y + box.height, `${path} ${width}x${height}`).toBeLessThanOrEqual(height)
+    }
+  }
+})
+
+test('the intro pages open the rest of their text with Read more', async ({ page }) => {
+  for (const path of ['/about/', '/collaborations/', '/transcendent-waves/']) {
+    await page.goto(path)
+    const more = page.locator('main section').first().locator('details')
+    await expect(more.locator('p').first()).toBeHidden()
+    await more.locator('summary').click()
+    await expect(more.locator('p').first()).toBeVisible()
+  }
+})
+
+test('opening Read more by keyboard moves the focus to the text', async ({ page }) => {
+  await page.goto('/about/')
+  await page.locator('main summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('main details > div')).toBeFocused()
+})

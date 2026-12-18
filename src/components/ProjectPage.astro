@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro'
 import Header from './Header.astro'
 import Section from './Section.astro'
 import VideoCard from './VideoCard.astro'
+import ReadMore from './ReadMore.astro'
 import Footer from './Footer.astro'
 import site from '../content/site.json'
 import projects from '../content/projects.json'
 import groups from '../content/video-groups.json'
-import { linkHtml, withBase } from '../lib/link'
+import { withBase } from '../lib/link'
 import type { Video } from '../lib/types'
 
 interface Props {
@@ -38,13 +39,11 @@ const p = projects[Astro.props.slug] as {
           ) : (
             <p data-reveal class="font-display text-title text-pretty">{p.lead}</p>
           )}
-          <div data-reveal class="text-links flex flex-col gap-row">
-            {p.body.map((t) => <p set:html={linkHtml(t)} />)}
-          </div>
+          <div data-reveal><ReadMore paragraphs={p.body} /></div>
         </div>
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">
-        <img data-mosh src={withBase(p.image.src)} alt={p.image.alt} width="2000" height="1333" class="col-start-1 row-start-1 aspect-portrait size-full object-cover" />
+        <img data-mosh src={withBase(p.image.src)} alt={p.image.alt} width="2000" height="1333" class="col-start-1 row-start-1 w-full object-cover md:aspect-auto md:h-0 md:min-h-full" />
       </div>
     </section>
     <Section title={site.copy.videos} aboveEffect>
