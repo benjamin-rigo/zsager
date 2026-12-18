@@ -79,6 +79,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Név (2026-12-18, Balázs kérése):** mindenhol „Zságer Balázs”, magyar sorrendben, a fejlécben is (a „zsagerbalazs” helyett). Új intro: „…producer, live performer and label founder. His work moves between electronica, ambient and soundtrack.” Az Inota-lemez 2024-es (a leírásban 2025 állt).
 - **About-linkek (2026-12-18, Balázs kérése):** a bióban Žagar és Yonderboi (Spotify), soundtracks (IMDb), a három szólólemez (saját kiadványoldal), Zagarmusic (zagarmusic.com), Move Gently és Free Sequence (Bandcamp). A Transcendent Waves link a saját oldal elkészülte után kerül be.
 - **Releases (2026-12-18, Balázs kérése):** „Press” helyett „Reviews”; a Kráter Session oldalán a videó; az Inota-lemezhez kazetta-mockup és credit (Artwork: Szandra Mészáros; Recorded: 2024 at Inota Festival); a Releases oldal alján újra a teljes diszkográfia.
+- **Videók éve (2026-12-18, Balázs kérése):** a Videos oldalon a cím mögött zárójelben az év. Forrás a YouTube-feltöltés éve; ahol ez eltér a felvételétől (pl. Inota: felvétel 2024, feltöltés 2026), Balázs jelezheti.
 
 ## Nyitott
 

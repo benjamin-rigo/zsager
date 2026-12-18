@@ -91,7 +91,7 @@ Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva)
 
 ## Kártya (videó)
 
-Felépítése a kiadványkártyáé: kép 16:9, alatta `related` távolságra a cím, `body` méretben (döntés 2026-12-05). Szöveg és sötétítés nincs a képen, hogy a görgetéses hatást ne zavarja. A link neve a videó címe. Ugyanúgy jelenik meg, mint a kiadványkártya. Nincs „Play” felirat és évszám (döntés 2026-12-04: a felirat fölösleges, az év ismétlődő); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 4 videó (2×2), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Felépítése a kiadványkártyáé: kép 16:9, alatta `related` távolságra a cím, `body` méretben (döntés 2026-12-05). Szöveg és sötétítés nincs a képen, hogy a görgetéses hatást ne zavarja. A link neve a videó címe. Ugyanúgy jelenik meg, mint a kiadványkártya. Nincs „Play” felirat (döntés 2026-12-04: fölösleges). A Videos oldalon a cím mögött zárójelben az év, a YouTube-feltöltés éve (döntés 2026-12-18, Balázs kérése; előtte nem volt évszám); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, automatikus lejátszással); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 4 videó (2×2), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
 
 ## Diszkográfia-táblázat és About
 

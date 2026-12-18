@@ -10,7 +10,8 @@ const { videos } = Astro.props
 const titles: Record<string, string> = groups.titles
 const lowres: string[] = groups.lowres
 const crop: Record<string, number> = groups.crop
+const withYear = (v: Video) => `${titles[v.id] ?? v.title} (${v.published.slice(0, 4)})`
 ---
 <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
-  {videos.map((v) => <VideoCard video={v} title={titles[v.id]} lowres={lowres.includes(v.id)} crop={crop[v.id]} />)}
+  {videos.map((v) => <VideoCard video={v} title={withYear(v)} lowres={lowres.includes(v.id)} crop={crop[v.id]} />)}
 </div>
