@@ -70,7 +70,7 @@ for (const arrival of ['load', 'navigation'] as const) {
   test(`the home intro enters slowly on ${arrival}`, async ({ page }) => {
     if (arrival === 'navigation') {
       await page.goto('/about/')
-      await page.getByRole('link', { name: 'zsagerbalazs' }).first().click()
+      await page.getByRole('link', { name: 'Zságer Balázs' }).first().click()
       await page.waitForURL(/\/$/)
     } else await page.goto('/')
     const portrait = page.locator('main [data-reveal="slow"]').filter({ has: page.locator('img') })
