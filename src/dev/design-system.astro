@@ -14,7 +14,7 @@ import type { Release, ReleaseExtras } from '../lib/types'
 const roles = [
   { cls: 'font-display text-title', name: 'title', spec: '32 / 32 · Space Grotesk 500', sample: site.copy.latestReleases },
   { cls: 'font-display text-heading', name: 'heading', spec: '20 / 24 · Space Grotesk 500', sample: 'Zságer Balázs - Aqua Obscura' },
-  { cls: 'text-body', name: 'body', spec: '12 / 20 · Raleway 500', sample: site.intro },
+  { cls: 'text-body', name: 'body', spec: '12 / 20 · Raleway 500', sample: site.intro.replace(/<[^>]+>/g, '') },
   { cls: 'font-display text-label font-bold uppercase', name: 'label', spec: '12 / 12 · Space Grotesk 700', sample: site.copy.buyOnBandcamp },
 ]
 const scale = [2, 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 128]

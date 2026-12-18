@@ -213,3 +213,41 @@ test('the header-height token matches the real header at every width', async ({ 
     expect(Math.abs(real - token), `${width}px: header ${real}, token ${token}`).toBeLessThan(1)
   }
 })
+
+test('the home intro is balanced, and from 1440 px each sentence starts a new line', async ({ page }) => {
+  const intro = page.locator('main p').first()
+  const lines = () =>
+    intro.evaluate((el) => {
+      const r = document.createRange()
+      const out: string[] = []
+      let cur = ''
+      let top: number | null = null
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      for (let t = walk.nextNode() as Text | null; t; t = walk.nextNode() as Text | null) {
+        for (let i = 0; i < t.length; i++) {
+          r.setStart(t, i)
+          r.setEnd(t, i + 1)
+          const y = Math.round(r.getClientRects()[0]?.top ?? top ?? 0)
+          if (top !== null && y > top + 2) {
+            out.push(cur.trim())
+            cur = ''
+          }
+          top = y
+          cur += t.data[i]
+        }
+      }
+      out.push(cur.trim())
+      return out
+    })
+  for (const width of [390, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await expect(intro).toHaveCSS('text-wrap-style', 'balance')
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  expect(await lines()).toEqual([
+    'Zságer Balázs is a Budapest-based producer, live performer and label founder.',
+    'His work moves between electronica, ambient and soundtrack.',
+  ])
+})
