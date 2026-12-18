@@ -1,0 +1,17 @@
+---
+import VideoCard from './VideoCard.astro'
+import site from '../content/site.json'
+import groups from '../content/video-groups.json'
+import type { Video } from '../lib/types'
+
+interface Props {
+  video: Video
+  title: string
+  class?: string
+}
+const { video, title, class: className } = Astro.props
+---
+<section class:list={['flex-col gap-related', className]}>
+  <h2 data-reveal class="font-display text-heading">{site.copy.video}</h2>
+  <VideoCard video={video} title={title} lowres={(groups.lowres as string[]).includes(video.id)} crop={(groups.crop as Record<string, number>)[video.id]} />
+</section>

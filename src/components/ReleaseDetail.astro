@@ -2,6 +2,8 @@
 import Button from './Button.astro'
 import ReleaseEditions from './ReleaseEditions.astro'
 import ReleaseFacts from './ReleaseFacts.astro'
+import ReleaseVideo from './ReleaseVideo.astro'
+import videos from '../content/videos.json'
 import site from '../content/site.json'
 import { releaseSections } from '../lib/release'
 import { linkAttrs, withBase } from '../lib/link'
@@ -12,6 +14,7 @@ interface Props {
 }
 const { release: r } = Astro.props
 const sections = releaseSections(r)
+const video = videos.find((v) => v.id === r.video)
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(r.date))
 ---
 <!-- z-20: above the datamosh canvas, so its streaks run under the text -->
@@ -33,12 +36,15 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
       <div><Button href={r.url}>{site.copy.listen}</Button></div>
       <!-- on desktop the editions sit under the description; the copy below the facts serves smaller screens -->
       {sections.includes('editions') && <ReleaseEditions release={r} class="hidden lg:flex" />}
+      {video && <ReleaseVideo video={video} title={r.title} class="hidden lg:flex" />}
     </div>
   </div>
 
   <ReleaseFacts release={r} class="grid lg:hidden" />
 
   {sections.includes('editions') && <ReleaseEditions release={r} class="flex lg:hidden" />}
+
+  {video && <ReleaseVideo video={video} title={r.title} class="flex lg:hidden" />}
 
   {sections.includes('press') && (
     <section data-reveal class="flex flex-col gap-related">

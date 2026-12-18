@@ -59,19 +59,19 @@
     ],
     "mockups": [
       {
-        "package": "p1126485459",
+        "package": "p709585719",
         "image": "/images/mockups/aqua-obscura-vinyl-1.jpg",
         "alt": "Aqua Obscura 12-inch sleeve with a green and black marbled transparent vinyl half pulled out"
       },
       {
-        "package": "p533817789",
+        "package": "p885549690",
         "image": "/images/mockups/aqua-obscura-cassette-1.jpg",
         "alt": "Aqua Obscura cassette in a clear case next to a transparent turquoise tape, on dark stones"
       }
     ],
     "copies": {
-      "p1126485459": 100,
-      "p533817789": 50
+      "p709585719": 100,
+      "p885549690": 50
     }
   },
   "kr-ter-session": {
@@ -90,7 +90,8 @@
       }
     ],
     "press": [],
-    "mockups": []
+    "mockups": [],
+    "video": "np4Mvksg70g"
   },
   "sacral-design": {
     "type": "EP",
@@ -175,10 +176,24 @@
       {
         "role": "Mastered by",
         "name": "István Tanka"
+      },
+      {
+        "role": "Recorded",
+        "name": "2024 at Inota Festival"
+      },
+      {
+        "role": "Artwork",
+        "name": "Szandra Mészáros"
       }
     ],
     "press": [],
-    "mockups": []
+    "mockups": [
+      {
+        "package": "p3049435594",
+        "image": "/images/mockups/transcendent-waves-at-inota-cassette.jpg",
+        "alt": "Transcendent Waves at Inota cassette in a clear shell above its case, whose cover shows white smoke-like forms on black"
+      }
+    ]
   },
   "eternal-beta-mode": {
     "type": "LP",
@@ -232,12 +247,12 @@
     ],
     "mockups": [
       {
-        "package": "p1017993408",
+        "package": "p3086712272",
         "image": "/images/mockups/eternal-beta-mode-cd.jpg",
         "alt": "Eternal Beta Mode digipack with a silver CD printed with the title"
       },
       {
-        "package": "p3856108730",
+        "package": "p726806004",
         "image": "/images/mockups/eternal-beta-mode-cassette.jpg",
         "alt": "Smoky grey transparent Eternal Beta Mode cassette above its chrome-toned case"
       }

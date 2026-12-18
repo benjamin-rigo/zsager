@@ -40,7 +40,7 @@ Balázs visszajelzése alapján. Terv: `docs/specs/2026-12-08-oldalak-atalakitas
 - **Dates:** a közelgő fellépések felül, a korábbiak évenként, a koncerttáblázat „Események” lapjáról; az „Ellenőrizendő” lap nem kerül ki.
 - **Lábléc:** Instagram, Facebook, TikTok, Bandcamp, Spotify, YouTube, ebben a sorrendben.
 - **E-mail:** zsagerbalazs@gmail.com (a zsager@freeseq.com helyett).
-- **Bandcamp-link:** Zságer saját oldala (zsagerbalazs.bandcamp.com), nem a Free Sequence-é.
+- **Bandcamp-link:** ~~Zságer saját oldala~~ → 2026-12-18 óta (Balázs kérése) a Free Sequence Bandcampje (freesequence.bandcamp.com), ahol a kiadvány ott is fent van (Aqua Obscura, Sacral Design, Exuvia, Transcendent Waves at Inota, Eternal Beta Mode); a Kráter Session a saját oldalára mutat. A vásárlási linkek, mockupok és példányszámok a Free Sequence csomagazonosítóihoz kötve. Ha a Bandcamp-szinkron egyszer újra működik, a saját oldal adataival felülírná ezeket: akkor a szinkront ehhez kell igazítani.
 
 ## 2026-12-09
 
@@ -78,6 +78,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **About-kép mobilon (2026-12-14):** alulról úszik be, nem jobbról. A képhatás a kép keretén belül marad, nem folyik bele a szövegbe és a Discographyba. A nyitórész magassága marad.
 - **Név (2026-12-18, Balázs kérése):** mindenhol „Zságer Balázs”, magyar sorrendben, a fejlécben is (a „zsagerbalazs” helyett). Új intro: „…producer, live performer and label founder. His work moves between electronica, ambient and soundtrack.” Az Inota-lemez 2024-es (a leírásban 2025 állt).
 - **About-linkek (2026-12-18, Balázs kérése):** a bióban Žagar és Yonderboi (Spotify), soundtracks (IMDb), a három szólólemez (saját kiadványoldal), Zagarmusic (zagarmusic.com), Move Gently és Free Sequence (Bandcamp). A Transcendent Waves link a saját oldal elkészülte után kerül be.
+- **Releases (2026-12-18, Balázs kérése):** „Press” helyett „Reviews”; a Kráter Session oldalán a videó; az Inota-lemezhez kazetta-mockup és credit (Artwork: Szandra Mészáros; Recorded: 2024 at Inota Festival); a Releases oldal alján újra a teljes diszkográfia.
 
 ## Nyitott
 

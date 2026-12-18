@@ -86,14 +86,15 @@
     "credits": "Credits",
     "tracklist": "Tracklist",
     "editions": "Physical editions",
-    "press": "Press",
+    "press": "Reviews",
     "copies": "copies",
     "musicVideos": "Music Videos",
     "liveVideos": "Live Videos",
     "audiovisual": "Audiovisual",
     "dates": "Dates",
     "past": "Past",
-    "with": "with"
+    "with": "with",
+    "video": "Video"
   },
   "tagline": "explorer of inner landscapes"
 }

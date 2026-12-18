@@ -60,7 +60,15 @@ describe('releases.json', () => {
     expect(releases.map((r) => r.title).sort()).toEqual(
       ['Aqua Obscura', 'Eternal Beta Mode', 'Exuvia', 'Kráter Session', 'Sacral Design', 'Transcendent Waves at Inota'],
     )
-    for (const r of releases) expect(r.url).toMatch(/^https:\/\/zsagerbalazs\.bandcamp\.com\//)
+  })
+
+  it('links to the Free Sequence Bandcamp where the release is there, otherwise to his own', () => {
+    const onLabel = ['aqua-obscura', 'eternal-beta-mode', 'exuvia', 'sacral-design', 'transcendent-waves-at-inota']
+    for (const r of releases) {
+      const host = onLabel.includes(r.slug) ? 'freesequence' : 'zsagerbalazs'
+      expect(r.url, r.slug).toMatch(new RegExp(`^https://${host}\\.bandcamp\\.com/`))
+      for (const p of r.physical) expect(p.buyUrl, r.slug).toMatch(new RegExp(`^https://${host}\\.bandcamp\\.com/`))
+    }
   })
 
   it.each(releases.map((r, i) => [i, r] as const))('release %i is complete', (_, r) => {

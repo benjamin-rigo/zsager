@@ -48,6 +48,8 @@ export interface ReleaseExtra {
   press: Press[]
   mockups: { package: string; image: string; alt: string }[]
   copies?: Record<string, number>
+  /** YouTube id of a video of the release */
+  video?: string
 }
 
 export type ReleaseView = Omit<Release, 'description'> & ReleaseExtra & { description: string[] }

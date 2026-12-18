@@ -1,7 +1,7 @@
 [
   {
     "slug": "eternal-beta-mode",
-    "url": "https://zsagerbalazs.bandcamp.com/album/eternal-beta-mode",
+    "url": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-eternal-beta-mode",
     "title": "Eternal Beta Mode",
     "artist": "Zságer Balázs",
     "date": "2026-05-08",
@@ -21,25 +21,25 @@
     "physical": [
       {
         "format": "cd",
-        "name": "Digipack",
+        "name": "Limited Edition Digipack",
         "price": 10,
         "currency": "EUR",
         "inStock": true,
-        "buyUrl": "https://zsagerbalazs.bandcamp.com/album/eternal-beta-mode#p1017993408-buy"
+        "buyUrl": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-eternal-beta-mode#p3086712272-buy"
       },
       {
         "format": "cassette",
-        "name": "smokey-grey transparent casstette with on-body print",
+        "name": "Limited Edition Transparent Cassette",
         "price": 8,
         "currency": "EUR",
         "inStock": true,
-        "buyUrl": "https://zsagerbalazs.bandcamp.com/album/eternal-beta-mode#p3856108730-buy"
+        "buyUrl": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-eternal-beta-mode#p726806004-buy"
       }
     ]
   },
   {
     "slug": "transcendent-waves-at-inota",
-    "url": "https://zsagerbalazs.bandcamp.com/album/transcendent-waves-at-inota",
+    "url": "https://freesequence.bandcamp.com/album/transcendent-waves-at-inota",
     "title": "Transcendent Waves at Inota",
     "artist": "Ábris Gryllus, Aiwa & Zságer Balázs",
     "date": "2026-05-03",
@@ -52,17 +52,17 @@
     "physical": [
       {
         "format": "cassette",
-        "name": "Compact Cassette Limited Edition",
-        "price": 7,
+        "name": "Limited Edition Cassette",
+        "price": 8,
         "currency": "EUR",
         "inStock": true,
-        "buyUrl": "https://zsagerbalazs.bandcamp.com/album/transcendent-waves-at-inota#p3841740953-buy"
+        "buyUrl": "https://freesequence.bandcamp.com/album/transcendent-waves-at-inota#p3049435594-buy"
       }
     ]
   },
   {
     "slug": "exuvia",
-    "url": "https://zsagerbalazs.bandcamp.com/track/exuvia",
+    "url": "https://freesequence.bandcamp.com/track/zs-ger-bal-zs-exuvia",
     "title": "Exuvia",
     "artist": "Zságer Balázs",
     "date": "2025-10-10",
@@ -75,7 +75,7 @@
   },
   {
     "slug": "sacral-design",
-    "url": "https://zsagerbalazs.bandcamp.com/album/sacral-design",
+    "url": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-sacral-design",
     "title": "Sacral Design",
     "artist": "Zságer Balázs",
     "date": "2025-05-02",
@@ -104,7 +104,7 @@
   },
   {
     "slug": "aqua-obscura",
-    "url": "https://zsagerbalazs.bandcamp.com/album/aqua-obscura",
+    "url": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-aqua-obscura",
     "title": "Aqua Obscura",
     "artist": "Zságer Balázs",
     "date": "2024-04-12",
@@ -127,7 +127,7 @@
         "price": 25,
         "currency": "EUR",
         "inStock": true,
-        "buyUrl": "https://zsagerbalazs.bandcamp.com/album/aqua-obscura#p1126485459-buy"
+        "buyUrl": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-aqua-obscura#p709585719-buy"
       },
       {
         "format": "cassette",
@@ -135,7 +135,7 @@
         "price": 8,
         "currency": "EUR",
         "inStock": true,
-        "buyUrl": "https://zsagerbalazs.bandcamp.com/album/aqua-obscura#p533817789-buy"
+        "buyUrl": "https://freesequence.bandcamp.com/album/zs-ger-bal-zs-aqua-obscura#p885549690-buy"
       }
     ]
   }
