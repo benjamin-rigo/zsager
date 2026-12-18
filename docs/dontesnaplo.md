@@ -81,6 +81,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Releases (2026-12-18, Balázs kérése):** „Press” helyett „Reviews”; a Kráter Session oldalán a videó; az Inota-lemezhez kazetta-mockup és credit (Artwork: Szandra Mészáros; Recorded: 2024 at Inota Festival); a Releases oldal alján újra a teljes diszkográfia.
 - **Videók éve (2026-12-18, Balázs kérése):** a Videos oldalon a cím mögött zárójelben az év. Forrás a YouTube-feltöltés éve; ahol ez eltér a felvételétől (pl. Inota: felvétel 2024, feltöltés 2026), Balázs jelezheti.
 - **Vimeo (2026-12-18, Balázs jelezte, hogy nem indulnak):** a négy, csak Vimeón lévő AV-munka (Fulldome MZH, Patchlab, Live Cinema Festival, Mass Syndrome) a Zagarmusic Vimeo-fiókjáról, ugyanabban a kattintásra induló lejátszóban, mint a YouTube-videók.
+- **Dátumok (2026-12-18, Balázs kérése):** a helyszín mellett külön mezőben a város (`city`), rövidítések kiírva („TW @ MZH” → „Transcendent Waves AV Edition”, Magyar Zene Háza, Budapest). Csak a biztos városok kerültek be; a bizonytalanokat Balázs adja meg (lista a 2026-12-18-i munkamenetben). Három új dátum 2027 elejére.
 
 ## Nyitott
 

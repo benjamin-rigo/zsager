@@ -28,6 +28,20 @@ describe('events.json', () => {
     if ('note' in e) expect(typeof e.note).toBe('string')
     expect(keysWithin(e, ['date', 'city', 'venue', 'title', 'note'])).toEqual([])
   })
+
+  it('writes names out in full and keeps the city apart from the venue', () => {
+    for (const e of events) {
+      expect(`${e.title} ${e.venue}`, e.date).not.toMatch(/@|\bTW\b|\bMZH\b/)
+      if ('city' in e) expect(e.venue, e.date).not.toContain(`, ${e.city}`)
+    }
+  })
+
+  it('lists the dates announced for early 2027', () => {
+    const at = (date: string) => events.find((e) => e.date === date)
+    expect(at('2027-02-20')).toMatchObject({ title: 'Live w/ Aiwa', venue: 'Kőbánya Underground', city: 'Budapest' })
+    expect(at('2027-02-12')).toMatchObject({ title: 'Transcendent Waves AV Edition', venue: 'Magyar Zene Háza', city: 'Budapest' })
+    expect(at('2027-01-14')).toMatchObject({ title: 'Kontur Electronic Music Festival', venue: 'Koh Phangan' })
+  })
 })
 
 describe('discography.json', () => {
