@@ -79,6 +79,7 @@
   --stagger: 120ms;
   --stagger-hero: 300ms;
   --stagger-row: 40ms;
+  --link-offset: 4px;
   --thumb-crop: 1.03;
   --thumb-hover: 1.02;
   --reveal-distance: 24px;
@@ -144,6 +145,18 @@
 }
 
 /* YouTube thumbnails often carry hairlines or letterbox bars at their edges: the card crops them by scaling inside its clip */
+/* links inside running text: same colour as the text, so always underlined (WCAG 1.4.1); thicker on hover */
+@utility text-links {
+  & a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: var(--link-offset);
+  }
+  & a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 @utility thumb-crop {
   scale: var(--thumb-crop);
   :where(.group):hover & {

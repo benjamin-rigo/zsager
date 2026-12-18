@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linkAttrs, thumbUrl, withBase } from './link'
+import { linkAttrs, linkHtml, thumbUrl, withBase } from './link'
 
 describe('linkAttrs', () => {
   it('opens http and https links in a new tab', () => {
@@ -31,4 +31,16 @@ describe('withBase', () => {
 it('thumbUrl builds the YouTube preview address in the asked size', () => {
   expect(thumbUrl('-PZRxB7GIms', 'maxresdefault')).toBe('https://i.ytimg.com/vi/-PZRxB7GIms/maxresdefault.jpg')
   expect(thumbUrl('-PZRxB7GIms', 'hqdefault')).toBe('https://i.ytimg.com/vi/-PZRxB7GIms/hqdefault.jpg')
+})
+
+describe('linkHtml', () => {
+  it('prefixes internal links in content HTML with the base path', () => {
+    expect(linkHtml('see <a href="/releases/aqua-obscura/">it</a>', '/zsager/')).toBe('see <a href="/zsager/releases/aqua-obscura/">it</a>')
+  })
+  it('opens external links in a new tab, like linkAttrs', () => {
+    expect(linkHtml('<a href="https://www.imdb.com/name/nm1927157/">x</a>', '/zsager/')).toBe('<a href="https://www.imdb.com/name/nm1927157/" target="_blank" rel="noopener">x</a>')
+  })
+  it('leaves text without links alone', () => {
+    expect(linkHtml('plain <em>text</em>', '/zsager/')).toBe('plain <em>text</em>')
+  })
 })

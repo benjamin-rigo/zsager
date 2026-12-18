@@ -42,7 +42,7 @@ Egy szerep, egy sortáv. A vázlat szövege (14) és metája (13) egy szerepbe v
 
 ## Szín
 
-Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe beolvad. A `muted-foreground` csak letiltott elemen van. Hierarchiát méret és betű ad, nem szín.
+Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe beolvad. A `muted-foreground` csak letiltott elemen van. Hierarchiát méret és betű ad, nem szín. Folyó szövegben a link ugyanilyen színű, ezért mindig aláhúzott (1 px, `link-offset` 4 px távolsággal), rámutatásra 2 px (`text-links`; WCAG 1.4.1, döntés 2026-12-18). Menüben és láblécben, ahol a link szerepe egyértelmű, csak rámutatásra aláhúzott.
 
 ## Zajos háttér
 
