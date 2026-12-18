@@ -20,9 +20,9 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', t
   {groups.map((g, i) => (
     <>
     {i === 1 && upcoming.length > 0 && (
-      <div class="grid gap-x-gutter lg:grid-cols-12">
-        <!-- narrower than the page, in line with the list column -->
-        <img data-dates-photo data-reveal src={withBase(site.datesImage.src)} alt={site.datesImage.alt} width="1600" height="1600" loading="lazy" class="aspect-landscape w-full object-cover object-top lg:col-span-5 lg:col-start-3" />
+      <div class="-mx-page">
+        <!-- bleeds out of the page padding to the full width of the window; on a phone the photo keeps its own 3:2 -->
+        <img data-dates-photo data-reveal src={withBase(site.datesImage.src)} alt={site.datesImage.alt} width="2400" height="1600" loading="lazy" class="w-full object-cover md:aspect-band" />
       </div>
     )}
     <div class="grid gap-x-gutter gap-y-gutter lg:grid-cols-12">

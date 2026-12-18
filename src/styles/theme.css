@@ -52,6 +52,7 @@
   --aspect-portrait: 4 / 5;
   --portrait-focus: 35% top;
   --aspect-landscape: 5 / 4;
+  --aspect-band: 3 / 1;
 
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
 

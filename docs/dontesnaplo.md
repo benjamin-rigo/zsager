@@ -91,7 +91,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **About alcím (2026-12-18):** a kiemelt első mondat helyett a bio alcíme, „⁓ explorer of inner landscapes ⁓”.
 - **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.
 - **Dates (2026-12-18):** fekete oldal, inverz (sötét) fejléc; az Upcoming a legkésőbbi dátummal kezd. Az elmúlt dátumok a napi újraépítéssel (04:00 UTC) maguktól az archívumba kerülnek.
-- **Dates fotó (2026-12-18):** a „Zságer live2.jpg” az Upcoming és az archívum között, keskenyebben, a lista oszlopához igazítva (B változat a böngészőben összevetett háromból).
+- **Dates fotó (2026-12-18):** a teljes ablakszélességben, a „Zságer by Nemerov” fotó (hangulatosabb, a felhasználó választása); md-től 3:1, mobilon 3:2. Az első, keskenyebb élő fotós változatot elvetettük.
 - **Press kit (2026-12-18):** a láblécben; amíg nincs link, halványan, „(coming soon)” felirattal (`site.press`).
 - **Photography oldal (2026-12-18):** új menüpont az Audiovisual után; fotózásonként dátum és hely, alatta rács, kattintásra nagy nézet, letöltés ellen súrlódás. A fotók még nincsenek meg.
 - **Fejléc nyolc ponttal (2026-12-18):** lg alatt a menü a név alatt (768 px-en már nem fért el mellette).

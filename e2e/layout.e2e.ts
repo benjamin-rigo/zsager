@@ -304,7 +304,7 @@ test('the footer shows the press kit, unavailable until its link arrives', async
   await expect(page.locator('footer')).toContainText('Press kit (coming soon)')
 })
 
-test('the dates page has a narrower photo between Upcoming and the archive', async ({ page }, info) => {
+test('the dates page has a full-width photo between Upcoming and the archive', async ({ page }) => {
   await page.goto('/dates/')
   const photo = page.locator('main img[data-dates-photo]')
   await expect(photo).toHaveCount(1)
@@ -314,10 +314,8 @@ test('the dates page has a narrower photo between Upcoming and the archive', asy
     return heads.map((h) => (h.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING ? 'before' : 'after'))
   })
   expect(order.slice(0, 2)).toEqual(['before', 'after'])
-  if (info.project.name === 'desktop') {
-    const list = (await page.locator('main ul').first().boundingBox())!
-    const box = (await photo.boundingBox())!
-    expect(Math.round(box.x)).toBe(Math.round(list.x))
-    expect(box.width).toBeLessThan(list.width * 0.6)
-  }
+  const box = (await photo.boundingBox())!
+  const width = await page.evaluate(() => document.documentElement.clientWidth)
+  expect(Math.round(box.x)).toBe(0)
+  expect(Math.round(box.width)).toBe(width)
 })
