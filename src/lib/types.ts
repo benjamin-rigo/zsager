@@ -68,9 +68,11 @@ export interface AvWork {
   year: number
   venue: string
   with?: string
+  /** YouTube id (from videos.json) or, for works only on Vimeo, a Vimeo id */
+  video?: string
+  vimeo?: string
   image?: string
   alt?: string
-  video?: string
 }
 
 export type ReleaseExtras = Record<string, ReleaseExtra>

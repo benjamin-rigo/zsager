@@ -80,6 +80,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **About-linkek (2026-12-18, Balázs kérése):** a bióban Žagar és Yonderboi (Spotify), soundtracks (IMDb), a három szólólemez (saját kiadványoldal), Zagarmusic (zagarmusic.com), Move Gently és Free Sequence (Bandcamp). A Transcendent Waves link a saját oldal elkészülte után kerül be.
 - **Releases (2026-12-18, Balázs kérése):** „Press” helyett „Reviews”; a Kráter Session oldalán a videó; az Inota-lemezhez kazetta-mockup és credit (Artwork: Szandra Mészáros; Recorded: 2024 at Inota Festival); a Releases oldal alján újra a teljes diszkográfia.
 - **Videók éve (2026-12-18, Balázs kérése):** a Videos oldalon a cím mögött zárójelben az év. Forrás a YouTube-feltöltés éve; ahol ez eltér a felvételétől (pl. Inota: felvétel 2024, feltöltés 2026), Balázs jelezheti.
+- **Vimeo (2026-12-18, Balázs jelezte, hogy nem indulnak):** a négy, csak Vimeón lévő AV-munka (Fulldome MZH, Patchlab, Live Cinema Festival, Mass Syndrome) a Zagarmusic Vimeo-fiókjáról, ugyanabban a kattintásra induló lejátszóban, mint a YouTube-videók.
 
 ## Nyitott
 

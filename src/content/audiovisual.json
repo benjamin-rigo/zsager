@@ -14,7 +14,8 @@
     "venue": "Magyar Zene Háza, Budapest",
     "with": "Szanima",
     "image": "/images/av/fulldome-mzh.jpg",
-    "alt": "White organic patterns projected across the inside of a dark dome above the audience"
+    "alt": "White organic patterns projected across the inside of a dark dome above the audience",
+    "vimeo": "1139796253"
   },
   {
     "title": "AV performance at INOTA Festival",
@@ -31,7 +32,8 @@
     "venue": "Kraków",
     "with": "Kati Katona",
     "image": "/images/av/patchlab.jpg",
-    "alt": "Dark room with black-and-white projections of moving bodies on three walls"
+    "alt": "Dark room with black-and-white projections of moving bodies on three walls",
+    "vimeo": "633828295"
   },
   {
     "title": "AV performance at Live Cinema Festival",
@@ -39,7 +41,8 @@
     "venue": "Casa dell'Architettura, Rome",
     "with": "Kati Katona",
     "image": "/images/av/live-cinema-festival.jpg",
-    "alt": "Zságer Balázs at his synthesizers and Kati Katona at her controller, in front of a black-and-white projection"
+    "alt": "Zságer Balázs at his synthesizers and Kati Katona at her controller, in front of a black-and-white projection",
+    "vimeo": "522799599"
   },
   {
     "title": "Mass Syndrome",
@@ -47,6 +50,7 @@
     "venue": "Ludwig Museum, Budapest",
     "with": "Kati Katona",
     "image": "/images/av/mass-syndrome.jpg",
-    "alt": "Two performers at tables on a dark stage, a large black-and-white swirling projection behind them"
+    "alt": "Two performers at tables on a dark stage, a large black-and-white swirling projection behind them",
+    "vimeo": "434302971"
   }
 ]

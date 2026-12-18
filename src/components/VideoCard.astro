@@ -3,27 +3,35 @@ import { linkAttrs, thumbUrl, withBase } from '../lib/link'
 import type { Video } from '../lib/types'
 
 interface Props {
-  video: Video
+  /** a YouTube video; or, with `vimeo`, a Vimeo id plus an image of our own */
+  video?: Video
+  vimeo?: string
   title?: string
   lowres?: boolean
   crop?: number
   image?: { src: string; alt: string }
   heading?: 'h2' | 'h3'
 }
-const { video, lowres = false, crop, image, heading: Heading = 'h3' } = Astro.props
-const title = Astro.props.title ?? video.title
+const { video, vimeo, lowres = false, crop, image, heading: Heading = 'h3' } = Astro.props
+const title = Astro.props.title ?? video?.title ?? ''
+const href = vimeo ? `https://vimeo.com/${vimeo}` : `https://www.youtube.com/watch?v=${video!.id}`
+// both players without tracking cookies until the visitor presses play
+const embed = vimeo
+  ? `https://player.vimeo.com/video/${vimeo}?autoplay=1&dnt=1`
+  : `https://www.youtube-nocookie.com/embed/${video!.id}?autoplay=1`
 ---
 <article data-reveal class="flex flex-col gap-related">
   <a
-    href={`https://www.youtube.com/watch?v=${video.id}`}
-    {...linkAttrs(`https://www.youtube.com/watch?v=${video.id}`)}
-    data-video={video.id}
+    href={href}
+    {...linkAttrs(href)}
+    data-video={video?.id}
+    data-embed={embed}
     data-title={title}
     aria-label={title}
     class="group overflow-hidden"
   >
     <img
-      src={image ? withBase(image.src) : thumbUrl(video.id, lowres ? 'hqdefault' : 'maxresdefault')}
+      src={image ? withBase(image.src) : thumbUrl(video!.id, lowres ? 'hqdefault' : 'maxresdefault')}
       alt={image?.alt ?? ''}
       width={lowres ? 480 : 1280}
       height={lowres ? 360 : 720}
@@ -40,11 +48,11 @@ const title = Astro.props.title ?? video.title
 
 <script>
   document.addEventListener('click', (e) => {
-    const link = (e.target as Element).closest<HTMLAnchorElement>('[data-video]')
+    const link = (e.target as Element).closest<HTMLAnchorElement>('[data-embed]')
     if (!link) return
     e.preventDefault()
     const frame = document.createElement('iframe')
-    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`
+    frame.src = link.dataset.embed!
     frame.title = link.dataset.title ?? ''
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
     frame.allowFullscreen = true
