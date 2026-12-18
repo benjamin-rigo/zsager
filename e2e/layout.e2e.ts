@@ -158,7 +158,7 @@ test('video thumbnails show no black bars at their edges', async ({ page }) => {
   }
   const found: Record<string, number> = {}
   for (const [title, edges] of Object.entries(sides)) {
-    const link = page.locator(`a[data-title="${title}"]`)
+    const link = page.locator(`a[data-title^="${title} ("]`)
     await link.scrollIntoViewIfNeeded()
     await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-visible', 'is-revealed')))
     await expect(link.locator('img')).toHaveJSProperty('complete', true)
