@@ -23,3 +23,8 @@ test('the releases page ends with the full discography', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Discography', level: 2 })).toBeVisible()
   expect(await page.locator('main section').last().locator('li, tr').count()).toBeGreaterThan(20)
 })
+
+test('the Sacral Design page has the God is Granular video', async ({ page }) => {
+  await page.goto('/releases/sacral-design/')
+  await expect(page.locator('main a[data-video="JMrWNW7l_7E"]').locator('visible=true')).toHaveCount(1)
+})

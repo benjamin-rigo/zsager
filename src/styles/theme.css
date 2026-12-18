@@ -97,6 +97,10 @@
   /* mobile: the menu sits under the name, in two rows below 35.5rem (568 px) and in one row above it */
   --header-height: calc(2 * var(--gutter) + 1.5rem + 2 * (var(--spacing-row) + var(--body-leading)));
   --header-offset: calc(var(--header-height) + var(--group));
+  /* the intro pages fill the screen but leave the next section's title in view (DESIGN.md, the first screen) */
+  --intro-peek: calc(var(--section) + var(--text-title--line-height) + var(--group));
+  --intro-height: calc(100svh - var(--intro-peek));
+  --intro-height-under-header: calc(var(--intro-height) - var(--header-height));
 
   --body-size: 0.75rem;
   --lead-size: 0.875rem;

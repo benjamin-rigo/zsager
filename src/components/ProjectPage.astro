@@ -28,8 +28,8 @@ const p = projects[Astro.props.slug] as {
   <main class="flex flex-1 flex-col">
     <h1 class="sr-only">{p.title}</h1>
     <!-- the About page's opening, but the header stays off the photo: these photos are dark, the menu would vanish on them -->
-    <section data-surface="light" class="grid overflow-x-clip gap-x-group bg-background text-foreground md:grid-cols-2">
-      <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:pr-0">
+    <section data-surface="light" class="grid overflow-x-clip gap-x-group bg-background text-foreground md:min-h-(--intro-height-under-header) md:grid-cols-2">
+      <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:justify-center md:pr-0">
         <div class="flex flex-col gap-group">
           {p.quote ? (
             <figure data-reveal class="flex flex-col gap-row">

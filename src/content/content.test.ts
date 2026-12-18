@@ -182,3 +182,9 @@ describe('typography', () => {
     expect(JSON.stringify([site, projects])).not.toMatch(/<(em|i)>/)
   })
 })
+
+describe('about', () => {
+  it('opens with the tagline from the 2026 bio', () => {
+    expect(site.bio[0]).toBe('⁓ explorer of inner landscapes ⁓')
+  })
+})

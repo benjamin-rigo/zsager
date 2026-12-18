@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 const pages = [
   { path: '/collaborations/', name: 'Collaborations', lead: 'scenius is the talent of a whole community', videos: 4 },
-  { path: '/transcendent-waves/', name: 'Transcendent Waves', lead: 'Contemporary ambient ritual', videos: 6 },
+  { path: '/transcendent-waves/', name: 'Transcendent Waves', lead: 'Contemporary ambient ritual', videos: 4 },
 ]
 
 test('the menu lists all seven pages, and every one of them answers', async ({ page, request }) => {

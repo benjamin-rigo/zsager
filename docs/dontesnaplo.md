@@ -87,6 +87,9 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Bemutatkozás tördelése (2026-12-18):** kiegyensúlyozott sorok; 1440 px-től mondatonként új sor (a böngészőben összevetve, a felhasználó választása).
 - **Nincs dőlt betű (2026-12-18):** a műcímek is állók, mert a dőlt linkek mellett az álló linkek következetlennek hatottak; a linket az aláhúzás jelöli.
 - **Az első képernyő (2026-12-18):** md-től a bevezetős oldalakon (About, Collaborations, Transcendent Waves) a második szakasz címe az első képernyőn látszik. Megoldás: csak a cím vagy idézet és egy „Read more” gomb, a kép a szöveg magasságában (a böngészőben összevetve, a felhasználó választása). Mobilra nem vonatkozik.
+- **Bevezetős hero (2026-12-18, javítás):** md-től kitölti a képernyőt, csak a következő szakasz címének hagy helyet; a csak szövegmagasságú kép széles kijelzőn csíkká lapult.
+- **About alcím (2026-12-18):** a kiemelt első mondat helyett a bio alcíme, „⁓ explorer of inner landscapes ⁓”.
+- **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.
 - **Nyitóportré mobilon (2026-12-18):** a fotó tetejét tükrözve kb. 50 px-szel megtoldottuk, a kép vágás nélkül, a saját arányában látszik (a 9:10-es `portrait-short` megszűnt), így a második menüsor sem lóg a hajra. Az About képe marad, ott a menü olvasható, és a bokeh tükrözése látszana.
 
 ## Nyitott

@@ -4,14 +4,13 @@ import { linkAttrs } from '../lib/link'
 import site from '../content/site.json'
 
 const links = site.links.filter((l) => l.href)
-const year = new Date().getFullYear()
 const nodes: Record<string, (string | { d: string })[][]> = outline
 const paths = (label: string) => nodes[`brand-${label.toLowerCase()}`].map(([, a]) => (a as { d: string }).d)
 ---
 <footer data-surface="dark" class="flex flex-col gap-related bg-background px-page py-group text-foreground md:flex-row md:items-center md:justify-between">
   <div class="flex flex-wrap gap-x-gutter gap-y-tight font-display">
     <a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a>
-    <p>© {year} {site.title}</p>
+    <p>© {site.copyrightYear} {site.title}</p>
   </div>
   <ul class="-mx-tight flex flex-wrap">
     {links.map((l) => (
