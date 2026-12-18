@@ -1,0 +1,86 @@
+{
+  "collaborations": {
+    "title": "Collaborations",
+    "quote": {
+      "text": "“Genius is the talent of an individual, scenius is the talent of a whole community.”",
+      "by": "Brian Eno"
+    },
+    "body": [
+      "Zságer values the creative power of collaboration, whether through spontaneous improvisation or carefully conceived multimedia projects. Over the years, he has worked with numerous producers and artists on live performances and releases. He has performed and created music alongside artists such as Дeva, Kalumet, Aiwa, Ábris Gryllus, Rozi Mákó or Siblicity. His independent label and creative community, <a href=\"https://freesequence.bandcamp.com\">Free Sequence</a>, is also rooted in this philosophy.",
+      "Beyond music, he has contributed to a wide range of audiovisual and interdisciplinary projects, working with contemporary visual and multimedia artists including Eszter Metzing, Gábor Karcis, Fukui Yusuke, Kati Katona, Gábor Szűcs and Szandra Mészáros."
+    ],
+    "image": {
+      "src": "/images/collaborations.jpg",
+      "alt": "Two musicians at a table of synthesizers under radiating light beams, the audience sitting on the floor around them"
+    },
+    "videos": [
+      {
+        "id": "cB60gkANNsE",
+        "title": "Transcendent Waves at Inota with Aiwa and Ábris Gryllus",
+        "year": 2026
+      },
+      {
+        "id": "hSufcVnEBMs",
+        "title": "Live with Kalumet, Disandat and Aiwa at the Free Sequence label night",
+        "year": 2026
+      },
+      {
+        "id": "AtICVzq6BB8",
+        "title": "Live with Siblicity and Coloboma at Totim Studio",
+        "year": 2021,
+        "lowres": true
+      },
+      {
+        "id": "YmUquAq-Ns0",
+        "title": "Aqua Obscura live feat. Дeva at Trafó",
+        "year": 2025
+      }
+    ]
+  },
+  "transcendent-waves": {
+    "title": "Transcendent Waves",
+    "lead": "Contemporary ambient ritual",
+    "body": [
+      "Founded in 2021 by Zságer Balázs, Transcendent Waves is an event and release series dedicated to contemporary ambient and experimental electronic music. Its live performances bring together artists with distinct visions to improvise and create something unique to each gathering, sometimes in an audiovisual setting.",
+      "What might we discover when we immerse ourselves in the all-enveloping world of sound? What happens in our minds as we listen?",
+      "The series takes its name from Lavender Suarez’s book <em>Transcendent Waves: How Listening Shapes Our Creative Lives</em>. It brings the mythical and the contemporary together through electronic compositions, immersive visuals and ambisonic sound. As the boundaries between self and surroundings, sound and silence begin to dissolve, deep listening becomes a contemporary ritual that makes room for creativity and self-reflection.",
+      "The series has featured performances by Abul Mogard, Monocolor, Rozi Mákó, Aiwa, Natalie Szende and Ábris Gryllus. <a href=\"https://freesequence.bandcamp.com/album/transcendent-waves-vol-1\">The first volume of the Transcendent Waves compilation</a> was released in 2023 and features an international lineup of electronic music producers."
+    ],
+    "image": {
+      "src": "/images/transcendent-waves.jpg",
+      "alt": "Seen from above, a performer at a table of synthesizers in a glass-walled hall, the audience lying and sitting on the floor around him in beams of light"
+    },
+    "videos": [
+      {
+        "id": "cB60gkANNsE",
+        "title": "Transcendent Waves at Inota",
+        "year": 2026
+      },
+      {
+        "id": "YmUquAq-Ns0",
+        "title": "Zságer Balázs and Дeva at Transcendent Waves",
+        "year": 2025
+      },
+      {
+        "id": "Uf_IdsOXMco",
+        "title": "Aiwa and Zságer Balázs at Magyar Zene Háza",
+        "year": 2023
+      },
+      {
+        "id": "AgOwQNEyGOc",
+        "title": "Live at Magyar Zene Háza",
+        "year": 2023
+      },
+      {
+        "id": "O3CYVTmgvSU",
+        "title": "Live at Transcendent Waves, part I",
+        "year": 2022
+      },
+      {
+        "id": "-r-K57pak0Q",
+        "title": "Live at Transcendent Waves, part II",
+        "year": 2022
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const pages = ['/', '/about/', '/releases/', '/releases/aqua-obscura/', '/releases/exuvia/', '/videos/', '/audiovisual/', '/dates/']
+const pages = ['/', '/about/', '/releases/', '/releases/aqua-obscura/', '/releases/exuvia/', '/videos/', '/audiovisual/', '/collaborations/', '/transcendent-waves/', '/dates/']
 
 for (const path of pages) {
   test(`every revealed element ends fully visible on ${path}`, async ({ page }) => {

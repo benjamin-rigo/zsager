@@ -163,8 +163,8 @@ describe('site.json', () => {
     for (const l of site.links) expect(l.href).toMatch(/^https:\/\//)
   })
 
-  it('has the five pages in the menu', () => {
-    expect(site.nav.map((n) => n.href)).toEqual(['/about', '/releases', '/videos', '/audiovisual', '/dates'])
+  it('has the seven pages in the menu', () => {
+    expect(site.nav.map((n) => n.href)).toEqual(['/about', '/releases', '/videos', '/audiovisual', '/collaborations', '/transcendent-waves', '/dates'])
   })
 
   it('has a datamosh on/off switch', () => {

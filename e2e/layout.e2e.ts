@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const pages = ['/', '/about/', '/releases/', '/releases/aqua-obscura/', '/releases/exuvia/', '/videos/', '/audiovisual/', '/dates/']
+const pages = ['/', '/about/', '/releases/', '/releases/aqua-obscura/', '/releases/exuvia/', '/videos/', '/audiovisual/', '/collaborations/', '/transcendent-waves/', '/dates/']
 
 for (const path of pages) {
   test(`the page ends with the footer on ${path}`, async ({ page }) => {
@@ -15,7 +15,7 @@ for (const path of pages) {
   })
 }
 
-for (const path of ['/releases/', '/releases/aqua-obscura/', '/releases/exuvia/', '/videos/', '/audiovisual/', '/dates/']) {
+for (const path of ['/releases/', '/releases/aqua-obscura/', '/releases/exuvia/', '/videos/', '/audiovisual/', '/collaborations/', '/transcendent-waves/', '/dates/']) {
   test(`the header runs seamlessly into the page on ${path}`, async ({ page }) => {
     await page.goto(path)
     const [header, below] = await page.evaluate(() => {
@@ -191,4 +191,18 @@ test('on desktop the releases show four covers in a row', async ({ page }, info)
   await page.goto('/releases/')
   const tops = await page.locator('main article').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
   expect(tops.filter((t) => t === tops[0]).length).toBe(4)
+})
+
+test('the header-height token matches the real header at every width', async ({ page }) => {
+  for (const width of [390, 480, 600, 700, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/dates/')
+    const [real, token] = await page.evaluate(() => {
+      const probe = document.createElement('div')
+      probe.style.height = 'var(--header-height)'
+      document.body.append(probe)
+      return [document.querySelector('header')!.getBoundingClientRect().height, probe.getBoundingClientRect().height]
+    })
+    expect(Math.abs(real - token), `${width}px: header ${real}, token ${token}`).toBeLessThan(1)
+  }
 })

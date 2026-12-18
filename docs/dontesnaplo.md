@@ -82,6 +82,8 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Videók éve (2026-12-18, Balázs kérése):** a Videos oldalon a cím mögött zárójelben az év. Forrás a YouTube-feltöltés éve; ahol ez eltér a felvételétől (pl. Inota: felvétel 2024, feltöltés 2026), Balázs jelezheti.
 - **Vimeo (2026-12-18, Balázs jelezte, hogy nem indulnak):** a négy, csak Vimeón lévő AV-munka (Fulldome MZH, Patchlab, Live Cinema Festival, Mass Syndrome) a Zagarmusic Vimeo-fiókjáról, ugyanabban a kattintásra induló lejátszóban, mint a YouTube-videók.
 - **Dátumok (2026-12-18, Balázs kérése):** a helyszín mellett külön mezőben a város (`city`), rövidítések kiírva („TW @ MZH” → „Transcendent Waves AV Edition”, Magyar Zene Háza, Budapest). Csak a biztos városok kerültek be; a bizonytalanokat Balázs adja meg (lista a 2026-12-18-i munkamenetben). Három új dátum 2027 elejére.
+- **Új oldalak (2026-12-18, Balázs kérése):** Collaborations és Transcendent Waves a menüben a Dates előtt; szöveg a Drive-on kapott dokumentumokból, fotó a Drive-ról. A „Transcendent Waves Live Playlist” lejátszási lista nem létezik egyik csatornán sem, helyette a TW-videók kártyákon. Az About szövegében a „Transcendent Waves” az új oldalra visz.
+- **Menü mobilon (2026-12-18):** két sorban, nem Menu gomb mögött (a böngészőben összevetve, a felhasználó választása).
 
 ## Nyitott
 

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from './Header.astro'
+import Section from './Section.astro'
+import VideoCard from './VideoCard.astro'
+import Footer from './Footer.astro'
+import site from '../content/site.json'
+import projects from '../content/projects.json'
+import groups from '../content/video-groups.json'
+import { linkHtml, withBase } from '../lib/link'
+import type { Video } from '../lib/types'
+
+interface Props {
+  slug: keyof typeof projects
+}
+const p = projects[Astro.props.slug] as {
+  title: string
+  quote?: { text: string; by: string }
+  lead?: string
+  body: string[]
+  image: { src: string; alt: string }
+  videos: { id: string; title: string; year: number; lowres?: boolean }[]
+}
+---
+<Base title={p.title}>
+  <Header />
+  <main class="flex flex-1 flex-col">
+    <h1 class="sr-only">{p.title}</h1>
+    <!-- the About page's opening, but the header stays off the photo: these photos are dark, the menu would vanish on them -->
+    <section data-surface="light" class="grid overflow-x-clip gap-x-group bg-background text-foreground md:grid-cols-2">
+      <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:pr-0">
+        <div class="flex flex-col gap-group">
+          {p.quote ? (
+            <figure data-reveal class="flex flex-col gap-row">
+              <blockquote class="font-display text-title text-pretty">{p.quote.text}</blockquote>
+              <figcaption class="text-muted-foreground">{p.quote.by}</figcaption>
+            </figure>
+          ) : (
+            <p data-reveal class="font-display text-title text-pretty">{p.lead}</p>
+          )}
+          <div data-reveal class="text-links flex flex-col gap-row">
+            {p.body.map((t) => <p set:html={linkHtml(t)} />)}
+          </div>
+        </div>
+      </div>
+      <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">
+        <img data-mosh src={withBase(p.image.src)} alt={p.image.alt} width="2000" height="1333" class="col-start-1 row-start-1 aspect-portrait size-full object-cover" />
+      </div>
+    </section>
+    <Section title={site.copy.videos} aboveEffect>
+      <div class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
+        {p.videos.map((v) => <VideoCard video={{ id: v.id, title: v.title } as Video} title={`${v.title} (${v.year})`} lowres={v.lowres ?? (groups.lowres as string[]).includes(v.id)} crop={(groups.crop as Record<string, number>)[v.id]} />)}
+      </div>
+    </Section>
+  </main>
+  <Footer />
+</Base>
