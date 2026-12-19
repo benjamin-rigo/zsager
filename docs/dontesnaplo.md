@@ -51,7 +51,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Szinkron két rétegben:** a generált fájlokat (`releases.json`, `videos.json`) a szinkron írja, a kézi réteget (`release-extras.json`, `video-groups.json`) soha. A YouTube-hírcsatorna csak az utolsó 15 videót adja, ezért a régieket megtartjuk.
 - **Videók csak besorolva:** csak a `music` és `live` listán szereplő videó jelenik meg; az új feltöltést kézzel kell besorolni. Ezzel a nem odaillő videók (például a Žagar-előzetes) nem kerülnek ki maguktól.
 - **Mockup és példányszám:** a Bandcamp-csomagazonosítóhoz kötve (a vásárlási link `#p…` része), nem a kiadás nevéhez, mert a név Bandcampen átírható.
-- **Deploy:** a napi szinkron után lefutnak a tesztek; ha a szinkron hibás adatot hoz, a deploy leáll, és a korábbi oldal marad kint.
+- **Deploy:** a heti szinkron után lefutnak a tesztek; ha a szinkron hibás adatot hoz, a deploy leáll, és a korábbi oldal marad kint.
 - **YouTube-link a láblécben:** a zagarmusic csatorna (Zságer sajátja), nem a Free Sequence-é.
 - **Táblázatok:** a sorok között sincs vonal.
 - **Fejléc mobilon:** az öt menüpont a név alatt, mert egy sorban 390 px-en nem fér el.
@@ -90,7 +90,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Bevezetős hero (2026-12-18, javítás):** md-től kitölti a képernyőt, csak a következő szakasz címének hagy helyet; a csak szövegmagasságú kép széles kijelzőn csíkká lapult.
 - **About alcím (2026-12-18):** a kiemelt első mondat helyett a bio alcíme, „⁓ explorer of inner landscapes ⁓”.
 - **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.
-- **Dates (2026-12-18):** fekete oldal, inverz (sötét) fejléc; az Upcoming a legkésőbbi dátummal kezd. Az elmúlt dátumok a napi újraépítéssel (04:00 UTC) maguktól az archívumba kerülnek.
+- **Dates (2026-12-18):** fekete oldal, inverz (sötét) fejléc; az Upcoming a legkésőbbi dátummal kezd. Az elmúlt dátumok a heti újraépítéssel (hétfő 04:00 UTC) maguktól az archívumba kerülnek; legfeljebb egy hétig még az Upcomingban látszanak (döntés 2026-12-19, napiról hetire).
 - **Dates fotó (2026-12-18):** a teljes ablakszélességben, a „Zságer by Nemerov” fotó (hangulatosabb, a felhasználó választása); md-től 3:1, mobilon 3:2. Az első, keskenyebb élő fotós változatot elvetettük.
 - **Press kit (2026-12-18):** a láblécben; amíg nincs link, halványan, „(coming soon)” felirattal (`site.press`).
 - **Photography oldal (2026-12-18):** új menüpont az Audiovisual után; fotózásonként dátum és hely, alatta rács, kattintásra nagy nézet, letöltés ellen súrlódás. A fotók még nincsenek meg.
