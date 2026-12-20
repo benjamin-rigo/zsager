@@ -5,9 +5,8 @@ import Section from '../components/Section.astro'
 import DiscographyTable from '../components/DiscographyTable.astro'
 import FilmographyTable from '../components/FilmographyTable.astro'
 import Footer from '../components/Footer.astro'
-import ReadMore from '../components/ReadMore.astro'
 import site from '../content/site.json'
-import { withBase } from '../lib/link'
+import { linkHtml, withBase } from '../lib/link'
 
 const [lead, ...rest] = site.bio
 const about = site.nav.find((n) => n.href === '/about')!.label
@@ -21,7 +20,9 @@ const about = site.nav.find((n) => n.href === '/about')!.label
       <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:justify-center md:pt-(--header-offset) md:pr-0">
         <div class="flex w-fit flex-col gap-group">
           <p data-reveal class="font-display text-title text-pretty" set:html={lead} />
-          <div data-reveal class="w-0 min-w-full"><ReadMore paragraphs={rest} /></div>
+          <div data-reveal class="flex w-0 min-w-full flex-col gap-row text-links">
+            {rest.map((t) => <p set:html={linkHtml(t)} />)}
+          </div>
         </div>
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">

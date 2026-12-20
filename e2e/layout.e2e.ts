@@ -252,11 +252,11 @@ test('the home intro is balanced, and from 1440 px each sentence starts a new li
   ])
 })
 
-test('from md up, the intro pages show the next section title on the first screen', async ({ page }, info) => {
+test('from md up, the project pages show the next section title on the first screen', async ({ page }, info) => {
   test.skip(info.project.name === 'mobile', 'the rule applies from md up')
   for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024]]) {
     await page.setViewportSize({ width, height })
-    for (const path of ['/about/', '/collaborations/', '/transcendent-waves/']) {
+    for (const path of ['/collaborations/', '/transcendent-waves/']) {
       await page.goto(path)
       const box = (await page.locator('main section').nth(1).locator('h2').boundingBox())!
       expect(box.y + box.height, `${path} ${width}x${height}`).toBeLessThanOrEqual(height)
@@ -267,8 +267,8 @@ test('from md up, the intro pages show the next section title on the first scree
   }
 })
 
-test('the intro pages open the rest of their text with Read more', async ({ page }) => {
-  for (const path of ['/about/', '/collaborations/', '/transcendent-waves/']) {
+test('the project pages open the rest of their text with Read more', async ({ page }) => {
+  for (const path of ['/collaborations/', '/transcendent-waves/']) {
     await page.goto(path)
     const more = page.locator('main section').first().locator('details')
     await expect(more.locator('p').first()).toBeHidden()
@@ -278,10 +278,19 @@ test('the intro pages open the rest of their text with Read more', async ({ page
 })
 
 test('opening Read more by keyboard moves the focus to the text', async ({ page }) => {
-  await page.goto('/about/')
+  await page.goto('/collaborations/')
   await page.locator('main summary').focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('main details > div')).toBeFocused()
+})
+
+test('the About page shows its whole text, without Read more', async ({ page }) => {
+  await page.goto('/about/')
+  const intro = page.locator('main section').first()
+  await expect(intro.locator('details')).toHaveCount(0)
+  const paragraphs = intro.locator('p')
+  expect(await paragraphs.count()).toBeGreaterThan(1)
+  for (const p of await paragraphs.all()) await expect(p).toBeVisible()
 })
 
 test('the footer carries the 2027 copyright', async ({ page }) => {
