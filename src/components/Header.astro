@@ -11,7 +11,7 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`)
   <nav>
     <ul class="flex flex-wrap gap-x-gutter gap-y-row lg:flex-nowrap lg:gap-x-related xl:gap-x-gutter">
       {site.nav.map((item) => (
-        <li><a href={withBase(item.href)} aria-current={current(item.href) ? 'page' : undefined} class="font-display text-body hover:link-underline aria-[current=page]:link-underline">{item.label}</a></li>
+        <li><a href={withBase(item.href)} aria-current={current(item.href) ? 'page' : undefined} class="font-display text-body aria-[current=page]:link-underline">{item.label}</a></li>
       ))}
     </ul>
   </nav>

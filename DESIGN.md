@@ -55,7 +55,7 @@ A felülíráshoz elég egy osztály: az alapszabály `:where()`-rel nulla súly
 
 ## Szín
 
-Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe beolvad. A `muted-foreground` csak letiltott elemen van. Hierarchiát méret és betű ad, nem szín. Folyó szövegben a link ugyanilyen színű, ezért félkövér (Raleway 700) jelöli, aláhúzás nélkül; rámutatásra 2 px-es aláhúzás (`link-offset` 4 px távolsággal) (`text-links`; WCAG 1.4.1: nem a szín jelöli, döntés 2026-12-20, előtte aláhúzott). Menüben és láblécben, ahol a link szerepe egyértelmű, csak rámutatásra aláhúzott.
+Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe beolvad. A `muted-foreground` csak letiltott elemen van. Hierarchiát méret és betű ad, nem szín. Folyó szövegben a link ugyanilyen színű, ezért félkövér (Raleway 700) jelöli, aláhúzás nélkül (`text-links`; WCAG 1.4.1: nem a szín jelöli, döntés 2026-12-20, előtte aláhúzott). Rámutatásra egyik link sem kap aláhúzást, sem a szövegben, sem a menüben, sem a láblécben (döntés 2026-12-20). Aláhúzás csak a menü aktuális pontján van (`link-underline`: 2 px, `link-offset` 4 px távolsággal), az jelzi, melyik oldalon vagy.
 
 ## Zajos háttér
 

@@ -354,21 +354,18 @@ test('the intro text has one measure on every intro page, never running up to th
   }
 })
 
-test('every text link underlines the same way on hover: menu, footer, running text', async ({ page }, info) => {
+test('no text link underlines on hover; only the current menu item is underlined', async ({ page }, info) => {
   test.skip(info.project.name === 'mobile', 'hover needs a mouse')
   await page.goto('/about/')
-  const look = async (sel: string) => {
+  const line = async (sel: string, hover = true) => {
     const a = page.locator(sel).first()
-    await a.hover()
-    return a.evaluate((e) => {
-      const s = getComputedStyle(e)
-      return [s.textDecorationLine, s.textDecorationThickness, s.textUnderlineOffset].join(' ')
-    })
+    if (hover) await a.hover()
+    return a.evaluate((e) => getComputedStyle(e).textDecorationLine)
   }
-  const prose = await look('main .text-links a')
-  expect(prose).toMatch(/^underline 2px/)
-  expect(await look('header nav a:not([aria-current])')).toBe(prose)
-  expect(await look('footer a[href^="mailto:"]')).toBe(prose)
+  for (const sel of ['main .text-links a', 'header nav a:not([aria-current])', 'footer a[href^="mailto:"]']) {
+    expect(await line(sel), sel).toBe('none')
+  }
+  expect(await line('header nav a[aria-current="page"]', false)).toBe('underline')
 })
 
 test('on a phone the discography and filmography rows start with the title', async ({ page }, info) => {

@@ -54,7 +54,7 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
           <li>
             <figure class="flex flex-col gap-tight">
               <blockquote><p>“{q.quote}”</p></blockquote>
-              <figcaption class="text-muted-foreground">{q.url ? <a href={q.url} {...linkAttrs(q.url)} class="hover:link-underline">{q.source}</a> : q.source}</figcaption>
+              <figcaption class="text-muted-foreground">{q.url ? <a href={q.url} {...linkAttrs(q.url)}>{q.source}</a> : q.source}</figcaption>
             </figure>
           </li>
         ))}

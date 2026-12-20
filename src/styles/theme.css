@@ -176,20 +176,17 @@
   }
 }
 
-/* the one underline of every text link (menu, footer, running text), on hover and for the current page */
+/* the current menu item's underline; links get none on hover (decision 2026-12-20) */
 @utility link-underline {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: var(--link-offset);
 }
 
-/* links inside running text: same colour as the text, so bold marks them (WCAG 1.4.1, not by colour); underlined on hover */
+/* links inside running text: same colour as the text, so bold marks them (WCAG 1.4.1, not by colour) */
 @utility text-links {
   & a {
     font-weight: 700;
-  }
-  & a:hover {
-    @apply link-underline;
   }
 }
 

@@ -91,6 +91,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Collaborations szöveg (2026-12-20):** mint az About: nincs „Read more”, a teljes szöveg kint van. 
 - **Transcendent Waves szöveg (2026-12-20):** itt sincs „Read more”, a teljes szöveg kint van. A gomb (`ReadMore`) így egyik oldalon sem kell, kikerült; vele az első képernyős szabály is.
 - **Bevezető sorhossza (2026-12-20):** a három bevezetős oldalon egy sorhossz, legfeljebb 65 karakter (`max-w-prose`). Előtte az About keskeny volt, a projektoldalakon a szöveg majdnem a képig ért.
+- **Link rámutatásra (2026-12-20):** egyik link sem kap aláhúzást rámutatásra (szöveg, menü, lábléc). Aláhúzás csak a menü aktuális pontján marad.
 - **Linkek (2026-12-20):** a folyó szövegben félkövér, aláhúzás nélkül; rámutatásra aláhúzott. Előtte aláhúzott volt.
 - **Sorköz (2026-12-20):** a folyó szöveg sortávja 24 / 28 px (mobil / lg-től), a böngészőben összevetett három változatból a legtágabb (C). A `body` sortávja a menüben, táblázatban és kártyán marad.
 - **Tördelés (2026-12-20):** egy szabály mindenhol: címek kiegyensúlyozva, folyó szöveg árva szó nélkül, keskeny táblázatcellák kiegyensúlyozva, dátum, gomb, menüpont és linkelt név nem törik. Mindenhol végignézve 1440, 1024, 768, 390 és 360 px-en; javítva a 1024 px-en két sorba tört dátumok.

@@ -9,9 +9,9 @@ const paths = (label: string) => nodes[`brand-${label.toLowerCase()}`].map(([, a
 ---
 <footer data-surface="dark" class="flex flex-col gap-related bg-background px-page py-group text-foreground md:flex-row md:items-center md:justify-between">
   <div class="flex flex-wrap gap-x-gutter gap-y-tight font-display">
-    <a href={`mailto:${site.email}`} class="hover:link-underline">{site.email}</a>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
     {site.press.href ? (
-      <a href={site.press.href} {...linkAttrs(site.press.href)} class="hover:link-underline">{site.press.label}</a>
+      <a href={site.press.href} {...linkAttrs(site.press.href)}>{site.press.label}</a>
     ) : (
       <p class="text-muted-foreground">{site.press.label} ({site.copy.comingSoon})</p>
     )}
