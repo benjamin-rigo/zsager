@@ -210,5 +210,5 @@ Döntés 2026-12-20. Minden a `Base` fejében, adat a `site.json`-ban:
 - **Strukturált adat** (schema.org, JSON-LD): főoldal `Person` (a közösségi linkekkel), kiadványoldal `MusicAlbum`, Dates oldal a közelgő események `MusicEvent`-ként. Az elmúlt események kimaradnak, mert a Google csak a jövőbelieket mutatja.
 - **`sitemap.xml` és `robots.txt`:** a menüből és a kiadványokból generálva; a `/dev` oldalak nincsenek benne.
 - **404-oldal:** saját, a menüvel, a főoldalra vivő gombbal, `noindex`.
-- **Favicon:** ideiglenes fehér Z fekete alapon (`public/favicon.svg`), amíg nincs döntés a jelről.
+- **Favicon:** a logó Z betűje (Space Grotesk 500) fehéren, fekete alapon, a négyzet kb. 70%-át kitöltve, hogy 16 px-en is olvasható legyen (döntés 2026-12-20). `favicon.png` (96 px), `apple-touch-icon.png` (180 px), `icon-512.png`; a betűtípusból renderelve.
 

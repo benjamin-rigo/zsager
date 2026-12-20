@@ -92,7 +92,7 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Linkek (2026-12-20):** a folyó szövegben félkövér, aláhúzás nélkül; rámutatásra aláhúzott. Előtte aláhúzott volt.
 - **Sorköz (2026-12-20):** a folyó szöveg sortávja 24 / 28 px (mobil / lg-től), a böngészőben összevetett három változatból a legtágabb (C). A `body` sortávja a menüben, táblázatban és kártyán marad.
 - **Tördelés (2026-12-20):** egy szabály mindenhol: címek kiegyensúlyozva, folyó szöveg árva szó nélkül, keskeny táblázatcellák kiegyensúlyozva, dátum, gomb, menüpont és linkelt név nem törik. Mindenhol végignézve 1440, 1024, 768, 390 és 360 px-en; javítva a 1024 px-en két sorba tört dátumok.
-- **SEO (2026-12-20):** oldalankénti leírás, kanonikus URL, megosztási előnézet, strukturált adat (előadó, album, közelgő események), sitemap, robots.txt, saját 404-oldal. A favicon ideiglenes; a végleges jelről később döntünk.
+- **SEO (2026-12-20):** oldalankénti leírás, kanonikus URL, megosztási előnézet, strukturált adat (előadó, album, közelgő események), sitemap, robots.txt, saját 404-oldal. Favicon: a logó Z betűje fekete alapon (a felhasználó kérése). Saját domain később.
 - **Bevezetős hero (2026-12-18, javítás):** md-től kitölti a képernyőt, csak a következő szakasz címének hagy helyet; a csak szövegmagasságú kép széles kijelzőn csíkká lapult.
 - **About alcím (2026-12-18):** a kiemelt első mondat helyett a bio alcíme, „⁓ explorer of inner landscapes ⁓”.
 - **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.
