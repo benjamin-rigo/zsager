@@ -51,7 +51,7 @@ Egy szabály mindenhol (döntés 2026-12-20), a `theme.css` alaprétegében, ele
 - **Egységek nem törnek ketté**: dátum, gomb, menüpont, a folyó szövegben linkelt név („Eternal Beta Mode”, „Transcendent Waves”). 360 px-en mérve sehol nem lóg ki.
 - **Nincs elválasztás és kézi sortörés**, egy kivétel: a főoldal bemutatkozása `wide`-tól mondatonként.
 
-A felülíráshoz elég egy osztály: az alapszabály `:where()`-rel nulla súlyú. Csak a `text-wrap-style` állítható, mert a `text-balance` osztály a tördelés tiltását is felülírná. Ellenőrzés: e2e teszt a szabályra, és arra, hogy egy dátum 360 és 1024 px között soha nem törik két sorba.
+A felülíráshoz elég egy osztály: az alapszabály `:where()`-rel nulla súlyú. Csak a `text-wrap-style` állítható (`wrap-balance` segédosztály), mert a Tailwind `text-balance` osztálya a tördelés tiltását is felülírná. Ellenőrzés: e2e teszt a szabályra, és arra, hogy egy dátum 360 és 1024 px között soha nem törik két sorba.
 
 ## Szín
 
@@ -59,7 +59,7 @@ Felületenként egy szövegszín (`foreground`); a vázlat #ececec link-színe b
 
 ## Zajos háttér
 
-A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most a főoldalon az Events, az About oldalon a Filmography szakaszon van (`Section noise`).
+A vázlat generatív hátteréből (Squarespace, Events szakasz: fekete és sötétszürke, zaj, torzítás, elmosás). Egymás utáni fekete szakaszokat választ el; most csak az About oldal Filmography szakaszán van (`Section noise`).
 
 - Nagy, puha foltokból álló, nagyon lassan hullámzó zaj (3 oktáv, döntés 2026-12-04: kevésbé részletes; időlépték 0,01/s) `noise-dark` (#000000) és `noise-light` (#161616; a vázlat darkAccent színénél, #1d1d1d, sötétebb, döntés 2026-12-04: épp hogy nem fekete, egy kis szürkével) között, WebGL-lel.
 - A vászon a szakasz méretében rajzol (a szemcse pixelenként éles); a foltok puhaságát a nagy léptékű, 3 oktávos zaj adja.
@@ -92,7 +92,7 @@ Minden szakasz ugyanúgy épül (`Section`): fent egy sorban a cím és, ha van,
 | `section` | 64 / md 96 / lg 128 | szakasz teteje és alja (vázlat: ~137) |
 | `page` | 16 / md 24 / lg 64 | oldalszél |
 
-Nyitórész (döntés 2026-12-05): felépítése az About bemutatkozásáé. md-től két egyenlő fél, köztük `group`; balra a szöveg és a gomb függőlegesen középen (`px-page`, felül `header-offset`, alul `section`), jobbra a portré a kijelző jobb széléig, a lap tetejéig (a fejléc alá, a fejléc átlátszó, sötét szöveggel a világos képen) és a szakasz aljáig, a nyitórész kitölti a fejléc és a lábléc közti teljes magasságot, a portré is ennyi magas (döntés 2026-12-13: a lábléc alá nem kerülhet üres sáv). A bemutatkozás kiegyensúlyozott sorokban törik (`text-balance`), `wide`-tól (90rem, 1440 px) mondatonként új sorban (`site.json`, `<br class="max-wide:hidden">`; ott az első mondat egy sorba fér; döntés 2026-12-18). Mobilon (md alatt) felül a portré teljes szélességben a fejléc mögött, a saját arányában, vágás nélkül; alatta `group` távolságra a szöveg, alul `section`. Mobilon külön kép (`portrait.mobileSrc`): az eredeti fotó felső szélét tükrözve 200 képponttal megtoldottuk (1600×2190), hogy a kétsoros menü teljes egészében a világos háttéren álljon (döntés 2026-12-18).
+Nyitórész (döntés 2026-12-05): felépítése az About bemutatkozásáé. md-től két egyenlő fél, köztük `group`; balra a szöveg és a gomb függőlegesen középen (`px-page`, felül `header-offset`, alul `section`), jobbra a portré a kijelző jobb széléig, a lap tetejéig (a fejléc alá, a fejléc átlátszó, sötét szöveggel a világos képen) és a szakasz aljáig, a nyitórész kitölti a fejléc és a lábléc közti teljes magasságot, a portré is ennyi magas (döntés 2026-12-13: a lábléc alá nem kerülhet üres sáv). A bemutatkozás kiegyensúlyozott sorokban törik (`wrap-balance`), `wide`-tól (90rem, 1440 px) mondatonként új sorban (`site.json`, `<br class="max-wide:hidden">`; ott az első mondat egy sorba fér; döntés 2026-12-18). Mobilon (md alatt) felül a portré teljes szélességben a fejléc mögött, a saját arányában, vágás nélkül; alatta `group` távolságra a szöveg, alul `section`. Mobilon külön kép (`portrait.mobileSrc`): az eredeti fotó felső szélét tükrözve 200 képponttal megtoldottuk (1600×2190), hogy a kétsoros menü teljes egészében a világos háttéren álljon (döntés 2026-12-18).
 
 ## Képek
 
@@ -100,15 +100,15 @@ Borító 1:1, videó 16:9, fekvő kép 5:4 (`landscape`), portré 4:5 (a vázlat
 
 ## Kártya (kiadvány)
 
-Borító, cím (`heading`), leírás (`body`, legfeljebb 4 sor, utána levágva), meta sor (év · formátumok). A borító és a cím a Bandcamp-oldalra visz; „Read more” link nincs. Ha van fizikai változat, alatta a gomb. A vázlatban a kártyák magassága a leírás hossza miatt 134 és 246 px között szórt; a 4 soros vágás ezt egységesíti.
+Borító, alatta `related` távolságra a cím (`heading`) és a meta sor (év · típus). Az egész kártya a kiadvány aloldalára visz; leírás, Bandcamp-link és gomb a kártyán nincs (azok az aloldalon vannak). Rámutatásra a borító `thumb-hover`-rel nagyobb, mint a videókártyán.
 
 ## Kártya (videó)
 
-Felépítése a kiadványkártyáé: kép 16:9, alatta `related` távolságra a cím, `body` méretben (döntés 2026-12-05). Szöveg és sötétítés nincs a képen, hogy a görgetéses hatást ne zavarja. A link neve a videó címe. Ugyanúgy jelenik meg, mint a kiadványkártya. Nincs „Play” felirat (döntés 2026-12-04: fölösleges). A Videos oldalon a cím mögött zárójelben az év, a YouTube-feltöltés éve (döntés 2026-12-18, Balázs kérése; előtte nem volt évszám); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, illetve Vimeón `dnt=1`, sütik nélkül, automatikus lejátszással; a Vimeo-munkák az Audiovisual oldalon saját képpel, döntés 2026-12-18); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A főoldalon 4 videó (2×2), a „See all” a YouTube-csatornára visz, ugyanazzal a felirattal, mint a kiadványoknál.
+Felépítése a kiadványkártyáé: kép 16:9, alatta `related` távolságra a cím, `body` méretben (döntés 2026-12-05). Szöveg és sötétítés nincs a képen, hogy a görgetéses hatást ne zavarja. A link neve a videó címe. Ugyanúgy jelenik meg, mint a kiadványkártya. Nincs „Play” felirat (döntés 2026-12-04: fölösleges). A Videos oldalon a cím mögött zárójelben az év, a YouTube-feltöltés éve (döntés 2026-12-18, Balázs kérése; előtte nem volt évszám); a kattinthatóságot a rámutatáskori nagyítás jelzi. Kattintásra a kép helyén elindul a videó (youtube-nocookie, illetve Vimeón `dnt=1`, sütik nélkül, automatikus lejátszással; a Vimeo-munkák az Audiovisual oldalon saját képpel, döntés 2026-12-18); előtte csak a kép töltődik be. Szkript nélkül a kártya a YouTube-oldalra visz. A kártya a Videos oldalon, a kiadványok aloldalán és a projektoldalak videósorában van; a főoldal csak a nyitórész, videó ott nincs.
 
 ## Diszkográfia-táblázat és About
 
-Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: `row` tér, vonal nélkül). md-től 12 hasáb: év 1, előadó 2, cím 3, szerep 2, kiadó 2, formátum 2. Forrás: Balázs Discography.docx-e (`discography.json`); a szerep csak ott, ahol a lista megadja. Mobilon négy sor: év és előadó; cím; szerep; kiadó és formátum (üres szerep vagy kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
+Ugyanaz a sorstílus, mint az eseménytáblázaté (`src/lib/table.ts`: `row` tér, vonal nélkül). md-től 12 hasáb: év 1, előadó 2, cím 3, szerep 2, kiadó 2, formátum 2. Forrás: Balázs Discography.docx-e (`discography.json`); a szerep csak ott, ahol a lista megadja. Mobilon négy sor: a cím elöl, utána év és előadó; szerep; kiadó és formátum (döntés 2026-12-20: a cím legyen elöl; a Filmography ugyanígy) (üres szerep vagy kiadó nem hagy rést). Csoportosítás nincs, az év oszlop.
 
 A bevezetős oldalak (About, Collaborations, Transcendent Waves) teljes szövege kint van, gomb nélkül (`Prose`; döntés 2026-12-20, előtte „Read more” mögött). A cím és a szöveg mindhárom oldalon egy sorhosszban fut: legfeljebb `max-w-prose` (65 karakter), mint a főoldal bemutatkozása, így a kép előtt mindig marad levegő (döntés 2026-12-20: előtte az About a cím szélességéhez igazodott és keskeny volt, a projektoldalak a képig értek; e2e teszt 1440, 1024 és 768 px-en). md-től a bevezető legalább `intro-height` magas (100svh − `intro-peek`, ahol `intro-peek` = `section` + a cím sormagassága + `group`; a fejléc alatti oldalakon `intro-height-under-header`), és a szöveggel nő; a kép ennyi magas, a szöveg függőlegesen középen (döntés 2026-12-18: a csak szövegmagasságú kép széles kijelzőn csíkká lapult). A korábbi szabály, hogy a következő szakasz címe az első képernyőn látszódjon, a teljes szöveggel megszűnt. Mobilon a projektoldalak képe a fotó saját arányában (3:2) látszik.
 

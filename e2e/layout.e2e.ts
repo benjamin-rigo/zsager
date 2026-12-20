@@ -353,3 +353,37 @@ test('the intro text has one measure on every intro page, never running up to th
     expect(Math.max(...widths) - Math.min(...widths), `${width} ${widths}`).toBeLessThanOrEqual(1)
   }
 })
+
+test('every text link underlines the same way on hover: menu, footer, running text', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'hover needs a mouse')
+  await page.goto('/about/')
+  const look = async (sel: string) => {
+    const a = page.locator(sel).first()
+    await a.hover()
+    return a.evaluate((e) => {
+      const s = getComputedStyle(e)
+      return [s.textDecorationLine, s.textDecorationThickness, s.textUnderlineOffset].join(' ')
+    })
+  }
+  const prose = await look('main .text-links a')
+  expect(prose).toMatch(/^underline 2px/)
+  expect(await look('header nav a:not([aria-current])')).toBe(prose)
+  expect(await look('footer a[href^="mailto:"]')).toBe(prose)
+})
+
+test('on a phone the discography and filmography rows start with the title', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'the order only changes on a phone')
+  await page.goto('/about/')
+  for (const [table, title] of [
+    ['discography', 'Eternal Beta Mode'],
+    ['filmography', ''],
+  ] as const) {
+    const row = page.locator(`main section:has(h2:text-is("${table === 'discography' ? 'Discography' : 'Filmography'}")) li`).first()
+    const first = await row.evaluate((li) => {
+      const kids = ([...li.children] as HTMLElement[]).filter((k) => k.getBoundingClientRect().height > 0)
+      return kids.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0].textContent!.trim()
+    })
+    if (title) expect(first, table).toBe(title)
+    else expect(first, table).not.toMatch(/^\d{4}/)
+  }
+})

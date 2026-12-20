@@ -21,7 +21,7 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
 <article class="z-20 grid gap-y-section px-page pt-group pb-section">
   <div class="grid gap-x-gutter gap-y-group md:grid-cols-12 md:items-start">
     <div class="flex flex-col gap-group md:col-span-6 lg:col-span-5">
-      <img data-reveal data-mosh src={withBase(`/covers/${r.slug}.jpg`)} alt={`${r.title} cover`} width="1200" height="1200" class="aspect-square w-full object-cover" />
+      <img data-reveal data-mosh src={withBase(`/covers/${r.slug}.jpg`)} alt={`${r.title} ${site.copy.cover}`} width="1200" height="1200" class="aspect-square w-full object-cover" />
       <!-- on desktop the tracklist and credits sit under the cover; the copy below serves smaller screens -->
       <ReleaseFacts release={r} class="hidden lg:grid" />
     </div>
@@ -54,7 +54,7 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
           <li>
             <figure class="flex flex-col gap-tight">
               <blockquote><p>“{q.quote}”</p></blockquote>
-              <figcaption class="text-muted-foreground">{q.url ? <a href={q.url} {...linkAttrs(q.url)} class="hover:underline">{q.source}</a> : q.source}</figcaption>
+              <figcaption class="text-muted-foreground">{q.url ? <a href={q.url} {...linkAttrs(q.url)} class="hover:link-underline">{q.source}</a> : q.source}</figcaption>
             </figure>
           </li>
         ))}

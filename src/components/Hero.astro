@@ -5,7 +5,7 @@ import { withBase } from '../lib/link'
 ---
 <section data-surface="light" class="[--stagger:var(--stagger-hero)] grid flex-1 overflow-x-clip gap-x-group gap-y-group bg-background text-foreground -mt-(--header-height) md:grid-cols-2">
   <div class="flex flex-col items-start justify-center gap-related px-page pb-section md:pt-(--header-offset) md:pr-0">
-    <p data-reveal="slow" data-reveal-order="1" class="max-w-prose text-lead text-balance" set:html={site.intro} />
+    <p data-reveal="slow" data-reveal-order="1" class="max-w-prose text-lead wrap-balance" set:html={site.intro} />
     <div data-reveal="slow" data-reveal-order="1.25"><Button href="/about">{site.copy.learnMore}</Button></div>
   </div>
   <picture data-reveal="slow" data-reveal-order="0" data-reveal-from="right" class="order-first grid md:order-none">

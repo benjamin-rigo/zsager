@@ -10,7 +10,7 @@ const { release } = Astro.props
 <article data-reveal>
   <a href={withBase(`/releases/${release.slug}/`)} class="group flex flex-col gap-related">
     <div class="overflow-hidden">
-      <img data-mosh src={withBase(`/covers/${release.slug}.jpg`)} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-102" />
+      <img data-mosh src={withBase(`/covers/${release.slug}.jpg`)} alt="" width="700" height="700" loading="lazy" class="aspect-square w-full object-cover transition-[scale] duration-hover ease-reveal group-hover:scale-(--thumb-hover)" />
     </div>
     <span class="flex flex-col gap-tight">
       <span class="font-display text-heading">{release.title}</span>

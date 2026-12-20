@@ -117,15 +117,12 @@
     "latestReleases": "Latest Releases",
     "seeAll": "See all",
     "videos": "Videos",
-    "events": "Events",
     "upcoming": "Upcoming",
     "discography": "Discography",
     "buyOnBandcamp": "Buy on Bandcamp",
     "soldOut": "Sold out",
     "comingSoon": "coming soon",
-    "skipToContent": "Skip to content",
     "filmography": "Filmography",
-    "checkReleases": "Check releases",
     "releases": "Releases",
     "listen": "Listen on Bandcamp",
     "credits": "Credits",
@@ -142,7 +139,7 @@
     "video": "Video",
     "notFound": "Page not found",
     "notFoundText": "This page does not exist or has moved.",
-    "backHome": "Back to the home page"
-  },
-  "tagline": "explorer of inner landscapes"
+    "backHome": "Back to the home page",
+    "cover": "cover"
+  }
 }

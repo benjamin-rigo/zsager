@@ -1,7 +1,7 @@
 ---
 import site from '../content/site.json'
 import { withBase } from '../lib/link'
-import { buttonBase } from '../lib/button'
+import { buttonBase, buttonEnabled } from '../lib/button'
 import type { Shoot } from '../lib/types'
 
 interface Props {
@@ -33,7 +33,7 @@ const heading = (s: Shoot) => `${month.format(new Date(s.date))} – ${site.copy
 
 <dialog data-viewer data-surface="dark" class="size-full max-h-none max-w-none bg-background p-0 text-foreground" aria-label={site.copy.photography}>
   <div class="flex size-full flex-col items-end gap-related p-page">
-    <button type="button" data-close class:list={[buttonBase, 'border-foreground hover:bg-foreground hover:text-background']}>{site.copy.close}</button>
+    <button type="button" data-close class:list={[buttonBase, buttonEnabled]}>{site.copy.close}</button>
     <div data-stage class="contents"></div>
   </div>
 </dialog>
