@@ -39,21 +39,25 @@ Az oldal „Videos” része egy YouTube-lejátszási listából frissül magát
 - **Diszkográfia:** a lista a magyar Wikipédia-szócikkből bővült, új „Role” oszloppal. A saját és Žagar-lemezeknél „Composer, producer” áll; nézd át, hogy jó-e. Ezeknél nincs szerep, írd meg, mi volt: Sena – New Morning, Trevira Modern, Yonderboi – Pabadam, Future Sound of Budapest Vol. 2, Garderobe – Golden Age. Ahol a formátum hiányzik (pl. Early Works, Ghost Orchid), azt is pótold, ha tudod. Az „Eternal Beta Mode” és a „Sacral Design” formátuma és éve a Bandcampről jön.
 - **Bemutatkozás:** a Wikipédia-cikk állításai mellett „[forrás?]” áll; az oldalon ezekből a kiadók (2019), a Transcendent Waves (2022) és a fesztiválok (Róma, Krakkó, London, Berlin, Szöul, Peking) szerepelnek. Nézd át, hogy pontosak-e.
 
-## 6. Frissítés ChatGPT-vel (Codex)
+## 6. Frissítés ChatGPT-vel
 
-Az eseményeket, a bemutatkozó szöveget, a linkeket és a diszkográfiát a ChatGPT Codex nevű része tudja frissíteni; kódhoz nem kell nyúlnod. Az oldal minden más része (kiadványok, videók) magától frissül.
+Az eseményeket, az új Bandcamp-kiadványokat és a szövegeket a ChatGPT veszi fel, és ő is teszi ki az oldalra. Kódhoz nem kell nyúlnod, linket sem kell bemásolnod. A videók maguktól frissülnek.
 
-**Egyszeri beállítás**
-- A ChatGPT-ben nyisd meg a Codexet, és kösd össze a GitHub-fiókoddal.
-- Engedd hozzá az oldal repójához (amíg Benjamin fiókján van, ő meghív közreműködőnek; az átadás után a sajátod).
+**Egyszeri beállítás:** a lépések és a bemásolandó szöveg a `docs/chatgpt-projekt.md`-ben vannak (GitHub összekötése, „Zságer web” projekt, ügynök mód). Ezt Benjamin végigcsinálja veled.
 
-**Egy frissítés**
-1. Írd meg a Codexnek, mit szeretnél, pl. „Add hozzá az eseményekhez: 2027. január 15., Turbina, Budapest, Transcendent Waves, live”.
-2. A Codex elkészíti a módosítást, és nyit egy pull requestet (javaslatot).
-3. A GitHubon a pull requestnél megjelenik egy „Check” ellenőrzés. Ha zöld, nyomd meg a **Merge** gombot; ha piros, kérd meg a Codexet, hogy javítsa.
-4. Kb. 2 perc múlva élesben van.
+**Egy frissítés:** a „Zságer web” projektben nyiss új beszélgetést ügynök módban („+” → Agent mode), és írd le, mi változott, soronként:
 
-Tipp: múltbeli eseményt nem kell törölni, és a sorrenddel sem kell foglalkozni, az oldal maga rendezi. Ha valami nem tetszik, a pull request visszavonható, vagy egyszerűen kérd a Codextől az előző állapotot.
+```
+2027. március 6., Akvárium Klub, Budapest.
+új bandcamp kiadvány
+update
+```
+
+- Minden sorra visszaírja, mit értett belőle. Ha valamit rosszul értett, javítsd ki egy mondatban.
+- Az **update** szóra mindent egyszerre elvégez, ellenőrzi, és kiteszi az oldalra. Kb. 3–5 perc múlva kint van.
+- Ha nem adsz címet, az esemény címe „Live act” lesz. Ha más kell, írd a dátum elé, például: „AV performance, 2027. március 6., Akvárium Klub, Budapest”.
+- Múltbeli eseményt nem kell törölni, és a sorrenddel sem kell foglalkozni, az oldal maga rendezi.
+- Ha valami félrement, írd meg neki („vedd ki a március 6-i eseményt”, majd update), vagy szólj Benjaminnak.
 
 ---
 

@@ -2,12 +2,29 @@
 
 Statikus Astro oldal, GitHub Pages. A `main` ágra került változás kb. 2 perc múlva élesben van. Balázs magyarul vagy angolul kér, rövid mondatokkal; az oldal szövegei angolul vannak.
 
+## Balázs üzenetei: gyűjtés, majd „update”
+
+Balázs egy ChatGPT-projektben, rövid sorokban ír, és a végén azt írja: **update**. Például:
+
+```
+2027. március 6., Akvárium Klub, Budapest.
+új bandcamp kiadvány
+update
+```
+
+1. **Amíg nincs „update”:** minden sort jegyezz fel, és egy rövid sorban erősítsd meg, mit értettél belőle („Felírtam: esemény, 2027-03-06, Akvárium Klub, Budapest, Live act”). Még ne nyúlj a repóhoz. Ha egy sorból hiányzik valami, ami nélkül nem megy (például a dátum), kérdezz vissza egy mondatban.
+2. **„update”-re:** minden feljegyzett kérést egyszerre végezz el, egy ágon, egy pull requestben (lásd lent).
+3. **Esemény:** dátum, helyszín, város, ebben a sorrendben, vesszővel. Ha nincs cím, a cím `Live act`. A „Live w/ Aiwa”, „AV performance”, „DJ set”, „Transcendent Waves” szavakat címnek vedd.
+4. **„új bandcamp kiadvány”:** ügynök módban, a böngészővel nyisd meg a https://freesequence.bandcamp.com/music és a https://zsagerbalazs.bandcamp.com/music oldalt. Keresd ki azokat a kiadványokat, amelyeknek az előadói között Zságer Balázs is szerepel, és amelyek URL-je még nincs a `releases.json`-ban. Mindet nyisd meg, és az „Új Bandcamp-kiadvány” rész szerint vedd fel. Link nem kell Balázstól. Ha nincs új kiadvány, ezt írd meg, és ne változtass semmit.
+5. **A válaszod a végén** két-három sor: mi került fel, a PR linkje, és hogy kint van-e már az oldalon.
+
 ## A munka menete
 
-1. Csak a kért tartalmat változtasd meg, a `src/content/` mappában.
-2. Futtasd: `npm ci`, `npm test`, `npm run build`. Mindhárom legyen zöld.
+1. Csak a kért tartalmat változtasd meg, a `src/content/` mappában. A JSON-fájlokba csak új elemet szúrj be. A meglévő elemeket betűre hagyd meg, akkor is, ha az egész fájlt újra kell írnod.
+2. Új ágon dolgozz (`content/…`), a `main`-re közvetlenül ne írj.
 3. Nyiss pull requestet rövid magyar leírással: mi változott, egy mondatban.
-4. Ha valami nem egyértelmű (hiányzó dátum, ismeretlen helyszín), ne találgass: kérdezz vissza a PR leírásában, és hagyd ki az adott tételt.
+4. Várd meg a PR „Check” ellenőrzését (teszt és build, kb. 1 perc). Ha zöld, merge-öld (squash): Balázs „update”-je ezt is kéri, és kb. 2 perc múlva élesben van. Ha piros, ne merge-öld: olvasd el a hibát, javítsd ugyanazon az ágon, és várd meg újra.
+5. Ha valami nem egyértelmű (hiányzó dátum, ismeretlen helyszín), ne találgass: azt a tételt hagyd ki, és kérdezz vissza a válaszodban.
 
 ## Mit hol találsz
 
@@ -28,7 +45,8 @@ Statikus Astro oldal, GitHub Pages. A `main` ágra került változás kb. 2 perc
 
 ## Új Bandcamp-kiadvány
 
-1. A kiadvány Bandcamp-oldala: ha a Free Sequence-en is kint van, a `freesequence.bandcamp.com` címet használd, különben a `zsagerbalazs.bandcamp.com`-ot. Ha nem tudod megnyitni az oldalt (a Bandcamp néha letiltja a gépi olvasást), ne találj ki adatot: kérd meg Balázst, hogy másolja be a címet, a dátumot, a leírást és a számlistát.
+1. A kiadvány Bandcamp-oldala: ha a Free Sequence-en is kint van, a `freesequence.bandcamp.com` címet használd, különben a `zsagerbalazs.bandcamp.com`-ot. A Bandcamp letiltja a gépi letöltést, ezért az oldalt **ügynök módban, a böngészővel** nyisd meg, ahogy egy ember. Ha így sem nyílik meg, ne találj ki adatot: írd meg Balázsnak, hogy kapcsolja be az ügynök módot, vagy küldje el a kiadvány adatait.
+   Az oldalon: a cím és az előadó a fejlécben; a dátum a „released …” sorban; a borító a nagy kép (a címe `https://f4.bcbits.com/img/a…_10.jpg`); a leírás a szöveg a számlista fölött; a számlista; a fizikai kiadások a „Buy” blokkban (bakelit, kazetta, CD, áruval és készlettel).
 2. Új elem a `releases.json` tömbbe (a sorrend mindegy, az oldal dátum szerint rendez):
 
 ```json
