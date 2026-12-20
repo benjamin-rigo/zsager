@@ -2,6 +2,7 @@
 @import "@fontsource/space-grotesk/500.css";
 @import "@fontsource/space-grotesk/700.css";
 @import "@fontsource/raleway/500.css";
+@import "@fontsource/raleway/700.css";
 
 [data-surface="dark"] {
   --background: #000000;
@@ -48,6 +49,7 @@
   --text-label: 0.75rem;
   --text-label--line-height: 0.75rem;
   --text-label--letter-spacing: 0.04em;
+  --leading-running: var(--running-leading);
 
   --aspect-portrait: 4 / 5;
   --portrait-focus: 35% top;
@@ -107,6 +109,7 @@
   --body-size: 0.75rem;
   --lead-size: 0.875rem;
   --body-leading: 1.25rem;
+  --running-leading: 1.5rem;
 
   --gutter: 16px;
   --group: 32px;
@@ -141,6 +144,7 @@
     --body-size: 0.875rem;
     --lead-size: 1rem;
     --body-leading: 1.5rem;
+    --running-leading: 1.75rem;
     --gutter: 32px;
     --group: 64px;
     --section: 128px;
@@ -156,6 +160,17 @@
   body {
     @apply bg-background text-foreground text-body;
   }
+  /* one wrapping rule (DESIGN.md, Tördelés): titles balance their lines, running text keeps no lone last word,
+     units (dates, controls, menu items, linked names in text) never split. :where keeps it overridable */
+  :where(p, li, dd, td) {
+    text-wrap-style: pretty;
+  }
+  :where(h1, h2, h3, blockquote, figcaption, .text-title, .text-heading) {
+    text-wrap-style: balance;
+  }
+  :where(time, button, summary, nav a, .text-links a) {
+    white-space: nowrap;
+  }
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 2px;
@@ -163,15 +178,15 @@
 }
 
 /* YouTube thumbnails often carry hairlines or letterbox bars at their edges: the card crops them by scaling inside its clip */
-/* links inside running text: same colour as the text, so always underlined (WCAG 1.4.1); thicker on hover */
+/* links inside running text: same colour as the text, so bold marks them (WCAG 1.4.1, not by colour); underlined on hover */
 @utility text-links {
   & a {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: var(--link-offset);
+    font-weight: 700;
   }
   & a:hover {
+    text-decoration-line: underline;
     text-decoration-thickness: 2px;
+    text-underline-offset: var(--link-offset);
   }
 }
 

@@ -256,7 +256,7 @@ test('from md up, the project pages show the next section title on the first scr
   test.skip(info.project.name === 'mobile', 'the rule applies from md up')
   for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024]]) {
     await page.setViewportSize({ width, height })
-    for (const path of ['/collaborations/', '/transcendent-waves/']) {
+    for (const path of ['/transcendent-waves/']) {
       await page.goto(path)
       const box = (await page.locator('main section').nth(1).locator('h2').boundingBox())!
       expect(box.y + box.height, `${path} ${width}x${height}`).toBeLessThanOrEqual(height)
@@ -267,8 +267,8 @@ test('from md up, the project pages show the next section title on the first scr
   }
 })
 
-test('the project pages open the rest of their text with Read more', async ({ page }) => {
-  for (const path of ['/collaborations/', '/transcendent-waves/']) {
+test('Transcendent Waves opens the rest of its text with Read more', async ({ page }) => {
+  for (const path of ['/transcendent-waves/']) {
     await page.goto(path)
     const more = page.locator('main section').first().locator('details')
     await expect(more.locator('p').first()).toBeHidden()
@@ -278,20 +278,22 @@ test('the project pages open the rest of their text with Read more', async ({ pa
 })
 
 test('opening Read more by keyboard moves the focus to the text', async ({ page }) => {
-  await page.goto('/collaborations/')
+  await page.goto('/transcendent-waves/')
   await page.locator('main summary').focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('main details > div')).toBeFocused()
 })
 
-test('the About page shows its whole text, without Read more', async ({ page }) => {
-  await page.goto('/about/')
+for (const path of ['/about/', '/collaborations/']) {
+  test(`${path} shows its whole text, without Read more`, async ({ page }) => {
+  await page.goto(path)
   const intro = page.locator('main section').first()
   await expect(intro.locator('details')).toHaveCount(0)
   const paragraphs = intro.locator('p')
   expect(await paragraphs.count()).toBeGreaterThan(1)
   for (const p of await paragraphs.all()) await expect(p).toBeVisible()
 })
+}
 
 test('the footer carries the 2027 copyright', async ({ page }) => {
   await page.goto('/')
@@ -327,4 +329,38 @@ test('the dates page has a full-width photo between Upcoming and the archive', a
   const width = await page.evaluate(() => document.documentElement.clientWidth)
   expect(Math.round(box.x)).toBe(0)
   expect(Math.round(box.width)).toBe(width)
+})
+
+test('running text has the airy line height (24 px, 28 px from lg)', async ({ page }, info) => {
+  for (const path of ['/about/', '/collaborations/']) {
+    await page.goto(path)
+    const p = page.locator('main section').first().locator('p').nth(1)
+    await expect(p).toHaveCSS('line-height', info.project.name === 'desktop' ? '28px' : '24px')
+  }
+})
+
+test('one wrapping rule everywhere: titles balance, running text avoids a lone last word, units stay whole', async ({ page }) => {
+  await page.goto('/collaborations/')
+  const wrap = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).textWrapStyle)
+  expect(await wrap('main blockquote')).toBe('balance')
+  expect(await wrap('main h3')).toBe('balance')
+  expect(await wrap('main section p')).toBe('pretty')
+  await page.goto('/transcendent-waves/')
+  expect(await wrap('main p.text-title')).toBe('balance')
+  await page.goto('/releases/')
+  expect(await wrap('main li > *')).toBe('balance')
+  await page.goto('/dates/')
+  expect(await page.locator('main time').first().evaluate((e) => getComputedStyle(e).whiteSpaceCollapse + ' ' + getComputedStyle(e).textWrapMode)).toBe('collapse nowrap')
+})
+
+test('a date never breaks across two lines', async ({ page }) => {
+  for (const width of [1024, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/dates/')
+    // a grid cell stretches to its row, so count the text's own line boxes instead of the cell height
+    const lines = await page.locator('main time').evaluateAll((ts) =>
+      ts.map((t) => { const r = document.createRange(); r.selectNodeContents(t); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size }),
+    )
+    for (const n of lines) expect(n, `${width}`).toBe(1)
+  }
 })

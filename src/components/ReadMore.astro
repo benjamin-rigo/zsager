@@ -1,18 +1,16 @@
 ---
 import site from '../content/site.json'
 import { buttonBase } from '../lib/button'
-import { linkHtml } from '../lib/link'
+import Prose from './Prose.astro'
 
 interface Props {
   paragraphs: string[]
 }
 ---
 <!-- only the title shows at first, so the next section starts on the first screen (DESIGN.md); once open, the button gives way -->
-<details class="group text-links">
+<details class="group">
   <summary class:list={[buttonBase, 'w-fit cursor-pointer list-none border-foreground hover:bg-foreground hover:text-background group-open:hidden [&::-webkit-details-marker]:hidden']}>{site.copy.readMore}</summary>
-  <div tabindex="-1" class="flex flex-col gap-row outline-none">
-    {Astro.props.paragraphs.map((t) => <p set:html={linkHtml(t)} />)}
-  </div>
+  <Prose paragraphs={Astro.props.paragraphs} />
 </details>
 <script>
   // the button hides once open, so hand its focus to the text instead of losing it

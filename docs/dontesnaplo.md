@@ -88,6 +88,10 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Nincs dőlt betű (2026-12-18):** a műcímek is állók, mert a dőlt linkek mellett az álló linkek következetlennek hatottak; a linket az aláhúzás jelöli.
 - **Az első képernyő (2026-12-18):** md-től a bevezetős oldalakon (About, Collaborations, Transcendent Waves) a második szakasz címe az első képernyőn látszik. Megoldás: csak a cím vagy idézet és egy „Read more” gomb, a kép a szöveg magasságában (a böngészőben összevetve, a felhasználó választása). Mobilra nem vonatkozik.
 - **About szöveg (2026-12-20):** nincs „Read more”, a teljes szöveg kint van; az első képernyő szabálya az Aboutra már nem vonatkozik, a Collaborations és a Transcendent Waves marad.
+- **Collaborations szöveg (2026-12-20):** mint az About: nincs „Read more”, a teljes szöveg kint van. Gombot már csak a Transcendent Waves kap (`projects.json` → `readMore`).
+- **Linkek (2026-12-20):** a folyó szövegben félkövér, aláhúzás nélkül; rámutatásra aláhúzott. Előtte aláhúzott volt.
+- **Sorköz (2026-12-20):** a folyó szöveg sortávja 24 / 28 px (mobil / lg-től), a böngészőben összevetett három változatból a legtágabb (C). A `body` sortávja a menüben, táblázatban és kártyán marad.
+- **Tördelés (2026-12-20):** egy szabály mindenhol: címek kiegyensúlyozva, folyó szöveg árva szó nélkül, keskeny táblázatcellák kiegyensúlyozva, dátum, gomb, menüpont és linkelt név nem törik. Mindenhol végignézve 1440, 1024, 768, 390 és 360 px-en; javítva a 1024 px-en két sorba tört dátumok.
 - **Bevezetős hero (2026-12-18, javítás):** md-től kitölti a képernyőt, csak a következő szakasz címének hagy helyet; a csak szövegmagasságú kép széles kijelzőn csíkká lapult.
 - **About alcím (2026-12-18):** a kiemelt első mondat helyett a bio alcíme, „⁓ explorer of inner landscapes ⁓”.
 - **Lábléc (2026-12-18):** © 2027 (`site.copyrightYear`). Transcendent Waves: csak az első négy videó. Sacral Design: a „God is Granular” videó, mint a Kráternél.

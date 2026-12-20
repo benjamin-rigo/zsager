@@ -4,6 +4,7 @@ import Header from './Header.astro'
 import Section from './Section.astro'
 import VideoCard from './VideoCard.astro'
 import ReadMore from './ReadMore.astro'
+import Prose from './Prose.astro'
 import Footer from './Footer.astro'
 import site from '../content/site.json'
 import projects from '../content/projects.json'
@@ -19,6 +20,7 @@ const p = projects[Astro.props.slug] as {
   quote?: { text: string; by: string }
   lead?: string
   body: string[]
+  readMore?: boolean
   image: { src: string; alt: string }
   videos: { id: string; title: string; year: number; lowres?: boolean }[]
 }
@@ -33,13 +35,13 @@ const p = projects[Astro.props.slug] as {
         <div class="flex flex-col gap-group">
           {p.quote ? (
             <figure data-reveal class="flex flex-col gap-row">
-              <blockquote class="font-display text-title text-pretty">{p.quote.text}</blockquote>
+              <blockquote class="font-display text-title">{p.quote.text}</blockquote>
               <figcaption class="text-muted-foreground">{p.quote.by}</figcaption>
             </figure>
           ) : (
-            <p data-reveal class="font-display text-title text-pretty">{p.lead}</p>
+            <p data-reveal class="font-display text-title">{p.lead}</p>
           )}
-          <div data-reveal><ReadMore paragraphs={p.body} /></div>
+          <div data-reveal>{p.readMore ? <ReadMore paragraphs={p.body} /> : <Prose paragraphs={p.body} />}</div>
         </div>
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">

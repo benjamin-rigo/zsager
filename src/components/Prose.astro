@@ -1,0 +1,10 @@
+---
+import { linkHtml } from '../lib/link'
+
+interface Props {
+  paragraphs: string[]
+}
+---
+<div tabindex="-1" class="flex flex-col gap-row leading-running text-links outline-none">
+  {Astro.props.paragraphs.map((t) => <p set:html={linkHtml(t)} />)}
+</div>

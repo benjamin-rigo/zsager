@@ -178,7 +178,7 @@ describe('site.json', () => {
 })
 
 describe('typography', () => {
-  it('uses no italics: links are marked by their underline alone', () => {
+  it('uses no italics: links are marked by bold alone', () => {
     expect(JSON.stringify([site, projects])).not.toMatch(/<(em|i)>/)
   })
 })

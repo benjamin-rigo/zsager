@@ -16,7 +16,7 @@ test('the menu lists all eight pages, and every one of them answers', async ({ p
 for (const p of pages) {
   test(`the ${p.name} page has its text, photo and videos`, async ({ page }) => {
     await page.goto(p.path)
-    await expect(page.locator('h1')).toHaveText(p.name)
+    await expect(page.locator('main h1')).toHaveText(p.name)
     await expect(page.getByText(p.lead)).toBeVisible()
     await expect(page.locator('main img[data-mosh]')).toBeVisible()
     await expect(page.locator('main a[data-embed]')).toHaveCount(p.videos)
