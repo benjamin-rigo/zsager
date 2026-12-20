@@ -22,7 +22,7 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', t
     {i === 1 && upcoming.length > 0 && (
       <div class="-mx-page">
         <!-- bleeds out of the page padding to the full width of the window; on a phone the photo keeps its own 3:2 -->
-        <img data-dates-photo data-reveal src={withBase(site.datesImage.src)} alt={site.datesImage.alt} width="2400" height="1600" loading="lazy" class="w-full object-cover md:aspect-band" />
+        <img data-dates-photo data-reveal data-mosh src={withBase(site.datesImage.src)} alt={site.datesImage.alt} width="2400" height="1600" loading="lazy" class="w-full object-cover md:aspect-band" />
       </div>
     )}
     <div class="grid gap-x-gutter gap-y-gutter lg:grid-cols-12">
