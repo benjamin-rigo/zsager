@@ -71,16 +71,16 @@ describe('filmography.json', () => {
 })
 
 describe('releases.json', () => {
-  it("has the six own releases from Zságer's Bandcamp", () => {
-    expect(releases.map((r) => r.title).sort()).toEqual(
-      ['Aqua Obscura', 'Eternal Beta Mode', 'Exuvia', 'Kráter Session', 'Sacral Design', 'Transcendent Waves at Inota'],
+  // a new release must not break the tests: these are the ones that may never go missing
+  it("keeps the six own releases from Zságer's Bandcamp", () => {
+    expect(releases.map((r) => r.title)).toEqual(
+      expect.arrayContaining(['Aqua Obscura', 'Eternal Beta Mode', 'Exuvia', 'Kráter Session', 'Sacral Design', 'Transcendent Waves at Inota']),
     )
   })
 
   it('links to the Free Sequence Bandcamp where the release is there, otherwise to his own', () => {
-    const onLabel = ['aqua-obscura', 'eternal-beta-mode', 'exuvia', 'sacral-design', 'transcendent-waves-at-inota']
     for (const r of releases) {
-      const host = onLabel.includes(r.slug) ? 'freesequence' : 'zsagerbalazs'
+      const host = r.slug === 'kr-ter-session' ? 'zsagerbalazs' : 'freesequence'
       expect(r.url, r.slug).toMatch(new RegExp(`^https://${host}\\.bandcamp\\.com/`))
       for (const p of r.physical) expect(p.buyUrl, r.slug).toMatch(new RegExp(`^https://${host}\\.bandcamp\\.com/`))
     }
