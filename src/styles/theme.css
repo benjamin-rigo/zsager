@@ -80,6 +80,7 @@
   --duration-page-out: 400ms;
   --duration-scroll: 2000ms;
   --stagger: 120ms;
+  --stagger-max: 360ms;
   --stagger-hero: 300ms;
   --stagger-row: 40ms;
   --link-offset: 4px;
@@ -238,7 +239,8 @@
     transition-property: opacity, translate;
     transition-duration: var(--duration-reveal);
     transition-timing-function: var(--ease-reveal);
-    transition-delay: calc(var(--i, 0) * var(--stagger));
+    /* capped, so what is on screen at load is fully in within duration-reveal + stagger-max (1.2 s) */
+    transition-delay: min(calc(var(--i, 0) * var(--stagger)), var(--stagger-max));
   }
 
   /* from md: on a phone the photo spans the full width, and a sideways entrance looks like a glitch */
@@ -259,6 +261,7 @@
 
   .js [data-reveal="slow"] {
     transition-duration: var(--duration-slow);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
   }
 
   .js [data-reveal].is-visible {

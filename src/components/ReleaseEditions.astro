@@ -13,9 +13,9 @@ const { release: r, class: className } = Astro.props
 const price = (value: number, currency: string) =>
   new Intl.NumberFormat('en', { style: 'currency', currency, minimumFractionDigits: 0 }).format(value)
 ---
-<section data-reveal class:list={['flex-col gap-related', className]}>
-  <h2 class="font-display text-heading">{site.copy.editions}</h2>
-  <ul class="grid gap-x-gutter gap-y-group sm:grid-cols-2">
+<section class:list={['flex-col gap-related', className]}>
+  <h2 data-reveal class="font-display text-heading">{site.copy.editions}</h2>
+  <ul data-reveal class="grid gap-x-gutter gap-y-group sm:grid-cols-2">
     {r.physical.map((p) => {
       const { mockup: m, copies } = editionExtras(r, p)
       return (

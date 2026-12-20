@@ -80,7 +80,7 @@ test('on desktop the physical editions sit under the release description', async
   const editions = page.getByRole('heading', { name: 'Physical editions' })
   await expect(editions).toHaveCount(1)
   const [lead, listen, heading] = await Promise.all([
-    page.locator('article .text-lead').first().boundingBox(),
+    page.locator('main div:has(> h1) + div p').first().boundingBox(),
     page.getByRole('link', { name: /listen on bandcamp/i }).boundingBox(),
     editions.boundingBox(),
   ])
@@ -383,4 +383,27 @@ test('on a phone the discography and filmography rows start with the title', asy
     if (title) expect(first, table).toBe(title)
     else expect(first, table).not.toMatch(/^\d{4}/)
   }
+})
+
+test('the release description is running text, the size of the other paragraphs', async ({ page }) => {
+  await page.goto('/releases/aqua-obscura/')
+  const d = page.locator('main div:has(> h1) + div p').first()
+  const [size, lead] = await d.evaluate((e) => {
+    const s = getComputedStyle(e)
+    return [s.fontSize, s.lineHeight]
+  })
+  await page.goto('/about/')
+  const about = await page.locator('main .text-links p').first().evaluate((e) => {
+    const s = getComputedStyle(e)
+    return [s.fontSize, s.lineHeight]
+  })
+  expect([size, lead]).toEqual(about)
+})
+
+test('release page sections reveal their heading and content separately, like the other sections', async ({ page }) => {
+  await page.goto('/releases/aqua-obscura/')
+  const whole = await page.locator('main section:has(> h2)[data-reveal]').count()
+  const heads = await page.locator('main section > h2[data-reveal]').count()
+  expect(whole).toBe(0)
+  expect(heads).toBeGreaterThan(0)
 })

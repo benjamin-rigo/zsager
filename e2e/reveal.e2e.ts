@@ -50,7 +50,7 @@ test('the editions copy shown after resizing to desktop becomes visible', async 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/releases/aqua-obscura/')
   await page.setViewportSize({ width: 1440, height: 900 })
-  const editions = page.getByRole('heading', { name: 'Physical editions' }).locator('xpath=..')
+  const editions = page.getByRole('heading', { name: 'Physical editions' })
   await expect(editions).toHaveCSS('opacity', '1', { timeout: 2000 })
 })
 

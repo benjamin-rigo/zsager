@@ -8,7 +8,7 @@ A Claude-dal közös munkamenetek idejét a munkamenet időbélyegei adják (els
 
 | Időszak | Óra | Összeg |
 |---|---:|---:|
-| Összesen | 12,5 | 100 000 Ft |
+| Összesen | 13,5 | 108 000 Ft |
 
 ## Tételek
 
@@ -22,6 +22,7 @@ A Claude-dal közös munkamenetek idejét a munkamenet időbélyegei adják (els
 | 2026-12-09 | Élesítés (PR #1, #2), hibajavítás: a görgetős megjelenés a nyitóoldalon félig áttetszőn hagyta a szöveget, a kiadvány-aloldalakon az alsó részt láthatatlanul (a CSS a HTML-szerkezetből találgatta a nyitószakaszt); Playwright-teszt mobilon és asztalon, ellenőrzés az éles oldalon iPhone-emulációval | 0,5 | 4 000 Ft | munkamenet, 14:15–14:16 és 19:34–19:47, kb. 15 perc |
 | 2026-12-13 | Átnézés Balázs visszajelzése alapján (PR #4): üres sáv a lábléc alatt megszüntetve, görgetéses megjelenés korábban és gyorsabban, fehér oldalak a fehér fejléc alatt, kiadvány-aloldal új (B) elrendezésben, datamosh a borítókon, nyitóoldali és About-kép az eredeti fotókból, ikonok a lábléc linkjein; új Playwright-tesztek, ellenőrzés négy szélességen és axe-szal | 1 | 8 000 Ft | munkamenet, 13:44–14:42, kb. 58 perc |
 | 2026-12-13 | Második kör (PR #6, #7): nyitóportré az eredeti teljes kivágásban, fizikai kiadások a leírás alatt; videóképek fekete szélének levágása, dátumok soronként, sokkal lassabb nyitórész, körvonalas lábléc-ikonok, számlista és közreműködők a borító alatt kisebb közzel; új Playwright-tesztek, ellenőrzés négy szélességen; munkarend: közvetlenül a main-en | 1,5 | 12 000 Ft | munkamenet, 14:42–15:24, 16:19–16:33, 20:40–20:48, 22:51–23:10, kb. 85 perc |
+| 2026-12-20 | ChatGPT-frissítés „update” szóra, ügynök módban (AGENTS.md, projektutasítás, Balázs útmutatója, átadási lépések); Transcendent Waves Read more nélkül, egy sorhossz a bevezetős oldalakon; datamosh a kijelző felbontásán (halvány csík megszüntetve), effekt a Dates fotón; kódátnézés és egységesítés (linkek rámutatásra aláhúzás nélkül, gombváltozat, tokenek, alcímköz, kiadványleírás mérete, előtűnés, elavult leírások); cím elöl a táblázatokban mobilon; új tesztek, ellenőrzés négy szélességen és axe-szal | 1 | 8 000 Ft | kézi, a felhasználó megadása szerint |
 | (kitöltendő) | Squarespace-vázlat elkészítése | ? | ? | kézi |
 | (kitöltendő) | Egyeztetés Balázzsal | ? | ? | kézi |
 

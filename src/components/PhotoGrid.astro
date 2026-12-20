@@ -15,7 +15,7 @@ const heading = (s: Shoot) => `${month.format(new Date(s.date))} – ${site.copy
 ) : (
   <div class="flex flex-col gap-section">
     {Astro.props.shoots.map((s) => (
-      <div class="flex flex-col gap-group">
+      <div class="flex flex-col gap-related">
         <h2 data-reveal class="font-display text-heading">{heading(s)}</h2>
         <ul class="grid gap-x-gutter gap-y-group md:grid-cols-2 lg:grid-cols-3">
           {s.photos.map((p) => (
