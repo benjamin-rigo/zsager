@@ -173,10 +173,15 @@
         if (r.bottom < -off || r.top > h - off || !r.width) continue
         const box = r.width / r.height
         const fit = box > item.ratio ? [1, item.ratio / box] : [box / item.ratio, 1]
+        // the canvas is upscaled to the screen, so a half-covered edge row blends the page through as a pale line:
+        // draw one whole canvas pixel past the top and bottom edge, the photo itself staying where it is
+        const t = Math.floor(r.top + off) - 1
+        const b = Math.ceil(r.bottom + off) + 1
+        const fy = (fit[1] * (b - t)) / r.height
         gl.bindTexture(gl.TEXTURE_2D, item.tex)
-        gl.uniform4f(image.u('rect'), r.left / w, 1 - (r.bottom + off) / h, r.width / w, r.height / h)
-        gl.uniform2f(image.u('fit'), fit[0], fit[1])
-        gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
+        gl.uniform4f(image.u('rect'), r.left / w, 1 - b / h, r.width / w, (b - t) / h)
+        gl.uniform2f(image.u('fit'), fit[0], fy)
+        gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2 - (fit[1] * (b - r.bottom - off)) / r.height)
         gl.uniform1f(image.u('alpha'), parseFloat(getComputedStyle(item.img).opacity))
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }

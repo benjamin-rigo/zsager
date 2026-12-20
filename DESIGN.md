@@ -189,6 +189,8 @@ Görgetés közben a képek finoman szétcsúsznak a görgetés irányába, mint
 | `mosh-opacity` | 0.7 | a megjelenített hatás erőssége; a csík hossza ettől nem változik |
 | `HOLD` (shaderben) | 0.95 | a csík hossza: kb. 1/(1−HOLD) képkocka |
 
+A vászon a kép felső és alsó szélén egy egész képponttal túlrajzol (a fotó a helyén marad). Enélkül a kijelzőre felnagyított vászon félig fedett szélső sora átengedte a lap fehér hátterét: felfelé görgetéskor halvány csík látszott a kép alján (2026-12-20, e2e teszt).
+
 ## Fókusz és állapotok
 
 - Fókusz: 3 px `ring` körvonal, 2 px távolsággal, azonnal (nincs animáció).
