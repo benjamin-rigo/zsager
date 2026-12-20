@@ -25,7 +25,7 @@ const p = projects[Astro.props.slug] as {
   videos: { id: string; title: string; year: number; lowres?: boolean }[]
 }
 ---
-<Base title={p.title}>
+<Base title={p.title} image={p.image.src}>
   <Header />
   <main class="flex flex-1 flex-col">
     <h1 class="sr-only">{p.title}</h1>

@@ -200,3 +200,15 @@ Görgetés közben a képek finoman szétcsúsznak a görgetés irányába, mint
 Csoportok: „Upcoming” (ha van, növekvő sorrendben), utána évenként, csökkenő sorrendben; csoportok között `group`. lg-től balra a csoport címe (`heading`, 2 hasáb), jobbra a sorok; alatta a cím a sorok fölött, `gutter` távolságra (döntés 2026-12-04: tableten a `related` kevés volt). A sorok md-től 10 hasábosak: dátum 1, esemény 5 (alatta a megjegyzés), helyszín és város 4 (döntés 2026-12-08: a koncerttáblázatban nincs külön város). Mobilon 4 hasáb: balra a dátum (1), jobbra egymás alatt az esemény, a megjegyzés, majd a helyszín (3) (döntés 2026-12-05: a négy egymás alatti sor értelmezhetetlen volt). Dátum: „18 Jul” (az évet a csoport adja). Ha nincs közelgő esemény, nincs „Upcoming” csoport és magyarázó szöveg sem (döntés 2026-12-04).
 
 A sorok között 1 px-es `border` vonal, fölötte és alatta `row` (12); csoporton belül az első sor fölött nincs vonal. Ez a „nincs vékony szürke keret” házszabály jóváhagyott kivétele (döntés 2026-12-04, a vonal nélküli változattal összevetve: mobilon a több soros események vonal nélkül összefolynak).
+
+## Keresők és megosztás (SEO)
+
+Döntés 2026-12-20. Minden a `Base` fejében, adat a `site.json`-ban:
+
+- **Leírás:** oldalanként saját (`site.seo.pages`, útvonal szerint), 50–160 karakter; kiadványoldalon a kiadvány címéből, típusából, évéből és első bekezdéséből, szóhatáron vágva (`clip`).
+- **Kanonikus URL és megosztási előnézet** (Open Graph, `summary_large_image`): a kép alapból a portré (`site.seo.image`), az Aboutnál az About képe, a projektoldalakon a saját fotójuk, kiadványnál a borító.
+- **Strukturált adat** (schema.org, JSON-LD): főoldal `Person` (a közösségi linkekkel), kiadványoldal `MusicAlbum`, Dates oldal a közelgő események `MusicEvent`-ként. Az elmúlt események kimaradnak, mert a Google csak a jövőbelieket mutatja.
+- **`sitemap.xml` és `robots.txt`:** a menüből és a kiadványokból generálva; a `/dev` oldalak nincsenek benne.
+- **404-oldal:** saját, a menüvel, a főoldalra vivő gombbal, `noindex`.
+- **Favicon:** ideiglenes fehér Z fekete alapon (`public/favicon.svg`), amíg nincs döntés a jelről.
+

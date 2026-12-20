@@ -2,20 +2,47 @@
 import '../styles/theme.css'
 import site from '../content/site.json'
 import Datamosh from '../components/Datamosh.astro'
+import { withBase } from '../lib/link'
+import { clip, pageDescription } from '../lib/seo'
 
 interface Props {
   title?: string
   surface?: 'light' | 'dark'
+  /** defaults to the page's entry in site.seo.pages */
+  description?: string
+  /** the share preview; defaults to the portrait */
+  image?: string
+  type?: 'website' | 'profile' | 'music.album'
+  /** structured data for search engines (schema.org) */
+  ld?: object[]
+  noindex?: boolean
 }
-const { title, surface = 'dark' } = Astro.props
+const { title, surface = 'dark', image = site.seo.image.src, type = 'website', ld = [], noindex = false } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const path = Astro.url.pathname.slice(base.length) || '/'
+const fullTitle = title ? `${title} | ${site.title}` : site.title
+const description = clip(Astro.props.description ?? pageDescription(path))
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const shareImage = new URL(withBase(image), Astro.site).href
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} | ${site.title}` : site.title}</title>
-    <meta name="description" content={site.description} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <script is:inline>
       document.documentElement.classList.add('js')
       const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload'

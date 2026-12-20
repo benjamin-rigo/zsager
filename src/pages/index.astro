@@ -4,8 +4,12 @@ import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import Footer from '../components/Footer.astro'
 import site from '../content/site.json'
+import { artistLd } from '../lib/seo'
+import { withBase } from '../lib/link'
+
+const ld = [artistLd(new URL(import.meta.env.BASE_URL, Astro.site).href, new URL(withBase(site.seo.image.src), Astro.site).href)]
 ---
-<Base>
+<Base type="profile" ld={ld}>
   <Header overlay />
   <main class="flex flex-1 flex-col">
     <h1 class="sr-only">{site.title}</h1>

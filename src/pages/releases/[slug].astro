@@ -5,12 +5,15 @@ import ReleaseDetail from '../../components/ReleaseDetail.astro'
 import Footer from '../../components/Footer.astro'
 import { releaseViews } from '../../lib/releases-data'
 import type { ReleaseView } from '../../lib/types'
+import { albumLd } from '../../lib/seo'
 
 export const getStaticPaths = () => releaseViews.map((release) => ({ params: { slug: release.slug }, props: { release } }))
 
 const { release } = Astro.props as { release: ReleaseView }
+const ld = [albumLd(release, new URL(Astro.url.pathname, Astro.site).href)]
+const description = `${release.title}, ${release.type} by ${release.artist} (${release.date.slice(0, 4)}). ${release.description[0] ?? ''}`
 ---
-<Base title={release.title} surface="light">
+<Base title={release.title} surface="light" description={description} image={release.cover} type="music.album" ld={ld}>
   <Header />
   <main class="flex flex-1 flex-col">
     <ReleaseDetail release={release} />

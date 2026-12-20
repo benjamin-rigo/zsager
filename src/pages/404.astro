@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Section from '../components/Section.astro'
+import Button from '../components/Button.astro'
+import Footer from '../components/Footer.astro'
+import site from '../content/site.json'
+---
+<Base title={site.copy.notFound} description={site.copy.notFoundText} noindex>
+  <Header surface="dark" />
+  <main class="flex flex-1 flex-col">
+    <Section title={site.copy.notFound} level={1}>
+      <div class="flex flex-col items-start gap-group">
+        <p>{site.copy.notFoundText}</p>
+        <Button href="/">{site.copy.backHome}</Button>
+      </div>
+    </Section>
+  </main>
+  <Footer />
+</Base>

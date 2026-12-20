@@ -12,7 +12,7 @@ import { withBase } from '../lib/link'
 const [lead, ...rest] = site.bio
 const about = site.nav.find((n) => n.href === '/about')!.label
 ---
-<Base title={about}>
+<Base title={about} image={site.aboutImage.src} type="profile">
   <Header overlay />
   <main class="flex flex-1 flex-col">
     <h1 class="sr-only">{about}</h1>

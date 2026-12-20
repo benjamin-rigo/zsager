@@ -2,6 +2,24 @@
   "name": "Zságer Balázs",
   "title": "Zságer Balázs",
   "description": "Zságer Balázs is a Budapest-based producer, live performer and label founder, an explorer of inner landscapes.",
+  "seo": {
+    "image": {
+      "src": "/images/portrait.jpg",
+      "width": 1600,
+      "height": 1990
+    },
+    "pages": {
+      "/": "Zságer Balázs is a Budapest-based producer, live performer and label founder, an explorer of inner landscapes.",
+      "/about": "About Zságer Balázs: producer, live performer and founder of Free Sequence and Move Gently Records. Biography, discography and filmography.",
+      "/releases": "Albums, EPs and singles by Zságer Balázs on Free Sequence and Bandcamp, with vinyl and cassette editions.",
+      "/videos": "Music videos and live sets by Zságer Balázs and Žagar, from modular ambient to audiovisual performances.",
+      "/audiovisual": "Audiovisual performances by Zságer Balázs: live modular synthesis with real-time generative visuals.",
+      "/photography": "Photos of Zságer Balázs from live shows and photo shoots, by date and place.",
+      "/collaborations": "Zságer Balázs's collaborations with producers, live musicians and multimedia artists, with videos.",
+      "/transcendent-waves": "Transcendent Waves, the ambient event and release series founded by Zságer Balázs in Budapest.",
+      "/dates": "Upcoming and past concerts, live sets and audiovisual performances of Zságer Balázs."
+    }
+  },
   "datamosh": true,
   "copyrightYear": 2027,
   "intro": "Zságer Balázs is a Budapest-based producer, live performer and label founder.<br class=\"max-wide:hidden\"> His work moves between electronica, ambient and soundtrack.",
@@ -25,7 +43,10 @@
     "alt": "Black and white photo of Zságer Balázs with glasses and a bead necklace, seen through blurred lights"
   },
   "email": "zsagerbalazs@gmail.com",
-  "press": { "label": "Press kit", "href": "" },
+  "press": {
+    "label": "Press kit",
+    "href": ""
+  },
   "links": [
     {
       "label": "Instagram",
@@ -119,7 +140,10 @@
     "dates": "Dates",
     "past": "Past",
     "with": "with",
-    "video": "Video"
+    "video": "Video",
+    "notFound": "Page not found",
+    "notFoundText": "This page does not exist or has moved.",
+    "backHome": "Back to the home page"
   },
   "tagline": "explorer of inner landscapes"
 }
