@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro'
 import Header from './Header.astro'
 import Section from './Section.astro'
 import VideoCard from './VideoCard.astro'
-import ReadMore from './ReadMore.astro'
 import Prose from './Prose.astro'
 import Footer from './Footer.astro'
 import site from '../content/site.json'
@@ -20,7 +19,6 @@ const p = projects[Astro.props.slug] as {
   quote?: { text: string; by: string }
   lead?: string
   body: string[]
-  readMore?: boolean
   image: { src: string; alt: string }
   videos: { id: string; title: string; year: number; lowres?: boolean }[]
 }
@@ -32,7 +30,7 @@ const p = projects[Astro.props.slug] as {
     <!-- the About page's opening, but the header stays off the photo: these photos are dark, the menu would vanish on them -->
     <section data-surface="light" class="grid overflow-x-clip gap-x-group bg-background text-foreground md:min-h-(--intro-height-under-header) md:grid-cols-2">
       <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:justify-center md:pr-0">
-        <div class="flex flex-col gap-group">
+        <div class="flex max-w-prose flex-col gap-group">
           {p.quote ? (
             <figure data-reveal class="flex flex-col gap-row">
               <blockquote class="font-display text-title">{p.quote.text}</blockquote>
@@ -41,7 +39,7 @@ const p = projects[Astro.props.slug] as {
           ) : (
             <p data-reveal class="font-display text-title">{p.lead}</p>
           )}
-          <div data-reveal>{p.readMore ? <ReadMore paragraphs={p.body} /> : <Prose paragraphs={p.body} />}</div>
+          <div data-reveal><Prose paragraphs={p.body} /></div>
         </div>
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">

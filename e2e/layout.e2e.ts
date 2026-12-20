@@ -252,39 +252,7 @@ test('the home intro is balanced, and from 1440 px each sentence starts a new li
   ])
 })
 
-test('from md up, the project pages show the next section title on the first screen', async ({ page }, info) => {
-  test.skip(info.project.name === 'mobile', 'the rule applies from md up')
-  for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024]]) {
-    await page.setViewportSize({ width, height })
-    for (const path of ['/transcendent-waves/']) {
-      await page.goto(path)
-      const box = (await page.locator('main section').nth(1).locator('h2').boundingBox())!
-      expect(box.y + box.height, `${path} ${width}x${height}`).toBeLessThanOrEqual(height)
-      // the intro still fills the screen: the photo is not squashed into a strip
-      const next = (await page.locator('main section').nth(1).boundingBox())!
-      expect(next.y, `${path} ${width}x${height} fills`).toBeGreaterThanOrEqual(height * 0.6)
-    }
-  }
-})
-
-test('Transcendent Waves opens the rest of its text with Read more', async ({ page }) => {
-  for (const path of ['/transcendent-waves/']) {
-    await page.goto(path)
-    const more = page.locator('main section').first().locator('details')
-    await expect(more.locator('p').first()).toBeHidden()
-    await more.locator('summary').click()
-    await expect(more.locator('p').first()).toBeVisible()
-  }
-})
-
-test('opening Read more by keyboard moves the focus to the text', async ({ page }) => {
-  await page.goto('/transcendent-waves/')
-  await page.locator('main summary').focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('main details > div')).toBeFocused()
-})
-
-for (const path of ['/about/', '/collaborations/']) {
+for (const path of ['/about/', '/collaborations/', '/transcendent-waves/']) {
   test(`${path} shows its whole text, without Read more`, async ({ page }) => {
   await page.goto(path)
   const intro = page.locator('main section').first()
@@ -362,5 +330,26 @@ test('a date never breaks across two lines', async ({ page }) => {
       ts.map((t) => { const r = document.createRange(); r.selectNodeContents(t); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size }),
     )
     for (const n of lines) expect(n, `${width}`).toBe(1)
+  }
+})
+
+test('the intro text has one measure on every intro page, never running up to the photo', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'side by side from md up')
+  for (const width of [1440, 1024, 768]) {
+    await page.setViewportSize({ width, height: 900 })
+    const widths: number[] = []
+    for (const path of ['/about/', '/collaborations/', '/transcendent-waves/']) {
+      await page.goto(path)
+      const intro = page.locator('main section').first()
+      const text = (await intro.locator('p').last().boundingBox())!
+      const photo = (await intro.locator('img').boundingBox())!
+      const ch = await intro.locator('p').last().evaluate((p) => {
+        const s = document.createElement('span'); s.textContent = '0'; p.append(s); const w = s.getBoundingClientRect().width; s.remove(); return w
+      })
+      widths.push(Math.round(text.width))
+      expect(text.width, `${path} ${width}`).toBeLessThanOrEqual(65 * ch + 1)
+      expect(photo.x - (text.x + text.width), `${path} ${width} air`).toBeGreaterThanOrEqual(48)
+    }
+    expect(Math.max(...widths) - Math.min(...widths), `${width} ${widths}`).toBeLessThanOrEqual(1)
   }
 })

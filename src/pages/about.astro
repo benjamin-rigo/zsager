@@ -19,9 +19,9 @@ const about = site.nav.find((n) => n.href === '/about')!.label
     <section data-surface="light" class="grid overflow-x-clip gap-x-group bg-background text-foreground -mt-(--header-height) md:min-h-(--intro-height) md:grid-cols-2">
       <!-- z-5 with its own background: the scroll effect of the photo above (on a phone) does not run over the text -->
       <div class="relative z-5 flex flex-col gap-group bg-background px-page pt-group pb-section md:justify-center md:pt-(--header-offset) md:pr-0">
-        <div class="flex w-fit flex-col gap-group">
+        <div class="flex max-w-prose flex-col gap-group">
           <p data-reveal class="font-display text-title" set:html={lead} />
-          <div data-reveal class="w-0 min-w-full"><Prose paragraphs={rest} /></div>
+          <div data-reveal><Prose paragraphs={rest} /></div>
         </div>
       </div>
       <div data-reveal="slow" data-reveal-from="right" class="order-first grid md:order-none">
