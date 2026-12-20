@@ -112,22 +112,28 @@
     const buffers = [target(), target()]
     let w = 0
     let h = 0
+    let scale = 1
     let margin = 0
     let top = 0
     let fresh = true
     const resize = () => {
       margin = Math.round(innerHeight / 4)
-      w = canvas.width = document.documentElement.clientWidth
-      h = canvas.height = innerHeight + 2 * margin
+      // drawn at the screen's own resolution (at most 2x): an upscaled canvas blurs the photo edges, and the
+      // half-covered edge pixels let the page show through as a pale line
+      scale = Math.min(2, devicePixelRatio)
+      w = document.documentElement.clientWidth
+      h = innerHeight + 2 * margin
+      canvas.width = Math.round(w * scale)
+      canvas.height = Math.round(h * scale)
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
       for (const t of [cur, ...buffers]) {
         gl.bindTexture(gl.TEXTURE_2D, t.tex)
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
         gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb)
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t.tex, 0)
       }
-      gl.viewport(0, 0, w, h)
+      gl.viewport(0, 0, canvas.width, canvas.height)
       fresh = true
     }
 
@@ -173,15 +179,10 @@
         if (r.bottom < -off || r.top > h - off || !r.width) continue
         const box = r.width / r.height
         const fit = box > item.ratio ? [1, item.ratio / box] : [box / item.ratio, 1]
-        // the canvas is upscaled to the screen, so a half-covered edge row blends the page through as a pale line:
-        // draw one whole canvas pixel past the top and bottom edge, the photo itself staying where it is
-        const t = Math.floor(r.top + off) - 1
-        const b = Math.ceil(r.bottom + off) + 1
-        const fy = (fit[1] * (b - t)) / r.height
         gl.bindTexture(gl.TEXTURE_2D, item.tex)
-        gl.uniform4f(image.u('rect'), r.left / w, 1 - b / h, r.width / w, (b - t) / h)
-        gl.uniform2f(image.u('fit'), fit[0], fy)
-        gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2 - (fit[1] * (b - r.bottom - off)) / r.height)
+        gl.uniform4f(image.u('rect'), r.left / w, 1 - (r.bottom + off) / h, r.width / w, r.height / h)
+        gl.uniform2f(image.u('fit'), fit[0], fit[1])
+        gl.uniform2f(image.u('shift'), (1 - fit[0]) / 2, (1 - fit[1]) / 2)
         gl.uniform1f(image.u('alpha'), parseFloat(getComputedStyle(item.img).opacity))
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }
@@ -200,8 +201,8 @@
       gl.useProgram(mosh.p)
       gl.uniform1i(mosh.u('cur'), 0)
       gl.uniform1i(mosh.u('prev'), 1)
-      gl.uniform2f(mosh.u('res'), w, h)
-      gl.uniform1f(mosh.u('block'), BLOCK)
+      gl.uniform2f(mosh.u('res'), canvas.width, canvas.height)
+      gl.uniform1f(mosh.u('block'), BLOCK * scale)
       gl.uniform1f(mosh.u('vel'), (vel * SHIFT) / h)
       gl.uniform1f(mosh.u('amt'), fresh ? 0 : amt)
       gl.uniform1f(mosh.u('scroll'), (top - lastTop) / h)
@@ -216,7 +217,7 @@
       gl.useProgram(show.p)
       gl.uniform1i(show.u('cur'), 0)
       gl.uniform1i(show.u('prev'), 1)
-      gl.uniform2f(show.u('res'), w, h)
+      gl.uniform2f(show.u('res'), canvas.width, canvas.height)
       gl.uniform1f(show.u('opacity'), OPACITY)
       gl.bindTexture(gl.TEXTURE_2D, write.tex)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
