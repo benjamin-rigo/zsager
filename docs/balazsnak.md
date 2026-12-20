@@ -27,7 +27,7 @@ A kiadványok automatikus frissítéséhez. A részletek és egy mintalevél len
 Az oldal „Videos” része egy YouTube-lejátszási listából frissül magától.
 
 - Hozz létre egy nyilvános (vagy nem listázott) lejátszási listát, pl. „Website” néven, és tedd bele a videókat, amiket az oldalon szeretnél. Bármelyik csatorna videója mehet bele.
-- Küldd el a lista linkjét. Onnantól amit beleraksz vagy kiveszel, az az oldalon is megjelenik vagy eltűnik (naponta frissül).
+- Küldd el a lista linkjét. Onnantól amit beleraksz vagy kiveszel, az az oldalon is megjelenik vagy eltűnik (hetente, hétfőn frissül; ha sürgős, egy push azonnal frissíti).
 - Addig a zagarmusic csatorna videói és a Free Sequence csatorna „Zságer” nevű videói jelennek meg.
 
 ## 5. Tartalom, amit tőled kérünk
