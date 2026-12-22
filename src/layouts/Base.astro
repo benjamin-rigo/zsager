@@ -56,6 +56,11 @@ const shareImage = new URL(withBase(image), Astro.site).href
     <script>
       import { toMs } from '../lib/time'
 
+      for (const type of ['contextmenu', 'dragstart'])
+        addEventListener(type, (e) => {
+          if (e.target instanceof HTMLImageElement) e.preventDefault()
+        })
+
       const reveal: IntersectionObserverCallback = (entries, observer) => {
         const shown = entries.filter((e) => e.isIntersecting)
         const rows = [...new Set(shown.map((e) => Math.round(e.boundingClientRect.top)))].sort((a, b) => a - b)

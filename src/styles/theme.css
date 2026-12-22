@@ -160,6 +160,14 @@
   body {
     @apply bg-background text-foreground text-body;
   }
+  /* photos are not offered for saving; the menu and dragging are blocked in Base.astro (DESIGN.md, Képek védelme) */
+  img,
+  a:has(img) {
+    -webkit-touch-callout: none;
+  }
+  img {
+    user-select: none;
+  }
   /* one wrapping rule (DESIGN.md, Tördelés): titles balance their lines, running text keeps no lone last word,
      units (dates, controls, menu items, linked names in text) never split. :where keeps it overridable */
   :where(p, li, dd, td) {
