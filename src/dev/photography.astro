@@ -5,12 +5,12 @@ import Header from '../components/Header.astro'
 import Section from '../components/Section.astro'
 import PhotoGrid from '../components/PhotoGrid.astro'
 import Footer from '../components/Footer.astro'
-import type { Shoot } from '../lib/types'
+import type { PhotoSeries } from '../lib/types'
 
-const shoots: Shoot[] = [
+const series: PhotoSeries[] = [
   {
-    date: '2024-03-21',
-    place: 'Budapest',
+    title: 'Sample series',
+    year: 2026,
     photos: [
       { src: '/images/collaborations.jpg', alt: 'Sample photo one', width: 2000, height: 1333 },
       { src: '/images/transcendent-waves.jpg', alt: 'Sample photo two', width: 2000, height: 1333 },
@@ -23,7 +23,7 @@ const shoots: Shoot[] = [
   <Header />
   <main class="flex flex-1 flex-col">
     <Section surface="light" title="Photography" level={1}>
-      <PhotoGrid shoots={shoots} />
+      <PhotoGrid series={series} />
     </Section>
   </main>
   <Footer />

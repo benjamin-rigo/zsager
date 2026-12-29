@@ -1,19 +1,20 @@
 ---
 import Base from '../layouts/Base.astro'
 import Header from '../components/Header.astro'
-import Section from '../components/Section.astro'
+import PageIntro from '../components/PageIntro.astro'
 import PhotoGrid from '../components/PhotoGrid.astro'
 import Footer from '../components/Footer.astro'
 import site from '../content/site.json'
-import shoots from '../content/photography.json'
-import type { Shoot } from '../lib/types'
+import series from '../content/photography.json'
+import type { PhotoSeries } from '../lib/types'
 ---
 <Base title={site.copy.photography} surface="light">
   <Header />
   <main class="flex flex-1 flex-col">
-    <Section surface="light" title={site.copy.photography} level={1}>
-      <PhotoGrid shoots={shoots as Shoot[]} />
-    </Section>
+    <section data-surface="light" class="flex flex-col gap-section bg-background px-page pt-group pb-section text-foreground">
+      <PageIntro title={site.copy.photography} motto={site.copy.photographyMotto} />
+      <PhotoGrid series={series as PhotoSeries[]} />
+    </section>
   </main>
   <Footer />
 </Base>

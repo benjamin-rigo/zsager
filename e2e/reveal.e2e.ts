@@ -55,6 +55,8 @@ test('the editions copy shown after resizing to desktop becomes visible', async 
 })
 
 test('the dates appear row by row, not as one block per year', async ({ page }) => {
+  // tall enough for several rows below the opening photo
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 1200 })
   await page.goto('/dates/')
   await page.waitForTimeout(300)
   const rows = page.locator('main li')

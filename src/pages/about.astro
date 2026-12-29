@@ -4,6 +4,7 @@ import Header from '../components/Header.astro'
 import Section from '../components/Section.astro'
 import DiscographyTable from '../components/DiscographyTable.astro'
 import FilmographyTable from '../components/FilmographyTable.astro'
+import PrizesTable from '../components/PrizesTable.astro'
 import Footer from '../components/Footer.astro'
 import site from '../content/site.json'
 import Prose from '../components/Prose.astro'
@@ -35,11 +36,14 @@ const about = site.nav.find((n) => n.href === '/about')!.label
         />
       </div>
     </section>
-    <Section title={site.copy.discography} aboveEffect>
+    <Section title={site.copy.discography} aboveEffect joined="bottom">
       <DiscographyTable />
     </Section>
-    <Section title={site.copy.filmography} noise>
+    <Section id="filmography" title={site.copy.filmography} joined="both">
       <FilmographyTable />
+    </Section>
+    <Section title={site.copy.prizes} noise joined="top">
+      <PrizesTable />
     </Section>
   </main>
   <Footer />

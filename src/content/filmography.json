@@ -1,5 +1,14 @@
 [
   {
+    "title": "Moraj",
+    "years": [
+      2026
+    ],
+    "type": "Short film",
+    "role": "Score licence",
+    "by": "dir. Gergő Fekete"
+  },
+  {
     "title": "In Lumine",
     "years": [
       2022
@@ -43,6 +52,15 @@
     "type": "Feature film",
     "role": "Score",
     "by": "dir. András György Dési, Gábor Móray"
+  },
+  {
+    "title": "Thank You is Köszönöm",
+    "years": [
+      2013
+    ],
+    "type": "Image film",
+    "role": "Score",
+    "by": "dir. Zsolt Ruszthi"
   },
   {
     "title": "Mission London",

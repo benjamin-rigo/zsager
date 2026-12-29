@@ -28,3 +28,10 @@ test('the Sacral Design page has the God is Granular video', async ({ page }) =>
   await page.goto('/releases/sacral-design/')
   await expect(page.locator('main a[data-video="JMrWNW7l_7E"]').locator('visible=true')).toHaveCount(1)
 })
+
+test('a release can be heard on Bandcamp, and on Spotify where it is out there', async ({ page }) => {
+  await page.goto('/releases/aqua-obscura/')
+  await expect(page.locator('main article a', { hasText: /^\s*Listen on/ })).toHaveText(['Listen on Bandcamp', 'Listen on Spotify'])
+  await page.goto('/releases/kr-ter-session/')
+  await expect(page.locator('main article a', { hasText: /^\s*Listen on/ })).toHaveText(['Listen on Bandcamp'])
+})

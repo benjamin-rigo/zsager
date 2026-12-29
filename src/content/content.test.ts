@@ -6,6 +6,7 @@ import type { AvWork, Release, ReleaseExtras } from '../lib/types'
 import events from './events.json'
 import discography from './discography.json'
 import filmography from './filmography.json'
+import prizes from './prizes.json'
 import releases from './releases.json'
 import extras from './release-extras.json'
 import videos from './videos.json'
@@ -65,8 +66,19 @@ describe('filmography.json', () => {
     expect(f.years.length > 0 && f.years.every(year), 'years').toBe(true)
   })
 
-  it('has the 15 films of Filmography.docx', () => {
-    expect(filmography).toHaveLength(15)
+  it('has the 17 films of Filmography.pdf', () => {
+    expect(filmography).toHaveLength(17)
+  })
+})
+
+describe('prizes.json', () => {
+  it.each(prizes.map((p, i) => [i, p] as const))('prize %i is complete', (_, p) => {
+    expect(year(p.year) && text(p.title), 'year and title').toBe(true)
+    expect(text(p.result) || text(p.work), 'result or work').toBe(true)
+  })
+
+  it('has the 17 prizes of Prizes.docx', () => {
+    expect(prizes).toHaveLength(17)
   })
 })
 

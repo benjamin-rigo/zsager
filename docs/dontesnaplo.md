@@ -109,6 +109,20 @@ A 2026-12-08-as terv megvalósítása közben.
 - **Fejléc nyolc ponttal (2026-12-18):** lg alatt a menü a név alatt (768 px-en már nem fért el mellette).
 - **Nyitóportré mobilon (2026-12-18):** a fotó tetejét tükrözve kb. 50 px-szel megtoldottuk, a kép vágás nélkül, a saját arányában látszik (a 9:10-es `portrait-short` megszűnt), így a második menüsor sem lóg a hajra. Az About képe marad, ott a menü olvasható, és a bokeh tükrözése látszana.
 
+## 2026-12-29
+
+Balázs visszajelzése alapján.
+
+- **Collaborations nyitása:** a Brian Eno-idézet helyett Balázs mottója, fölötte látható oldalcím. A Transcendent Waves és a Photography ugyanígy nyit; a TW mottója a szövegből kiemelt kérdés.
+- **Dates:** a fotó felülre került, az Upcoming a legközelebbi dátummal kezd. Felülírja a 2026-12-18-i két döntést (fotó az Upcoming után, legkésőbbi elöl).
+- **Discography formátum:** minden sorban Balázs listája szerint. Hat tételnél a lista nem ad formátumot; ott nem találtunk ki semmit (a Lost Tribes Single és a Wings of Love 7" maradt, négy üres).
+- **Prizes:** új szakasz az Abouton, 17 tétel.
+- **Spotify:** a kiadványok oldalán második gomb; a Kráter Session nincs fent Balázs Spotify-oldalán, ott csak a Bandcamp.
+- **Hosszú link:** háromnál több szó már törhet, mert egyben új sorba ugrott.
+- **Press kit:** Balázs Drive-mappája; a sorrend copyright, mail, press.
+
 ## Nyitott
+
+- Balázs válaszára vár: az Inota-videó éve (ő 2025-öt ír, a lemez és a koncertlista 2024-et, az oldalon a feltöltés éve, 2026 látszik), az Esik Eső-videó éve (2024 vagy 2025), a négy üres formátum, és hogy a Dead Woods fotói kimehetnek-e élesbe.
 
 - A lejátszási lista vagy a névszűrés a videókhoz.

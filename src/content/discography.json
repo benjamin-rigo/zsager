@@ -2,6 +2,14 @@
   {
     "year": 2026,
     "artist": "Zságer Balázs",
+    "title": "Átjáró (Idegen – Various Artists)",
+    "label": "TechLab",
+    "format": "VA",
+    "role": ""
+  },
+  {
+    "year": 2026,
+    "artist": "Zságer Balázs",
     "title": "Eternal Beta Mode",
     "label": "Free Sequence",
     "format": "LP",
@@ -20,7 +28,7 @@
     "artist": "Zságer Balázs",
     "title": "Esik Eső (Egy Ezeréves Ország Hangjegyzetei)",
     "label": "Move Gently Records",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -28,7 +36,7 @@
     "artist": "Zságer Balázs",
     "title": "Medalion (Egy Ezeréves Ország Hangjegyzetei)",
     "label": "Move Gently Records",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -36,7 +44,7 @@
     "artist": "Zságer Balázs",
     "title": "Ima (Egy Ezeréves Ország Hangjegyzetei)",
     "label": "Move Gently Records",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -44,7 +52,7 @@
     "artist": "Дeva",
     "title": "Szikra (Zagar Rework)",
     "label": "Move Gently Records",
-    "format": "",
+    "format": "VA",
     "role": "Rework"
   },
   {
@@ -60,7 +68,7 @@
     "artist": "Дeva",
     "title": "Avar / Sárkány",
     "label": "Move Gently Records",
-    "format": "",
+    "format": "LP",
     "role": "Composer, producer"
   },
   {
@@ -68,7 +76,7 @@
     "artist": "Körút",
     "title": "Mozi I (Megáll az idő)",
     "label": "CsináldJól Records",
-    "format": "",
+    "format": "EP",
     "role": "Composer, keyboards"
   },
   {
@@ -84,7 +92,7 @@
     "artist": "Zságer Balázs",
     "title": "Solar Body (Transcendent Waves Vol. 1)",
     "label": "Free Sequence",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -92,7 +100,7 @@
     "artist": "Zságer Balázs",
     "title": "Endless White (Free Sequence Anthology Vol. 2)",
     "label": "Free Sequence",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -100,7 +108,7 @@
     "artist": "Žagar",
     "title": "20 Years of Žagar",
     "label": "Zagarmusic",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -108,7 +116,7 @@
     "artist": "Žagar",
     "title": "Lost Tribes Remixes",
     "label": "Zagarmusic",
-    "format": "",
+    "format": "EP",
     "role": ""
   },
   {
@@ -116,7 +124,7 @@
     "artist": "Žagar",
     "title": "Early Works",
     "label": "Zagarmusic",
-    "format": "",
+    "format": "LP",
     "role": ""
   },
   {
@@ -156,7 +164,7 @@
     "artist": "Žagar",
     "title": "Anniversary Remix Edition",
     "label": "Zagarmusic / Lobster Theremin",
-    "format": "2×12\"",
+    "format": "LP",
     "role": ""
   },
   {
@@ -164,7 +172,7 @@
     "artist": "Žagar",
     "title": "Parachuted",
     "label": "Saved Records UK",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -178,9 +186,9 @@
   {
     "year": 2015,
     "artist": "Žagar",
-    "title": "My Night Your Day",
+    "title": "My Night Your Day OST",
     "label": "Zagarmusic",
-    "format": "Soundtrack",
+    "format": "LP",
     "role": ""
   },
   {
@@ -188,7 +196,7 @@
     "artist": "Žagar",
     "title": "Dream of a Machine",
     "label": "Mole Listening Pearls",
-    "format": "",
+    "format": "EP",
     "role": ""
   },
   {
@@ -210,9 +218,9 @@
   {
     "year": 2012,
     "artist": "Žagar",
-    "title": "Never the Same Remix",
+    "title": "Never the Same Remixes",
     "label": "Mole Listening Pearls",
-    "format": "",
+    "format": "EP",
     "role": ""
   },
   {
@@ -220,7 +228,7 @@
     "artist": "Žagar",
     "title": "Prophet is a Fool Remixes",
     "label": "Mole Listening Pearls",
-    "format": "",
+    "format": "EP",
     "role": ""
   },
   {
@@ -228,7 +236,7 @@
     "artist": "Žagar",
     "title": "Learn To Fall",
     "label": "Mole Listening Pearls",
-    "format": "",
+    "format": "EP",
     "role": ""
   },
   {
@@ -236,7 +244,7 @@
     "artist": "Žagar",
     "title": "Wings of Love Remixes",
     "label": "Mole Listening Pearls",
-    "format": "",
+    "format": "LP",
     "role": ""
   },
   {
@@ -252,7 +260,7 @@
     "artist": "Žagar",
     "title": "Cannot Walk Fly Instead (Special Edition)",
     "label": "Mole Listening Pearls",
-    "format": "",
+    "format": "LP",
     "role": ""
   },
   {
@@ -260,7 +268,7 @@
     "artist": "Žagar",
     "title": "Cannot Walk Fly Instead",
     "label": "CLS Music Hungary",
-    "format": "",
+    "format": "LP",
     "role": ""
   },
   {
@@ -268,15 +276,15 @@
     "artist": "Žagar",
     "title": "Bossa Astoria / Revolution Remixes",
     "label": "Ugar Musik Germany",
-    "format": "12\"",
+    "format": "EP",
     "role": ""
   },
   {
     "year": 2004,
     "artist": "Žagar",
-    "title": "Szezon / Eastern Sugar",
+    "title": "Szezon / Eastern Sugar OST",
     "label": "Universal Music Hungary",
-    "format": "Soundtrack",
+    "format": "LP",
     "role": ""
   },
   {
@@ -292,7 +300,7 @@
     "artist": "Žagar",
     "title": "Local Broadcast",
     "label": "UCMG Ugar",
-    "format": "",
+    "format": "LP",
     "role": ""
   },
   {
@@ -300,7 +308,7 @@
     "artist": "Trevira Modern",
     "title": "Dakkaragada / Danubian Rhapsody",
     "label": "UCMG Ugar",
-    "format": "10\"",
+    "format": "EP",
     "role": ""
   },
   {
@@ -308,7 +316,7 @@
     "artist": "Yonderboi",
     "title": "Pabadam",
     "label": "UCMG Ugar",
-    "format": "12\"",
+    "format": "EP",
     "role": ""
   },
   {
@@ -316,7 +324,7 @@
     "artist": "Yonderboi",
     "title": "Shallow and Profound",
     "label": "UCMG Ugar",
-    "format": "",
+    "format": "LP",
     "role": ""
   },
   {
@@ -324,7 +332,7 @@
     "artist": "Various Artists",
     "title": "Future Sound of Budapest Vol. 2 – Golden Age",
     "label": "Juice Records",
-    "format": "",
+    "format": "VA",
     "role": ""
   },
   {
@@ -332,7 +340,7 @@
     "artist": "Garderobe",
     "title": "Golden Age",
     "label": "Juice Records",
-    "format": "12\"",
+    "format": "EP",
     "role": ""
   }
 ]

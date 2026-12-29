@@ -43,6 +43,7 @@ export interface Press {
 
 export interface ReleaseExtra {
   type: ReleaseType
+  spotify?: string
   description?: string[]
   credits: Credit[]
   press: Press[]
@@ -61,6 +62,8 @@ export interface VideoGroups {
   lowres: string[]
   crop: Record<string, number>
   titles: Record<string, string>
+  /** year of the recording, where the upload is from another year */
+  years: Record<string, number>
 }
 
 export interface AvWork {
@@ -84,9 +87,9 @@ export interface Photo {
   height: number
 }
 
-/** one photo shoot on the Photography page: when, where, and its photos */
-export interface Shoot {
-  date: string
-  place: string
+/** one photo series on the Photography page */
+export interface PhotoSeries {
+  title: string
+  year: number
   photos: Photo[]
 }

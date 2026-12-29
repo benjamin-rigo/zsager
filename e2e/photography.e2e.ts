@@ -1,15 +1,19 @@
 import { expect, test } from '@playwright/test'
+import series from '../src/content/photography.json' with { type: 'json' }
 
-test('the Photography page says the photos are coming while there are none', async ({ page }) => {
+test('the Photography page opens with its motto, then the series, or says the photos are coming', async ({ page }) => {
   await page.goto('/photography/')
   await expect(page.locator('main h1')).toHaveText('Photography')
   await expect(page.locator('header nav a[aria-current="page"]')).toHaveText('Photography')
+  await expect(page.locator('main p.text-title')).toHaveText('⁓ Sound often begins with an image ⁓')
+  if (series.length) await expect(page.locator('main h2')).toHaveText((series as { title: string; year: number }[]).map((s) => `${s.title} (${s.year})`))
+  else await expect(page.getByText('Photos are coming soon.')).toBeVisible()
 })
 
 // the dev-only fixture renders the grid with sample photos, so the viewer can be checked before the real ones arrive
-test('a shoot shows its date and place, and a photo opens large on click', async ({ page }) => {
+test('a series shows its title and year, and a photo opens large on click', async ({ page }) => {
   await page.goto('/dev/photography')
-  await expect(page.locator('main h2').first()).toHaveText('March 2024 – Shooting in Budapest')
+  await expect(page.locator('main h2').first()).toHaveText('Sample series (2026)')
   const open = page.locator('main button[data-photo]').first()
   await open.click()
   const dialog = page.locator('dialog[open]')

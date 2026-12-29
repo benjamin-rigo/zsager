@@ -1,10 +1,7 @@
 {
   "collaborations": {
     "title": "Collaborations",
-    "quote": {
-      "text": "“Genius is the talent of an individual, scenius is the talent of a whole community.”",
-      "by": "Brian Eno"
-    },
+    "motto": "⁓ The great creations emerge from the space between us ⁓",
     "body": [
       "Zságer values the creative power of collaboration, whether through spontaneous improvisation or carefully conceived multimedia projects. Over the years, he has worked with numerous producers and artists on live performances and releases. He has performed and created music alongside artists such as Дeva, Kalumet, Aiwa, Ábris Gryllus, Rozi Mákó or Siblicity. His independent label and creative community, <a href=\"https://freesequence.bandcamp.com\">Free Sequence</a>, is also rooted in this philosophy.",
       "Beyond music, he has contributed to a wide range of audiovisual and interdisciplinary projects, working with contemporary visual and multimedia artists including Eszter Metzing, Gábor Karcis, Fukui Yusuke, Kati Katona, Gábor Szűcs and Szandra Mészáros."
@@ -33,16 +30,16 @@
       {
         "id": "YmUquAq-Ns0",
         "title": "Aqua Obscura live feat. Дeva at Trafó",
-        "year": 2025
+        "year": 2024
       }
     ]
   },
   "transcendent-waves": {
     "title": "Transcendent Waves",
-    "lead": "Contemporary ambient ritual",
+    "subtitle": "Contemporary ambient ritual",
+    "motto": "⁓ What might we discover when we immerse ourselves in the all-\u2060enveloping world of sound? What happens in our minds as we listen? ⁓",
     "body": [
       "Founded in 2021 by Zságer Balázs, Transcendent Waves is an event and release series dedicated to contemporary ambient and experimental electronic music. Its live performances bring together artists with distinct visions to improvise and create something unique to each gathering, sometimes in an audiovisual setting.",
-      "What might we discover when we immerse ourselves in the all-enveloping world of sound? What happens in our minds as we listen?",
       "The series takes its name from Lavender Suarez’s book Transcendent Waves: How Listening Shapes Our Creative Lives. It brings the mythical and the contemporary together through electronic compositions, immersive visuals and ambisonic sound. As the boundaries between self and surroundings, sound and silence begin to dissolve, deep listening becomes a contemporary ritual that makes room for creativity and self-reflection.",
       "The series has featured performances by Abul Mogard, Monocolor, Rozi Mákó, Aiwa, Natalie Szende and Ábris Gryllus. <a href=\"https://freesequence.bandcamp.com/album/transcendent-waves-vol-1\">The first volume of the Transcendent Waves compilation</a> was released in 2023 and features an international lineup of electronic music producers."
     ],
@@ -59,7 +56,7 @@
       {
         "id": "YmUquAq-Ns0",
         "title": "Zságer Balázs and Дeva at Transcendent Waves",
-        "year": 2025
+        "year": 2024
       },
       {
         "id": "Uf_IdsOXMco",

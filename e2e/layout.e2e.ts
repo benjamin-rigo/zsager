@@ -275,28 +275,45 @@ test('the dates page is dark, with an inverted header', async ({ page }) => {
   await expect(page.locator('main section').first()).toHaveCSS('background-color', 'rgb(0, 0, 0)')
 })
 
-test('the footer shows the press kit, unavailable until its link arrives', async ({ page }) => {
+test('the footer reads copyright, mail, press kit', async ({ page }) => {
   await page.goto('/')
-  const press = page.locator('footer').getByText('Press kit')
-  await expect(press).toBeVisible()
-  await expect(page.locator('footer a', { hasText: 'Press kit' })).toHaveCount(0)
-  await expect(page.locator('footer')).toContainText('Press kit (coming soon)')
+  const items = page.locator('footer > div').first().locator('> *')
+  await expect(items).toHaveText(['© 2027 Zságer Balázs', 'zsagerbalazs@gmail.com', 'Press kit'])
+  await expect(items.last()).toHaveAttribute('href', /^https:\/\/drive\.google\.com\//)
 })
 
-test('the dates page has a full-width photo between Upcoming and the archive', async ({ page }) => {
+test('the dates page opens with a full-width photo, then the nearest date', async ({ page }) => {
   await page.goto('/dates/')
   const photo = page.locator('main img[data-dates-photo]')
   await expect(photo).toHaveCount(1)
-  const order = await page.evaluate(() => {
-    const img = document.querySelector('main img[data-dates-photo]')!
-    const heads = [...document.querySelectorAll('main h2')]
-    return heads.map((h) => (h.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING ? 'before' : 'after'))
-  })
-  expect(order.slice(0, 2)).toEqual(['before', 'after'])
   const box = (await photo.boundingBox())!
-  const width = await page.evaluate(() => document.documentElement.clientWidth)
+  const [width, title, header] = await page.evaluate(() => [
+    document.documentElement.clientWidth,
+    document.querySelector('main h1')!.getBoundingClientRect().top,
+    document.querySelector('body > header')!.getBoundingClientRect().bottom,
+  ])
   expect(Math.round(box.x)).toBe(0)
   expect(Math.round(box.width)).toBe(width)
+  expect(Math.abs(box.y - header)).toBeLessThan(1)
+  expect(title).toBeGreaterThan(box.y + box.height)
+  const upcoming = await page.locator('main h2', { hasText: 'Upcoming' }).locator('+ ul time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')!))
+  expect(upcoming).toEqual([...upcoming].sort())
+})
+
+test('the about tables sit one section gap apart, and the soundtracks link leads to the films', async ({ page }) => {
+  await page.goto('/about/')
+  await expect(page.locator('main section .text-links a', { hasText: 'soundtracks' })).toHaveAttribute('href', /\/about\/#filmography$/)
+  await expect(page.locator('#filmography h2')).toHaveText('Filmography')
+  const gaps = await page.evaluate(() => {
+    const lists = [...document.querySelectorAll('main section ul')].map((u) => u.getBoundingClientRect())
+    const heads = [...document.querySelectorAll('main section h2')].map((h) => h.getBoundingClientRect())
+    const probe = document.createElement('div')
+    probe.style.height = 'var(--section)'
+    document.body.append(probe)
+    const section = probe.getBoundingClientRect().height
+    return heads.slice(1).map((h, i) => Math.round(h.top - lists[i].bottom - section))
+  })
+  expect(gaps).toEqual([0, 0])
 })
 
 test('running text has the airy line height (24 px, 28 px from lg)', async ({ page }, info) => {
@@ -310,11 +327,9 @@ test('running text has the airy line height (24 px, 28 px from lg)', async ({ pa
 test('one wrapping rule everywhere: titles balance, running text avoids a lone last word, units stay whole', async ({ page }) => {
   await page.goto('/collaborations/')
   const wrap = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).textWrapStyle)
-  expect(await wrap('main blockquote')).toBe('balance')
-  expect(await wrap('main h3')).toBe('balance')
-  expect(await wrap('main section p')).toBe('pretty')
-  await page.goto('/transcendent-waves/')
   expect(await wrap('main p.text-title')).toBe('balance')
+  expect(await wrap('main h3')).toBe('balance')
+  expect(await wrap('main .text-links p')).toBe('pretty')
   await page.goto('/releases/')
   expect(await wrap('main li > *')).toBe('balance')
   await page.goto('/dates/')
@@ -372,7 +387,7 @@ test('on a phone the discography and filmography rows start with the title', asy
   test.skip(info.project.name !== 'mobile', 'the order only changes on a phone')
   await page.goto('/about/')
   for (const [table, title] of [
-    ['discography', 'Eternal Beta Mode'],
+    ['discography', 'Átjáró (Idegen – Various Artists)'],
     ['filmography', ''],
   ] as const) {
     const row = page.locator(`main section:has(h2:text-is("${table === 'discography' ? 'Discography' : 'Filmography'}")) li`).first()

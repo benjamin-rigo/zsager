@@ -10,11 +10,11 @@
     },
     "pages": {
       "/": "Zságer Balázs is a Budapest-based producer, live performer and label founder, an explorer of inner landscapes.",
-      "/about": "About Zságer Balázs: producer, live performer and founder of Free Sequence and Move Gently Records. Biography, discography and filmography.",
+      "/about": "About Zságer Balázs: producer, live performer and founder of Free Sequence and Move Gently Records. Biography, discography, filmography, prizes.",
       "/releases": "Albums, EPs and singles by Zságer Balázs on Free Sequence and Bandcamp, with vinyl and cassette editions.",
       "/videos": "Music videos and live sets by Zságer Balázs and Žagar, from modular ambient to audiovisual performances.",
       "/audiovisual": "Audiovisual performances by Zságer Balázs: live modular synthesis with real-time generative visuals.",
-      "/photography": "Photos of Zságer Balázs from live shows and photo shoots, by date and place.",
+      "/photography": "Photography by Zságer Balázs: black and white photo series, by title and year. Sound often begins with an image.",
       "/collaborations": "Zságer Balázs's collaborations with producers, live musicians and multimedia artists, with videos.",
       "/transcendent-waves": "Transcendent Waves, the ambient event and release series founded by Zságer Balázs in Budapest.",
       "/dates": "Upcoming and past concerts, live sets and audiovisual performances of Zságer Balázs."
@@ -25,9 +25,9 @@
   "intro": "Zságer Balázs is a Budapest-based producer, live performer and label founder.<br class=\"max-wide:hidden\"> His work moves between electronica, ambient and soundtrack.",
   "bio": [
     "⁓ explorer of inner landscapes ⁓",
-    "Zságer has been pushing the boundaries of music since the early 2000s. As the mastermind behind <a href=\"https://open.spotify.com/artist/3zhmiYvMt6ScobjEnbVB4I\">Žagar</a> he has produced many studio albums and <a href=\"https://www.imdb.com/name/nm1927157/\">soundtracks</a>, and he co-wrote <a href=\"https://open.spotify.com/artist/4hi7BCJEn3xCR3VRZU1Ek7\">Yonderboi</a>’s cult album Shallow and Profound. As a solo artist he produces and performs ambient and experimental electronica, often drawing on mystical and metaphysical themes. He released his debut solo LP, <a href=\"/releases/aqua-obscura/\">Aqua Obscura</a>, in 2024, followed by the <a href=\"/releases/sacral-design/\">Sacral Design</a> EP in 2025 and <a href=\"/releases/eternal-beta-mode/\">Eternal Beta Mode</a> in 2026.",
+    "Zságer has been pushing the boundaries of music since the early 2000s. As the mastermind behind <a href=\"https://open.spotify.com/artist/3zhmiYvMt6ScobjEnbVB4I\">Žagar</a> he has produced many studio albums and <a href=\"/about/#filmography\">soundtracks</a>, and he co-wrote <a href=\"https://open.spotify.com/artist/4hi7BCJEn3xCR3VRZU1Ek7\">Yonderboi</a>’s cult album Shallow and Profound. As a solo artist he produces and performs ambient and experimental electronica, often drawing on mystical and metaphysical themes. He released his debut solo LP, <a href=\"/releases/aqua-obscura/\">Aqua Obscura</a>, in 2024, followed by the <a href=\"/releases/sacral-design/\">Sacral Design</a> EP in 2025 and <a href=\"/releases/eternal-beta-mode/\">Eternal Beta Mode</a> in 2026.",
     "In recent years Zságer has become one of the most active artists in Hungary’s contemporary audiovisual scene. His live sets combine modular synth-based ambient and experimental electronica with real-time generative visuals. These performances unfold like dreamlike narratives, drawing audiences into a sustained state of flow. He has appeared at various arts festivals and is a resident artist at <a href=\"/transcendent-waves/\">Transcendent Waves</a>, a Budapest-based series of ambient rituals. He has shared the stage with James Holden, Robert Henke and Abul Mogard.",
-    "Beyond his own music, Zságer helps develop Hungary’s electronic music scene as a label founder. In 2019 he launched two imprints under <a href=\"https://zagarmusic.com\">Zagarmusic</a>: <a href=\"https://movegentlyrecords.bandcamp.com\">Move Gently Records</a> supports emerging Eastern European artists such as Дeva, while <a href=\"https://freesequence.bandcamp.com\">Free Sequence</a> is dedicated to ambient and experimental electronica."
+    "Beyond his own music, Zságer helps develop Hungary’s electronic music scene as a label founder. In 2019 he launched two imprints under <a href=\"https://zagarmusic.com\">Zagarmusic</a>: <a href=\"https://movegentlyrecords.bandcamp.com/music\">Move Gently Records</a> supports emerging Eastern European artists such as Дeva, while <a href=\"https://freesequence.bandcamp.com\">Free Sequence</a> is dedicated to ambient and experimental electronica."
   ],
   "datesImage": {
     "src": "/images/dates.jpg",
@@ -45,7 +45,7 @@
   "email": "zsagerbalazs@gmail.com",
   "press": {
     "label": "Press kit",
-    "href": ""
+    "href": "https://drive.google.com/drive/folders/1edJf24aObIgwlz9UBc6aOQzL9He20hq-?usp=sharing"
   },
   "links": [
     {
@@ -110,8 +110,8 @@
   "copy": {
     "learnMore": "Learn more",
     "photography": "Photography",
+    "photographyMotto": "⁓ Sound often begins with an image ⁓",
     "photosComingSoon": "Photos are coming soon.",
-    "shootingIn": "Shooting in",
     "close": "Close",
     "openPhoto": "Open photo",
     "latestReleases": "Latest Releases",
@@ -121,10 +121,11 @@
     "discography": "Discography",
     "buyOnBandcamp": "Buy on Bandcamp",
     "soldOut": "Sold out",
-    "comingSoon": "coming soon",
     "filmography": "Filmography",
+    "prizes": "Prizes",
     "releases": "Releases",
     "listen": "Listen on Bandcamp",
+    "listenSpotify": "Listen on Spotify",
     "credits": "Credits",
     "tracklist": "Tracklist",
     "editions": "Physical editions",

@@ -37,10 +37,12 @@ update
 | Görgetéses képhatás (datamosh) | `src/content/site.json` → `datamosh` | `true` = bekapcsolva, `false` = kikapcsolva |
 | Diszkográfia | `src/content/discography.json` | `{ "year": 2013, "artist": "Žagar", "title": "…", "label": "Zagarmusic", "format": "LP", "role": "" }` |
 | Film, színház, tévé | `src/content/filmography.json` | `{ "title": "…", "years": [2024], "type": "Feature film", "role": "Score", "by": "dir. …" }` |
-| Kiadvány aloldalának szövege | `src/content/release-extras.json` → a kiadvány slugja | `type` (LP, EP, Single, Live), `description` (bekezdések), `credits`, `press` (`quote`, `source`), `mockups` (`physical` = a Bandcamp-kiadás neve, `image`, `alt`), `copies` |
+| Díj | `src/content/prizes.json` | `{ "year": 2014, "title": "Fonogram Prize", "result": "Best Hungarian Electronic Album", "work": "" }`; a `result` és a `work` közül legalább az egyik kell |
+| Fotósorozat | `src/content/photography.json` | `{ "title": "Dead Woods", "year": 2026, "photos": [{ "src": "/images/photography/….jpg", "alt": "angol leírás", "width": 2000, "height": 1500 }] }` |
+| Kiadvány aloldalának szövege | `src/content/release-extras.json` → a kiadvány slugja | `type` (LP, EP, Single, Live), `spotify` (az album Spotify-linkje, elhagyható), `description` (bekezdések), `credits`, `press` (`quote`, `source`), `mockups` (`physical` = a Bandcamp-kiadás neve, `image`, `alt`), `copies` |
 | Új kiadvány | `src/content/releases.json` és `src/content/release-extras.json` | lásd lent: „Új Bandcamp-kiadvány” |
 | Oldal leírása a keresőknek | `src/content/site.json` → `seo.pages` | útvonal szerint (`/about`), 50–160 karakter, angolul |
-| Videó csoportja, címe | `src/content/video-groups.json` | `music`, `live`, `audiovisual`: videóazonosítók; ami egyikben sincs, nem jelenik meg (az új feltöltés is csak akkor, ha valaki besorolja). `titles`: a kiírt cím azonosító szerint |
+| Videó csoportja, címe | `src/content/video-groups.json` | `music`, `live`, `audiovisual`: videóazonosítók; ami egyikben sincs, nem jelenik meg (az új feltöltés is csak akkor, ha valaki besorolja). `titles`: a kiírt cím azonosító szerint; `years`: a felvétel éve, ha más, mint a feltöltésé |
 | Audiovizuális munka | `src/content/audiovisual.json` | `{ "title": "…", "year": 2026, "venue": "…", "with": "…", "video": "YouTube-azonosító" }` |
 
 ## Új Bandcamp-kiadvány

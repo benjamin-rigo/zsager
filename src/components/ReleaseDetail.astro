@@ -33,7 +33,10 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', y
       <div class="flex flex-col gap-row leading-running">
         {r.description.map((p) => <p>{p}</p>)}
       </div>
-      <div><Button href={r.url}>{site.copy.listen}</Button></div>
+      <div class="flex flex-wrap gap-related">
+        <Button href={r.url}>{site.copy.listen}</Button>
+        {r.spotify && <Button href={r.spotify}>{site.copy.listenSpotify}</Button>}
+      </div>
       <!-- on desktop the editions sit under the description; the copy below the facts serves smaller screens -->
       {sections.includes('editions') && <ReleaseEditions release={r} class="hidden lg:flex" />}
       {video && <ReleaseVideo video={video} title={r.title} class="hidden lg:flex" />}

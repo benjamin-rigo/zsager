@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string
+  subtitle?: string
+  motto: string
+}
+const { title, subtitle, motto } = Astro.props
+---
+<div data-reveal class="flex flex-col gap-group">
+  <div class="flex flex-col gap-tight">
+    <h1 class="font-display text-heading">{title}</h1>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+  <p class="font-display text-title">{motto}</p>
+</div>

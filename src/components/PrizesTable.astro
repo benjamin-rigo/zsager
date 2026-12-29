@@ -1,0 +1,16 @@
+---
+import { tableRow } from '../lib/table'
+import prizes from '../content/prizes.json'
+
+const rows = [...prizes].sort((a, b) => b.year - a.year)
+---
+<ul data-reveal class="flex flex-col">
+  {rows.map((p) => (
+    <li class:list={[tableRow, 'md:grid-cols-12']}>
+      <span class="md:col-span-1">{p.year}</span>
+      <span class="max-md:order-first md:col-span-4">{p.title}</span>
+      <span class="empty:hidden md:col-span-4 md:empty:block">{p.result}</span>
+      <span class="empty:hidden md:col-span-3 md:empty:block">{p.work}</span>
+    </li>
+  ))}
+</ul>

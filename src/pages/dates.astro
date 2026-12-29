@@ -8,6 +8,7 @@ import site from '../content/site.json'
 import events from '../content/events.json'
 import { groupEvents, type Event } from '../lib/events'
 import { eventLd } from '../lib/seo'
+import { withBase } from '../lib/link'
 
 const { upcoming } = groupEvents(events as Event[], new Date().toISOString().slice(0, 10))
 const ld = upcoming.map(eventLd)
@@ -15,7 +16,9 @@ const ld = upcoming.map(eventLd)
 <Base title={site.copy.dates} ld={ld}>
   <Header surface="dark" />
   <main class="flex flex-1 flex-col">
-    <Section title={site.copy.dates} level={1}>
+    <!-- on a phone the photo keeps its own 3:2 -->
+    <img data-dates-photo data-reveal="slow" data-reveal-from="none" data-mosh src={withBase(site.datesImage.src)} alt={site.datesImage.alt} width="2400" height="1600" class="w-full object-cover md:aspect-band" />
+    <Section title={site.copy.dates} level={1} aboveEffect>
       <EventsTable />
     </Section>
   </main>

@@ -53,7 +53,7 @@
 
   --aspect-portrait: 4 / 5;
   --portrait-focus: 35% top;
-  --aspect-landscape: 5 / 4;
+  --aspect-landscape: 4 / 3;
   --aspect-band: 3 / 1;
 
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
@@ -176,7 +176,7 @@
   :where(h1, h2, h3, blockquote, figcaption, .text-title, .text-heading) {
     text-wrap-style: balance;
   }
-  :where(time, button, summary, nav a, .text-links a) {
+  :where(time, button, summary, nav a, .text-links a:not([data-long])) {
     white-space: nowrap;
   }
   :focus-visible {
