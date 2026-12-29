@@ -119,10 +119,11 @@ Balázs visszajelzése alapján.
 - **Prizes:** új szakasz az Abouton, 17 tétel.
 - **Spotify:** a kiadványok oldalán második gomb; a Kráter Session nincs fent Balázs Spotify-oldalán, ott csak a Bandcamp.
 - **Hosszú link:** háromnál több szó már törhet, mert egyben új sorba ugrott.
+- **Dead Woods:** az öt fotó élesben is kint van (a felhasználó döntése).
 - **Press kit:** Balázs Drive-mappája; a sorrend copyright, mail, press.
 
 ## Nyitott
 
-- Balázs válaszára vár: az Inota-videó éve (ő 2025-öt ír, a lemez és a koncertlista 2024-et, az oldalon a feltöltés éve, 2026 látszik), az Esik Eső-videó éve (2024 vagy 2025), a négy üres formátum, és hogy a Dead Woods fotói kimehetnek-e élesbe.
+- Balázs válaszára vár: az Inota-videó éve (ő 2025-öt ír, a lemez és a koncertlista 2024-et, az oldalon a feltöltés éve, 2026 látszik), az Esik Eső-videó éve (2024 vagy 2025) és a négy üres formátum.
 
 - A lejátszási lista vagy a névszűrés a videókhoz.

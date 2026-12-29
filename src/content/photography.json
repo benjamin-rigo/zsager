@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "title": "Dead Woods",
+    "year": 2026,
+    "photos": [
+      {
+        "src": "/images/photography/dead-woods-1.jpg",
+        "alt": "Dead tree trunk with a dark hollow, its broken edge lit against black",
+        "width": 2000,
+        "height": 1500
+      },
+      {
+        "src": "/images/photography/dead-woods-2.jpg",
+        "alt": "Weathered root shaped like an animal skull, with a round hole like an eye socket",
+        "width": 2000,
+        "height": 1500
+      },
+      {
+        "src": "/images/photography/dead-woods-3.jpg",
+        "alt": "Fallen log with deep, wavy ridges of bare wood among leaves",
+        "width": 2000,
+        "height": 1500
+      },
+      {
+        "src": "/images/photography/dead-woods-4.jpg",
+        "alt": "Gnarled trunk with swirling grain and a rounded burl, dark leaves around it",
+        "width": 2000,
+        "height": 1500
+      },
+      {
+        "src": "/images/photography/dead-woods-5.jpg",
+        "alt": "Twisted dead wood with flowing grain and a torn, hollow knot",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  }
+]
